@@ -9,63 +9,115 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: sayt
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  tayyorlash:
+  # 1) Sayt darhol yangilanadi (ovozni kutmaydi)
+  tez_joylash:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+          name: sayt-tez
+      - id: d
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: sayt-tez
 
+  # 2) Ovozlar 8 ta parallel bo'lakda yaratiladi (faqat yetishmaganlari)
+  ovoz:
+    needs: tez_joylash
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        qism: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
       - name: ffmpeg
         run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Gapiring (bepul o'zbekcha ovoz modeli)
         run: pip install "gapiring>=0.2"
-
       - name: Model keshi
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: gapiring-v2-large
-
-      - name: Ovozlarni yaratish (faqat yetishmaganlari)
+      - name: Ovozlarni yaratish
         env:
           AISHA_API_KEY: ${{ secrets.AISHA_API_KEY }}
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
           OVOZ_IXTIYORIY: "1"
+          OVOZ_QISMLAR: "8"
+          OVOZ_QISM: ${{ matrix.qism }}
+          OVOZ_VAQT: "100"
         run: python ovoz_yaratish.py
-
-      - name: Ovozlarni repozitoriyaga saqlash
-        if: always()
-        run: |
-          git config user.name "aqlli-ot-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add audio 2>/dev/null || true
-          if git diff --cached --quiet; then echo "Yangi ovoz yo'q."; else git commit -m "Ovoz fayllari qo'shildi" && git push; fi
-
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
-          path: .
+          name: audio-${{ matrix.qism }}
+          path: audio/
+          if-no-files-found: ignore
+          retention-days: 3
 
-  joylash:
-    needs: tayyorlash
+  # 3) Bo'laklarni birlashtirish, saqlash va saytni qayta joylash
+  saqlash:
+    needs: ovoz
     if: always()
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.d.outputs.page_url }}
     steps:
-      - id: deployment
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: audio-*
+          merge-multiple: true
+          path: audio
+      - name: Ovozlarni repozitoriyaga saqlash
+        id: s
+        run: |
+          git config user.name "aqlli-ot-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add audio 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "yangi=0" >> "$GITHUB_OUTPUT"; echo "Yangi ovoz yo'q."
+          else
+            echo "yangi=1" >> "$GITHUB_OUTPUT"
+            git commit -m "Ovoz fayllari qo'shildi"
+            git pull --rebase origin main && git push
+          fi
+          python3 - <<'PY'
+          import json, os
+          items = json.load(open('ovoz_matnlari.json', encoding='utf8'))
+          left = sum(1 for x in items if not os.path.exists('audio/%s.mp3' % x['id']))
+          print('Jami: %d, ovozli: %d, qolgani: %d' % (len(items), len(items) - left, left))
+          open(os.environ['GITHUB_OUTPUT'], 'a').write('qolgani=%d\n' % left)
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: d
         uses: actions/deploy-pages@v4
+      - name: Qolgan bo'lsa, o'zini qayta ishga tushirish
+        if: steps.s.outputs.qolgani != '0' && steps.s.outputs.yangi == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ovoz.yml --ref main
