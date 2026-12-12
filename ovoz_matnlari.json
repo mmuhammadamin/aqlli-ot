@@ -1,0 +1,3458 @@
+[
+ {
+  "id": "a1a4t8ib",
+  "matn": "Bu shaxmat taxtasi. Unda 64 ta katak bor: och va to'q kataklar navbat bilan keladi."
+ },
+ {
+  "id": "atlnrpf",
+  "matn": "O'yin boshida har bir tomonda 16 ta dona bo'ladi. Oqlar pastda, qoralar tepada. Birinchi bo'lib doim oqlar yuradi."
+ },
+ {
+  "id": "a9skekz",
+  "matn": "Oq shohni top va bos. U eng muhim dona: boshida toj bor."
+ },
+ {
+  "id": "a1swv7q2",
+  "matn": "Topding! Bu shoh."
+ },
+ {
+  "id": "a183djgu",
+  "matn": "Endi farzinni bos. Farzin eng kuchli dona, u shohning yonida turadi."
+ },
+ {
+  "id": "a195ea7u",
+  "matn": "To'g'ri! Bu farzin."
+ },
+ {
+  "id": "a1j59e7n",
+  "matn": "Ruxni bos. U minoraga o'xshaydi va burchakda turadi."
+ },
+ {
+  "id": "ajd8ibz",
+  "matn": "Barakalla! Bu rux."
+ },
+ {
+  "id": "aznup9m",
+  "matn": "Filni bos. Uning boshi uchli."
+ },
+ {
+  "id": "as46c5y",
+  "matn": "Zo'r! Bu fil."
+ },
+ {
+  "id": "a1np4ta9",
+  "matn": "Otni bos. U haqiqiy ot boshiga o'xshaydi, xuddi menga o'xshab!"
+ },
+ {
+  "id": "agqg6rt",
+  "matn": "Ha, bu ot!"
+ },
+ {
+  "id": "a1tiiymr",
+  "matn": "Piyodani bos. Piyodalar eng ko'p, ular oldingi qatorda turadi."
+ },
+ {
+  "id": "agz0gt9",
+  "matn": "Ajoyib! Sen hamma donalarni taniysan."
+ },
+ {
+  "id": "a12styh0",
+  "matn": "Bu rux. Rux to'g'ri chiziq bo'ylab yuradi: oldinga, orqaga, o'ngga va chapga. Strelkalarga qara: ular rux yuradigan yo'nalishlar."
+ },
+ {
+  "id": "a745xze",
+  "matn": "Endi sen! Ruxni bos, keyin yulduzchani bos."
+ },
+ {
+  "id": "a1xku2y4",
+  "matn": "Barakalla! Rux tepaga to'g'ri yurdi."
+ },
+ {
+  "id": "aosq99",
+  "matn": "Uchta yulduzchani yig'. Rux burchakdan burila olmaydi, har safar to'g'ri yur."
+ },
+ {
+  "id": "am5y38r",
+  "matn": "Zo'r! Hamma yulduzchalar seniki."
+ },
+ {
+  "id": "a1rtqvnd",
+  "matn": "Qora piyodani ur! Esingda bo'lsin: rux o'z donasi ustidan sakray olmaydi."
+ },
+ {
+  "id": "a168mx03",
+  "matn": "Ajoyib! Rux qora piyodani urdi."
+ },
+ {
+  "id": "awlb1lj",
+  "matn": "Bu fil. Fil faqat qiyshiq chiziq bo'ylab yuradi. U doim bir xil rangdagi kataklarda qoladi. Strelkalar uning to'rtta yo'lini ko'rsatadi."
+ },
+ {
+  "id": "a2eeenf",
+  "matn": "Filni yulduzchaga olib bor."
+ },
+ {
+  "id": "aqgjz9p",
+  "matn": "To'g'ri, fil qiyshiq yurdi!"
+ },
+ {
+  "id": "azmsm0b",
+  "matn": "Uchta yulduzchani yig'. Fil faqat qiyshiq yuradi!"
+ },
+ {
+  "id": "a1wiugg0",
+  "matn": "Barakalla! Sen filni boshqara olasan."
+ },
+ {
+  "id": "ajj0ers",
+  "matn": "Qora piyodani ur. Oq piyoda bir yo'lni to'sib turibdi."
+ },
+ {
+  "id": "a1nzhr7p",
+  "matn": "Zo'r! Fil boshqa yo'ldan borib urdi."
+ },
+ {
+  "id": "a13nd3co",
+  "matn": "Bu farzin, eng kuchli dona. U rux kabi to'g'ri ham, fil kabi qiyshiq ham yuradi. Strelkalarni sanab ko'r: sakkizta yo'l!"
+ },
+ {
+  "id": "a1wt50p4",
+  "matn": "Ikkita yulduzchani yig'."
+ },
+ {
+  "id": "aswgqqc",
+  "matn": "Farzin juda tez, to'g'rimi?"
+ },
+ {
+  "id": "a1ty9co9",
+  "matn": "Farzin bilan qora ruxni ur."
+ },
+ {
+  "id": "a3kfi7a",
+  "matn": "Ajoyib! Rux qimmat dona edi."
+ },
+ {
+  "id": "a1009930",
+  "matn": "Bu shoh. Shoh har tomonga yuradi, lekin faqat bitta katak. Kalta strelkalar shuni ko'rsatadi."
+ },
+ {
+  "id": "a8mfntz",
+  "matn": "Shoh bilan ikkala yulduzchani yig'. Har safar bitta katak!"
+ },
+ {
+  "id": "airll7c",
+  "matn": "Barakalla! Shoh sekin, lekin har tomonga yura oladi."
+ },
+ {
+  "id": "a8bme0c",
+  "matn": "Shohni urib bo'lmaydi. Unga hujum qilish shax deyiladi. Shoh hech qachon hujum ostidagi katakka yurmaydi. Bu haqida keyinroq o'rganamiz."
+ },
+ {
+  "id": "a1r3jzky",
+  "matn": "Bu ot, mening do'stim! Ot L harfi kabi sakraydi: ikki katak to'g'ri, keyin bir katak yonga. Strelkalarga qara!"
+ },
+ {
+  "id": "a1ccyfpk",
+  "matn": "Otni yulduzchaga sakrat."
+ },
+ {
+  "id": "a1trtcsh",
+  "matn": "Hop! Ot sakradi."
+ },
+ {
+  "id": "atkp1az",
+  "matn": "Uchta yulduzchani yig'. Har sakrash L harfi shaklida: ikki katak to'g'ri, bir katak yonga."
+ },
+ {
+  "id": "a7c8nph",
+  "matn": "Zo'r! Sen ot bilan sakrashni o'rganding."
+ },
+ {
+  "id": "azpx9p5",
+  "matn": "Ot donalar ustidan sakray oladigan yagona dona! Piyodalar ustidan sakrab, qora piyodani ur."
+ },
+ {
+  "id": "arplbrp",
+  "matn": "Ajoyib sakrash!"
+ },
+ {
+  "id": "a1bembdr",
+  "matn": "Bu piyoda. Piyoda faqat oldinga yuradi. Birinchi yurishida ikki katak yurishi mumkin, keyin bittadan. Orqaga qaytmaydi!"
+ },
+ {
+  "id": "a17z42i2",
+  "matn": "Piyodani yulduzchagacha olib bor."
+ },
+ {
+  "id": "ayl3cyh",
+  "matn": "Barakalla, piyoda oldinga bordi!"
+ },
+ {
+  "id": "a13lawlk",
+  "matn": "Piyoda to'g'ri yuradi, lekin qiyshiq uradi: bir katak oldinga va yonga."
+ },
+ {
+  "id": "a1dd0l5u",
+  "matn": "Qora piyodalardan birini ur. Diqqat: oldidagi piyodani ura olmaydi!"
+ },
+ {
+  "id": "a117nnyx",
+  "matn": "To'g'ri! Piyoda qiyshiq urdi."
+ },
+ {
+  "id": "a1mejx7n",
+  "matn": "Har bir dona qimmati har xil. Piyoda 1 ochko, ot 3, fil 3, rux 5, farzin 9. Shoh bebaho: uni yo'qotsang, o'yin tugaydi."
+ },
+ {
+  "id": "a1tdakcg",
+  "matn": "Qaysi biri qimmatroq: rux yoki ot?"
+ },
+ {
+  "id": "a10o3ge",
+  "matn": "To'g'ri! Rux 5 ochko, ot esa 3."
+ },
+ {
+  "id": "a87evi5",
+  "matn": "Yo'q, rux 5 ochko, ot 3 ochko."
+ },
+ {
+  "id": "a15zq8tk",
+  "matn": "Rux"
+ },
+ {
+  "id": "ap7wcxq",
+  "matn": "Ot"
+ },
+ {
+  "id": "am8jvvl",
+  "matn": "Farzin nechta piyodaga teng?"
+ },
+ {
+  "id": "a8xgrm6",
+  "matn": "Ha, farzin 9 ochko!"
+ },
+ {
+  "id": "axpseib",
+  "matn": "Farzin 9 ta piyodaga teng."
+ },
+ {
+  "id": "aezvv42",
+  "matn": "3"
+ },
+ {
+  "id": "agnth9w",
+  "matn": "9"
+ },
+ {
+  "id": "adby8y8",
+  "matn": "5"
+ },
+ {
+  "id": "ar8yyvq",
+  "matn": "Ot ikki donaga hujum qilyapti. Qaysi birini urish foydaliroq?"
+ },
+ {
+  "id": "a1wcwo2g",
+  "matn": "To'g'ri! Farzin piyodadan ancha qimmat."
+ },
+ {
+  "id": "a1bmqz3a",
+  "matn": "Farzin 9 ochko, piyoda esa 1."
+ },
+ {
+  "id": "a1c9nc3i",
+  "matn": "Bu qora piyoda himoyada: uning ortida yana bir piyoda bor. Agar farzin uni ursa, piyoda farzinni urib oladi."
+ },
+ {
+  "id": "a1c9412u",
+  "matn": "Qaysi donani urish xavfsiz? Himoyasiz donani tanla."
+ },
+ {
+  "id": "a1go4fqt",
+  "matn": "Barakalla! Ot himoyasiz edi. Piyodani ursang, farzinni yo'qotarding."
+ },
+ {
+  "id": "awomm12",
+  "matn": "Piyodani himoyalayotgan dona bor. Boshqa donaga qara."
+ },
+ {
+  "id": "aeenows",
+  "matn": "Qora fil ruxingga hujum qilyapti: fil qiyshiq chiziq bo'ylab ruxgacha yeta oladi. Hujum ostidagi donani qutqarish kerak."
+ },
+ {
+  "id": "aklpedi",
+  "matn": "Ruxni fil yeta olmaydigan xavfsiz katakka olib bor."
+ },
+ {
+  "id": "a1mc29bd",
+  "matn": "To'g'ri! Rux endi xavfsiz."
+ },
+ {
+  "id": "a9ym2pa",
+  "matn": "Fil faqat qiyshiq yuradi. Ruxni to'g'ri chiziq bo'ylab qochir."
+ },
+ {
+  "id": "a1pcobs9",
+  "matn": "Qora ot ruxingga hujum qilyapti! Ruxni qutqar."
+ },
+ {
+  "id": "a1ciisda",
+  "matn": "Barakalla! Rux qochib qutuldi."
+ },
+ {
+  "id": "a1m3x928",
+  "matn": "Ot sakraydigan kataklardan uzoqroq tur."
+ },
+ {
+  "id": "aqtsctl",
+  "matn": "Rux qora shohga hujum qilyapti. Bu shax deyiladi. Shax bo'lsa, shohni albatta qutqarish kerak."
+ },
+ {
+  "id": "a1f7wrtd",
+  "matn": "Endi sen shax ber! Farzin bilan qora shohga hujum qil."
+ },
+ {
+  "id": "a1bm92qq",
+  "matn": "Shax! Zo'r."
+ },
+ {
+  "id": "a1mnooyf",
+  "matn": "Farzin to'g'ri va qiyshiq yuradi. Shoh turgan chiziqqa chiq."
+ },
+ {
+  "id": "a72whcm",
+  "matn": "Shaxdan uch yo'l bilan qutulish mumkin: shohni qochirish, orani to'sish yoki hujum qilayotgan donani urish."
+ },
+ {
+  "id": "a1ls60w8",
+  "matn": "Sening shohingga shax! Uni qutqar."
+ },
+ {
+  "id": "ataesfg",
+  "matn": "Barakalla! Shoh xavfsiz."
+ },
+ {
+  "id": "a1jiykpg",
+  "matn": "Shohni yon tomonga yur yoki fil bilan orani to's."
+ },
+ {
+  "id": "a1qbosuf",
+  "matn": "Qora farzin shax berdi, lekin u himoyasiz. Uni ur!"
+ },
+ {
+  "id": "a1vewany",
+  "matn": "Ajoyib! Shohning o'zi farzinni urdi."
+ },
+ {
+  "id": "at5n6gy",
+  "matn": "Shoh ham ura oladi, faqat bir katak."
+ },
+ {
+  "id": "anhgfqa",
+  "matn": "Qora shohga shax, uni qutqarishning iloji yo'q. Bu mot! Mot qo'ygan tomon g'olib bo'ladi."
+ },
+ {
+  "id": "a1mt4v86",
+  "matn": "Bir yurishda mot qo'y!"
+ },
+ {
+  "id": "a4cmftl",
+  "matn": "Mot! Sen yutding!"
+ },
+ {
+  "id": "a15dt6d3",
+  "matn": "Qora shohning oldini o'z piyodalari to'sib turibdi. Orqa qatorga qara."
+ },
+ {
+  "id": "a1sq1s2o",
+  "matn": "Farzin bilan mot qo'y. Shohing yordam beradi."
+ },
+ {
+  "id": "azj1pyu",
+  "matn": "Mot! Shoh va farzin birga zo'r ishladi."
+ },
+ {
+  "id": "a1li71jk",
+  "matn": "Qora shoh faqat yuqori qator bo'ylab qocha oladi."
+ },
+ {
+  "id": "a1ohchqs",
+  "matn": "Bu yerda qora shohga shax yo'q, lekin uning yuradigan joyi ham yo'q. Bu pat, ya'ni durang. Hech kim yutmaydi!"
+ },
+ {
+  "id": "a1d7x9gi",
+  "matn": "Qora shohga qara. Bu mot yoki pat?"
+ },
+ {
+  "id": "asqcf4z",
+  "matn": "To'g'ri, bu mot: shohga shax va qochadigan joy yo'q."
+ },
+ {
+  "id": "a16sdesp",
+  "matn": "Shohga shax bor, demak bu mot."
+ },
+ {
+  "id": "aelsc8j",
+  "matn": "Mot"
+ },
+ {
+  "id": "a1l98bcq",
+  "matn": "Pat"
+ },
+ {
+  "id": "ay7388m",
+  "matn": "Bu-chi? Mot yoki pat?"
+ },
+ {
+  "id": "avbkb8r",
+  "matn": "To'g'ri, bu pat: shax yo'q, lekin yurish ham yo'q."
+ },
+ {
+  "id": "a1vwsg6l",
+  "matn": "Shohga shax yo'q, demak bu pat."
+ },
+ {
+  "id": "a1v6qfqg",
+  "matn": "Rokirovka — shoh va rux bir yurishda joy almashadi. Shoh ikki katak yonga yuradi, rux esa uning ustidan sakrab o'tadi."
+ },
+ {
+  "id": "a1iki49q",
+  "matn": "Rokirovka qil: shohni bos, keyin uni ikki katak yonga yur."
+ },
+ {
+  "id": "a150pri",
+  "matn": "Zo'r! Shoh endi xavfsiz burchakda."
+ },
+ {
+  "id": "ai8zd80",
+  "matn": "Shohni bosgandan keyin g1 yoki c1 katakni bos."
+ },
+ {
+  "id": "apc0j8j",
+  "matn": "Rokirovka faqat shoh va rux hali yurmagan bo'lsa, oralarida dona bo'lmasa va shohga shax bo'lmasa mumkin."
+ },
+ {
+  "id": "a40yzn6",
+  "matn": "Piyoda oxirgi qatorga yetsa, u farzinga aylanadi! Kichkina piyoda eng kuchli donaga aylanishi mumkin."
+ },
+ {
+  "id": "ak1j0xr",
+  "matn": "Piyodani oxirgi qatorga yur va uni farzinga aylantir!"
+ },
+ {
+  "id": "af5eyt1",
+  "matn": "Hurra! Piyoda farzin bo'ldi. Piyodadan farzingacha!"
+ },
+ {
+  "id": "a26dni3",
+  "matn": "Qora piyoda hozirgina ikki katak yurib, oq piyodaning yoniga keldi. Shu zahoti oq piyoda uni xuddi bir katak yurgandek urishi mumkin."
+ },
+ {
+  "id": "agiv7ht",
+  "matn": "Oq piyoda bilan qora piyodani o'tib ketayotganda ur: d6 katakka qiyshiq yur."
+ },
+ {
+  "id": "a1k1s7hr",
+  "matn": "Zo'r! Bu qoidani ko'p odam bilmaydi."
+ },
+ {
+  "id": "aj59g15",
+  "matn": "O'yinni markazdan boshla. Markazdagi to'rt katak eng muhim joy."
+ },
+ {
+  "id": "a1csxrav",
+  "matn": "Birinchi yurish: markazdagi piyodalardan birini ikki katak oldinga yur."
+ },
+ {
+  "id": "a1frhkf3",
+  "matn": "Zo'r boshlanish!"
+ },
+ {
+  "id": "a1vj34a6",
+  "matn": "Shoh va farzin oldidagi piyodalardan birini tanla."
+ },
+ {
+  "id": "a41lp4m",
+  "matn": "Endi otni o'yinga chiqar. Ot markazga yaqin turishi kerak."
+ },
+ {
+  "id": "a13i6rfp",
+  "matn": "To'g'ri! Ot markazni nazorat qilyapti."
+ },
+ {
+  "id": "a16do7s5",
+  "matn": "Otlar f3 yoki c3 katakka chiqadi."
+ },
+ {
+  "id": "a1xtx6lv",
+  "matn": "Endi filni chiqar."
+ },
+ {
+  "id": "adgv10w",
+  "matn": "Barakalla! Donalaring o'yinga tayyor."
+ },
+ {
+  "id": "ak3b9yt",
+  "matn": "Shoh yonidagi filni ikki qadam oldinga qo'y."
+ },
+ {
+  "id": "aopa5m6",
+  "matn": "Donalar chiqdi. Endi shohni xavfsiz joyga ol: rokirovka qil!"
+ },
+ {
+  "id": "aejn428",
+  "matn": "Ajoyib! Shoh himoyada, rux esa o'yinga chiqdi."
+ },
+ {
+  "id": "a16kf2dc",
+  "matn": "Uch oddiy qoida: markazni egalla, donalarni chiqar, shohni rokirovka bilan himoyala. Farzinni juda erta chiqarma!"
+ },
+ {
+  "id": "aszxmvo",
+  "matn": "Hech kim himoya qilmayotgan dona himoyasiz dona deyiladi. Uni bepul urib olish mumkin!"
+ },
+ {
+  "id": "a1fsvevx",
+  "matn": "Himoyasiz donani ur!"
+ },
+ {
+  "id": "a180s0n6",
+  "matn": "Bepul ot! Barakalla."
+ },
+ {
+  "id": "axjsdk3",
+  "matn": "Qora ot sening piyodangni urdi. Lekin ot himoyasiz qoldi! Uni ur."
+ },
+ {
+  "id": "a157j0pp",
+  "matn": "To'g'ri! Endi sen bir dona oldindasan."
+ },
+ {
+  "id": "a1ez5ety",
+  "matn": "Qaysi oq dona e4 katakka yeta oladi?"
+ },
+ {
+  "id": "a17gdrxs",
+  "matn": "Vilka — bitta dona bir vaqtda ikkita donaga hujum qiladi. Raqib ikkalasini qutqara olmaydi!"
+ },
+ {
+  "id": "a1he58n7",
+  "matn": "Ot bilan vilka qil: shohga va ruxga birdan hujum qil!"
+ },
+ {
+  "id": "a692yyl",
+  "matn": "Vilka ishladi! Rux seniki."
+ },
+ {
+  "id": "az2sfwn",
+  "matn": "Ot qora shohga ham, burchakdagi ruxga ham sakray oladigan katakni top."
+ },
+ {
+  "id": "a61o6n0",
+  "matn": "Piyoda ham vilka qila oladi! Ikki donaga birdan hujum qil."
+ },
+ {
+  "id": "a1gtoaa9",
+  "matn": "Piyoda vilkasi! Raqib donalaridan birini yo'qotadi."
+ },
+ {
+  "id": "azsk5on",
+  "matn": "Piyoda qiyshiq uradi. Uni ikki qora dona orasiga yur."
+ },
+ {
+  "id": "a1guyus4",
+  "matn": "Bog'lash — dona orqasida qimmatroq dona yoki shoh turgani uchun qimirlay olmaydi. Bu ot qimirlasa, shohga shax bo'ladi."
+ },
+ {
+  "id": "ap9kme7",
+  "matn": "Fil bilan qora otni shohga bog'la."
+ },
+ {
+  "id": "a8uylpo",
+  "matn": "Zo'r! Ot endi qimirlay olmaydi."
+ },
+ {
+  "id": "a1wimld4",
+  "matn": "Fil, ot va qora shoh bir qiyshiq chiziqda tursin."
+ },
+ {
+  "id": "a1pv0huv",
+  "matn": "Bir yurishda mot qo'y."
+ },
+ {
+  "id": "a1clivme",
+  "matn": "Mot!"
+ },
+ {
+  "id": "a676gso",
+  "matn": "Farzin va fil birga ishlaydi. Mot qo'y!"
+ },
+ {
+  "id": "aibalmn",
+  "matn": "Mot! Bu juda mashhur mot."
+ },
+ {
+  "id": "a1rarriv",
+  "matn": "f7 katak faqat qora shoh tomonidan himoyalangan."
+ },
+ {
+  "id": "a1htplmu",
+  "matn": "Ikki yurishda mot qo'y. Ikki rux birga hujum qilsin!"
+ },
+ {
+  "id": "auyebj",
+  "matn": "Ikki yurishli mot! Sen haqiqiy shaxmatchisan."
+ },
+ {
+  "id": "ay0qobk",
+  "matn": "Avval rux bilan shax ber, qora rux uni ursa, ikkinchi rux uradi."
+ },
+ {
+  "id": "amfqlbe",
+  "matn": "O'yin oxirida donalar kam qoladi. Shoh ham hujumga qo'shilishi kerak."
+ },
+ {
+  "id": "a1oqwkra",
+  "matn": "Rux bilan mot qo'y."
+ },
+ {
+  "id": "a1os22ch",
+  "matn": "Mot! Shoh va rux birga zo'r."
+ },
+ {
+  "id": "a1ib9lrx",
+  "matn": "Ikki rux zinapoya qilib mot qo'yadi. Birinchi rux shohning yo'lini to'ssin."
+ },
+ {
+  "id": "a9dzolv",
+  "matn": "Zinapoya mot! Ajoyib."
+ },
+ {
+  "id": "asxnyhz",
+  "matn": "Bir rux yettinchi qatorni yopsin, ikkinchisi sakkizinchi qatorda shax bersin."
+ },
+ {
+  "id": "a113vpvx",
+  "matn": "Farzin bilan mot qo'y."
+ },
+ {
+  "id": "a1hjlhky",
+  "matn": "Qora shoh a-chiziqdan qochib qutula olmasin."
+ },
+ {
+  "id": "ap3uy2q",
+  "matn": "Ehtiyot bo'l! Qora shohga hujum qilmay turib, uning yuradigan hamma kataklarini yopib qo'ysang, shoh qimirlay olmay qoladi. Bu pat deyiladi: o'yin durang bo'ladi, hech kim yutmaydi. Shuning uchun oxirgi yurishda shohga albatta hujum qil."
+ },
+ {
+  "id": "a3a7rkk",
+  "matn": "Taxtadagi oq otni bos. U ot boshiga o'xshaydi. Bilmasang, \"Bilmayman\"ni bos."
+ },
+ {
+  "id": "ailbg4o",
+  "matn": "Farzinni bos."
+ },
+ {
+  "id": "agjthu5",
+  "matn": "Otni yulduzchaga olib bor."
+ },
+ {
+  "id": "a1c7ofc6",
+  "matn": "Oq piyoda bilan qora donani ur."
+ },
+ {
+  "id": "avtpow5",
+  "matn": "Rux bilan qora piyodani ur."
+ },
+ {
+  "id": "a1d3cv1c",
+  "matn": "Qora rux sening shohingga hujum qilyapti — buni shax deyiladi. Shohingni qutqar. Bilmasang, \"Bilmayman\"ni bos."
+ },
+ {
+  "id": "a1ak8xsy",
+  "matn": "Rokirovka — shoh va rux bir yurishda joy almashadi. Rokirovka qila olasanmi? Bilmasang, \"Bilmayman\"ni bos."
+ },
+ {
+  "id": "aocpepi",
+  "matn": "Mot — shohga shunday hujumki, uni hech qanday qutqarib bo'lmaydi. Bir yurishda mot qo'y. Bilmasang, \"Bilmayman\"ni bos."
+ },
+ {
+  "id": "ajtv7b1",
+  "matn": "Yana bir mot: farzin bilan qora shohni qutqarib bo'lmaydigan hujum qil."
+ },
+ {
+  "id": "auh0i79",
+  "matn": "Ot bilan bir yurishda ikki qora donaga birdan hujum qil. Bilmasang, \"Bilmayman\"ni bos."
+ },
+ {
+  "id": "a136wdoa",
+  "matn": "Eng kuchli yurishni top: bir yurishda mot bor."
+ },
+ {
+  "id": "a1b7yyjw",
+  "matn": "Shax — shohga hujum. Raqib donasi keyingi yurishda shohni ura oladigan bo'lsa, bu shax. Shax bo'lsa, shohni darhol qutqarish kerak."
+ },
+ {
+  "id": "a8nt37g",
+  "matn": "Mot — shohga hujum bor va uni hech qanday qutqarib bo'lmaydi. Mot qo'ygan tomon yutadi."
+ },
+ {
+  "id": "a1die36e",
+  "matn": "Pat — shohga hujum yo'q, lekin yuradigan birorta ham yurish yo'q. Bunda o'yin durang bo'ladi."
+ },
+ {
+  "id": "a8piapg",
+  "matn": "Durang — hech kim yutmagan o'yin. Teng natija."
+ },
+ {
+  "id": "aw38f77",
+  "matn": "Rokirovka — shoh ikki katak yonga yuradi, rux esa uning ustidan sakrab yoniga o'tadi. Shohni xavfsiz joyga olish uchun."
+ },
+ {
+  "id": "a1bm7tcd",
+  "matn": "Vilka — bitta dona bir vaqtda ikkita donaga hujum qiladi. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "a1vfuntb",
+  "matn": "Bog'lash — dona qimirlay olmaydi, chunki orqasida shoh yoki qimmatroq dona turibdi."
+ },
+ {
+  "id": "abq4awi",
+  "matn": "Himoyasiz dona — uni hech kim qo'riqlamayapti. Bunday donani bepul urib olish mumkin."
+ },
+ {
+  "id": "a16imkvb",
+  "matn": "Endshpil — o'yinning oxiri, taxtada donalar kam qolganda."
+ },
+ {
+  "id": "a17z873g",
+  "matn": "Diagonal — qiyshiq chiziq, kataklar burchakma-burchak tutashgan yo'l."
+ },
+ {
+  "id": "akfjmqn",
+  "matn": "Ruxni yulduzchaga olib bor."
+ },
+ {
+  "id": "a1syctla",
+  "matn": "Barakalla! Rux yulduzchaga yetdi."
+ },
+ {
+  "id": "ahzetbo",
+  "matn": "Rux qizil ramkali katakka bir yurishda bora oladimi?"
+ },
+ {
+  "id": "a1wo28re",
+  "matn": "To'g'ri! Rux u yerga bora oladi."
+ },
+ {
+  "id": "a18przqi",
+  "matn": "Aslida bora oladi. Yashil kataklarga qara."
+ },
+ {
+  "id": "aqm3twi",
+  "matn": "Ha"
+ },
+ {
+  "id": "amrmxmh",
+  "matn": "Yo'q"
+ },
+ {
+  "id": "a1k0jtac",
+  "matn": "Rux uchta qizil katakdan qaysi biriga bora oladi? Uni bos."
+ },
+ {
+  "id": "a17n7g2r",
+  "matn": "To'g'ri! Rux shu katakka bora oladi."
+ },
+ {
+  "id": "a1qb0sc8",
+  "matn": "To'g'ri! Rux u yerga bora olmaydi."
+ },
+ {
+  "id": "a14wqpye",
+  "matn": "Yo'q, bora olmaydi. Yashil kataklarga qara."
+ },
+ {
+  "id": "afn4fd4",
+  "matn": "Rux bilan qora piyodalardan birini ur. Qaysi biriga yeta olasan?"
+ },
+ {
+  "id": "atst7kt",
+  "matn": "Zo'r! Rux qora piyodani urdi."
+ },
+ {
+  "id": "antud1d",
+  "matn": "Qaysi dona yulduzchaga bir yurishda yeta oladi? O'sha donani bos."
+ },
+ {
+  "id": "a1f031v0",
+  "matn": "To'g'ri! Rux yeta oladi."
+ },
+ {
+  "id": "a19aphzx",
+  "matn": "Rux bilan ikkala yulduzchani yig'."
+ },
+ {
+  "id": "a21ggz0",
+  "matn": "Ruxning hamma yo'llarini top: rux bora oladigan har bir katakni bos."
+ },
+ {
+  "id": "a6u4xxu",
+  "matn": "Barakalla! Rux borishi mumkin bo'lgan hamma kataklarni topding."
+ },
+ {
+  "id": "a1ffn1iy",
+  "matn": "Barakalla! Fil yulduzchaga yetdi."
+ },
+ {
+  "id": "a1qwcxq0",
+  "matn": "Fil qizil ramkali katakka bir yurishda bora oladimi?"
+ },
+ {
+  "id": "alhqbw6",
+  "matn": "To'g'ri! Fil u yerga bora oladi."
+ },
+ {
+  "id": "a1bxbpdk",
+  "matn": "Fil uchta qizil katakdan qaysi biriga bora oladi? Uni bos."
+ },
+ {
+  "id": "arox99j",
+  "matn": "To'g'ri! Fil shu katakka bora oladi."
+ },
+ {
+  "id": "an93ep8",
+  "matn": "Filning hamma yo'llarini top: fil bora oladigan har bir katakni bos."
+ },
+ {
+  "id": "azj1hm6",
+  "matn": "Barakalla! Fil borishi mumkin bo'lgan hamma kataklarni topding."
+ },
+ {
+  "id": "a18zrqbg",
+  "matn": "Fil bilan qora piyodalardan birini ur. Qaysi biriga yeta olasan?"
+ },
+ {
+  "id": "a1yqkoqh",
+  "matn": "Zo'r! Fil qora piyodani urdi."
+ },
+ {
+  "id": "a13v2yag",
+  "matn": "To'g'ri! Fil yeta oladi."
+ },
+ {
+  "id": "afvqvnd",
+  "matn": "Fil bilan ikkala yulduzchani yig'."
+ },
+ {
+  "id": "ahnrs7g",
+  "matn": "To'g'ri! Fil u yerga bora olmaydi."
+ },
+ {
+  "id": "aj80zho",
+  "matn": "Farzinni yulduzchaga olib bor."
+ },
+ {
+  "id": "a169eq3j",
+  "matn": "Barakalla! Farzin yulduzchaga yetdi."
+ },
+ {
+  "id": "avt86al",
+  "matn": "Farzin qizil ramkali katakka bir yurishda bora oladimi?"
+ },
+ {
+  "id": "a1l9gauv",
+  "matn": "To'g'ri! Farzin u yerga bora olmaydi."
+ },
+ {
+  "id": "a1cgy4mh",
+  "matn": "Farzin uchta qizil katakdan qaysi biriga bora oladi? Uni bos."
+ },
+ {
+  "id": "arecg5g",
+  "matn": "To'g'ri! Farzin shu katakka bora oladi."
+ },
+ {
+  "id": "aqplahd",
+  "matn": "Farzin bilan qora piyodalardan birini ur. Qaysi biriga yeta olasan?"
+ },
+ {
+  "id": "a15gfwoo",
+  "matn": "Zo'r! Farzin qora piyodani urdi."
+ },
+ {
+  "id": "augid8v",
+  "matn": "To'g'ri! Farzin yeta oladi."
+ },
+ {
+  "id": "a27406k",
+  "matn": "Farzin bilan ikkala yulduzchani yig'."
+ },
+ {
+  "id": "a1aiai9p",
+  "matn": "To'g'ri! Farzin u yerga bora oladi."
+ },
+ {
+  "id": "awd4gbu",
+  "matn": "Shohni yulduzchaga olib bor."
+ },
+ {
+  "id": "a4nfna1",
+  "matn": "Barakalla! Shoh yulduzchaga yetdi."
+ },
+ {
+  "id": "a1k7tkcj",
+  "matn": "Shoh qizil ramkali katakka bir yurishda bora oladimi?"
+ },
+ {
+  "id": "avvnp41",
+  "matn": "To'g'ri! Shoh u yerga bora olmaydi."
+ },
+ {
+  "id": "az1pf1z",
+  "matn": "Shoh uchta qizil katakdan qaysi biriga bora oladi? Uni bos."
+ },
+ {
+  "id": "a5if2vi",
+  "matn": "To'g'ri! Shoh shu katakka bora oladi."
+ },
+ {
+  "id": "a11guz3e",
+  "matn": "Shohning hamma yo'llarini top: shoh bora oladigan har bir katakni bos."
+ },
+ {
+  "id": "a7b9u3p",
+  "matn": "Barakalla! Shoh borishi mumkin bo'lgan hamma kataklarni topding."
+ },
+ {
+  "id": "a1oo8pkl",
+  "matn": "To'g'ri! Shoh yeta oladi."
+ },
+ {
+  "id": "a106nc1a",
+  "matn": "Shoh bilan ikkala yulduzchani yig'."
+ },
+ {
+  "id": "a9oyo0f",
+  "matn": "To'g'ri! Shoh u yerga bora oladi."
+ },
+ {
+  "id": "a1lp81qw",
+  "matn": "Barakalla! Ot yulduzchaga yetdi."
+ },
+ {
+  "id": "a1egmf9m",
+  "matn": "Ot qizil ramkali katakka bir yurishda bora oladimi?"
+ },
+ {
+  "id": "ab4bo1k",
+  "matn": "To'g'ri! Ot u yerga bora oladi."
+ },
+ {
+  "id": "a2itu9e",
+  "matn": "Ot uchta qizil katakdan qaysi biriga bora oladi? Uni bos."
+ },
+ {
+  "id": "abvaiq9",
+  "matn": "To'g'ri! Ot shu katakka bora oladi."
+ },
+ {
+  "id": "a1mvau8w",
+  "matn": "Otning hamma yo'llarini top: ot bora oladigan har bir katakni bos."
+ },
+ {
+  "id": "a1n9759s",
+  "matn": "Barakalla! Ot borishi mumkin bo'lgan hamma kataklarni topding."
+ },
+ {
+  "id": "axhegzu",
+  "matn": "Ot bilan qora piyodalardan birini ur. Qaysi biriga yeta olasan?"
+ },
+ {
+  "id": "a1b004cp",
+  "matn": "Zo'r! Ot qora piyodani urdi."
+ },
+ {
+  "id": "a6hbcu6",
+  "matn": "To'g'ri! Ot yeta oladi."
+ },
+ {
+  "id": "a1d78yt3",
+  "matn": "Ot bilan ikkala yulduzchani yig'."
+ },
+ {
+  "id": "arn5t72",
+  "matn": "To'g'ri! Ot u yerga bora olmaydi."
+ },
+ {
+  "id": "a17qd5y2",
+  "matn": "Piyodani yulduzchaga olib bor."
+ },
+ {
+  "id": "a1gdz2uh",
+  "matn": "Barakalla! Piyoda yulduzchaga yetdi."
+ },
+ {
+  "id": "a1jqfxqr",
+  "matn": "Piyoda qizil ramkali katakka bir yurishda bora oladimi?"
+ },
+ {
+  "id": "aew6wjx",
+  "matn": "To'g'ri! Piyoda u yerga bora olmaydi."
+ },
+ {
+  "id": "a1dwb05j",
+  "matn": "Piyoda uchta qizil katakdan qaysi biriga bora oladi? Uni bos."
+ },
+ {
+  "id": "a1b764vu",
+  "matn": "To'g'ri! Piyoda shu katakka bora oladi."
+ },
+ {
+  "id": "a1yezpmi",
+  "matn": "Piyodaning hamma yo'llarini top: piyoda bora oladigan har bir katakni bos."
+ },
+ {
+  "id": "a8y6jpx",
+  "matn": "Barakalla! Piyoda borishi mumkin bo'lgan hamma kataklarni topding."
+ },
+ {
+  "id": "a107o437",
+  "matn": "Piyoda bilan qora piyodalardan birini ur. Qaysi biriga yeta olasan?"
+ },
+ {
+  "id": "alfr6xi",
+  "matn": "Zo'r! Piyoda qora piyodani urdi."
+ },
+ {
+  "id": "a1udjupl",
+  "matn": "To'g'ri! Piyoda yeta oladi."
+ },
+ {
+  "id": "a4u8oam",
+  "matn": "Piyoda bilan ikkala yulduzchani yig'."
+ },
+ {
+  "id": "a12j82hv",
+  "matn": "To'g'ri! Piyoda u yerga bora oladi."
+ },
+ {
+  "id": "a4oj0bb",
+  "matn": "Qaysi biri qimmatroq: ot yoki piyoda?"
+ },
+ {
+  "id": "a2dijr4",
+  "matn": "To'g'ri! Ot 3 ochko, piyoda 1 ochko."
+ },
+ {
+  "id": "a1fynooe",
+  "matn": "Ot 3 ochko, piyoda 1 ochko."
+ },
+ {
+  "id": "a1a3eqkh",
+  "matn": "Piyoda"
+ },
+ {
+  "id": "a1is0n4d",
+  "matn": "Fil ikki qora donani ura oladi. Qimmatrog'ini ur!"
+ },
+ {
+  "id": "a1lz92k3",
+  "matn": "To'g'ri! Qimmatroq donani yutding."
+ },
+ {
+  "id": "a12up9o7",
+  "matn": "Ot ikki qora donani ura oladi. Qimmatrog'ini ur!"
+ },
+ {
+  "id": "a1ux60wh",
+  "matn": "Qaysi biri qimmatroq: ot yoki farzin?"
+ },
+ {
+  "id": "ao6ctr6",
+  "matn": "To'g'ri! Ot 3 ochko, farzin 9 ochko."
+ },
+ {
+  "id": "a1ry2758",
+  "matn": "Ot 3 ochko, farzin 9 ochko."
+ },
+ {
+  "id": "a3cb903",
+  "matn": "Farzin"
+ },
+ {
+  "id": "a1bjmaoc",
+  "matn": "Qaysi biri qimmatroq: farzin yoki piyoda?"
+ },
+ {
+  "id": "a11lxp15",
+  "matn": "To'g'ri! Farzin 9 ochko, piyoda 1 ochko."
+ },
+ {
+  "id": "a11q0xv3",
+  "matn": "Farzin 9 ochko, piyoda 1 ochko."
+ },
+ {
+  "id": "a5e3xi7",
+  "matn": "Qaysi biri qimmatroq: farzin yoki fil?"
+ },
+ {
+  "id": "a1tv1zs2",
+  "matn": "To'g'ri! Farzin 9 ochko, fil 3 ochko."
+ },
+ {
+  "id": "a1uft3wo",
+  "matn": "Farzin 9 ochko, fil 3 ochko."
+ },
+ {
+  "id": "abhvl3o",
+  "matn": "Fil"
+ },
+ {
+  "id": "ak97e0d",
+  "matn": "Qaysi biri qimmatroq: farzin yoki ot?"
+ },
+ {
+  "id": "a1bwqmaa",
+  "matn": "To'g'ri! Farzin 9 ochko, ot 3 ochko."
+ },
+ {
+  "id": "a1vluyp0",
+  "matn": "Farzin 9 ochko, ot 3 ochko."
+ },
+ {
+  "id": "a1b0g6wp",
+  "matn": "Qaysi biri qimmatroq: piyoda yoki rux?"
+ },
+ {
+  "id": "awjwuje",
+  "matn": "To'g'ri! Piyoda 1 ochko, rux 5 ochko."
+ },
+ {
+  "id": "a1p546dk",
+  "matn": "Piyoda 1 ochko, rux 5 ochko."
+ },
+ {
+  "id": "a13xoxei",
+  "matn": "Farzin ikki qora donani ura oladi. Qimmatrog'ini ur!"
+ },
+ {
+  "id": "a1i1jngr",
+  "matn": "Qaysi biri qimmatroq: rux yoki farzin?"
+ },
+ {
+  "id": "a1pzjqb2",
+  "matn": "To'g'ri! Rux 5 ochko, farzin 9 ochko."
+ },
+ {
+  "id": "a1fe0b28",
+  "matn": "Rux 5 ochko, farzin 9 ochko."
+ },
+ {
+  "id": "a1mvds7n",
+  "matn": "Qaysi biri qimmatroq: farzin yoki rux?"
+ },
+ {
+  "id": "a1xtvh80",
+  "matn": "To'g'ri! Farzin 9 ochko, rux 5 ochko."
+ },
+ {
+  "id": "a18y9b36",
+  "matn": "Farzin 9 ochko, rux 5 ochko."
+ },
+ {
+  "id": "a1ls0ggx",
+  "matn": "Rux ikki qora donani ura oladi. Qimmatrog'ini ur!"
+ },
+ {
+  "id": "asxw3e5",
+  "matn": "Qaysi biri qimmatroq: piyoda yoki fil?"
+ },
+ {
+  "id": "axodhf4",
+  "matn": "To'g'ri! Piyoda 1 ochko, fil 3 ochko."
+ },
+ {
+  "id": "a1r51r2i",
+  "matn": "Piyoda 1 ochko, fil 3 ochko."
+ },
+ {
+  "id": "agxq0lw",
+  "matn": "Qaysi biri qimmatroq: rux yoki fil?"
+ },
+ {
+  "id": "auoptyl",
+  "matn": "To'g'ri! Rux 5 ochko, fil 3 ochko."
+ },
+ {
+  "id": "ackt13f",
+  "matn": "Rux 5 ochko, fil 3 ochko."
+ },
+ {
+  "id": "a1e4g5em",
+  "matn": "Qaysi biri qimmatroq: ot yoki rux?"
+ },
+ {
+  "id": "ao53m57",
+  "matn": "To'g'ri! Ot 3 ochko, rux 5 ochko."
+ },
+ {
+  "id": "a1inznwt",
+  "matn": "Ot 3 ochko, rux 5 ochko."
+ },
+ {
+  "id": "a1qaikrs",
+  "matn": "Qaysi biri qimmatroq: piyoda yoki farzin?"
+ },
+ {
+  "id": "awvvm79",
+  "matn": "To'g'ri! Piyoda 1 ochko, farzin 9 ochko."
+ },
+ {
+  "id": "a15o4bab",
+  "matn": "Piyoda 1 ochko, farzin 9 ochko."
+ },
+ {
+  "id": "ai16hho",
+  "matn": "Qaysi biri qimmatroq: fil yoki rux?"
+ },
+ {
+  "id": "amqsgtd",
+  "matn": "To'g'ri! Fil 3 ochko, rux 5 ochko."
+ },
+ {
+  "id": "a1v8me1z",
+  "matn": "Fil 3 ochko, rux 5 ochko."
+ },
+ {
+  "id": "a116es9z",
+  "matn": "Qaysi biri qimmatroq: piyoda yoki ot?"
+ },
+ {
+  "id": "a1h3equk",
+  "matn": "To'g'ri! Piyoda 1 ochko, ot 3 ochko."
+ },
+ {
+  "id": "a1yzz0pm",
+  "matn": "Piyoda 1 ochko, ot 3 ochko."
+ },
+ {
+  "id": "ay1ln0b",
+  "matn": "To'g'ri! Rux 5 ochko, ot 3 ochko."
+ },
+ {
+  "id": "airvjmt",
+  "matn": "Rux 5 ochko, ot 3 ochko."
+ },
+ {
+  "id": "a1y3uh8l",
+  "matn": "Qaysi biri qimmatroq: rux yoki piyoda?"
+ },
+ {
+  "id": "aeorft8",
+  "matn": "To'g'ri! Rux 5 ochko, piyoda 1 ochko."
+ },
+ {
+  "id": "a5rxdu",
+  "matn": "Rux 5 ochko, piyoda 1 ochko."
+ },
+ {
+  "id": "a1rokyhr",
+  "matn": "Qaysi biri qimmatroq: fil yoki farzin?"
+ },
+ {
+  "id": "a2lfhd4",
+  "matn": "To'g'ri! Fil 3 ochko, farzin 9 ochko."
+ },
+ {
+  "id": "ak89l2",
+  "matn": "Fil 3 ochko, farzin 9 ochko."
+ },
+ {
+  "id": "a15sb7m1",
+  "matn": "Qaysi biri qimmatroq: fil yoki piyoda?"
+ },
+ {
+  "id": "au8pdga",
+  "matn": "To'g'ri! Fil 3 ochko, piyoda 1 ochko."
+ },
+ {
+  "id": "a1ycles4",
+  "matn": "Fil 3 ochko, piyoda 1 ochko."
+ },
+ {
+  "id": "a1im3h24",
+  "matn": "Qora shohga qara. Oq rux unga hujum qilyaptimi? Ya'ni shax bormi?"
+ },
+ {
+  "id": "a1n5zmv",
+  "matn": "To'g'ri! Rux shohga hujum qilyapti — bu shax."
+ },
+ {
+  "id": "a1lqkjwx",
+  "matn": "Shax bor: rux shohga yeta oladi."
+ },
+ {
+  "id": "a1u57bn7",
+  "matn": "Fil bilan qora shohga shax ber: shunday yurki, keyingi yurishda shohga yeta olsin."
+ },
+ {
+  "id": "a7x4p4u",
+  "matn": "Qora shohga qara. Oq ot unga hujum qilyaptimi? Ya'ni shax bormi?"
+ },
+ {
+  "id": "a15ww69u",
+  "matn": "To'g'ri! Shax yo'q: ot shohga yeta olmaydi."
+ },
+ {
+  "id": "a17x0ifo",
+  "matn": "Shax yo'q: ot shohga yeta olmaydi."
+ },
+ {
+  "id": "avv4anz",
+  "matn": "Rux bilan qora shohga shax ber: shunday yurki, keyingi yurishda shohga yeta olsin."
+ },
+ {
+  "id": "a1k8vql4",
+  "matn": "Qora shohga qara. Oq fil unga hujum qilyaptimi? Ya'ni shax bormi?"
+ },
+ {
+  "id": "a15q5l14",
+  "matn": "To'g'ri! Shax yo'q: fil shohga yeta olmaydi."
+ },
+ {
+  "id": "a13lny26",
+  "matn": "Shax yo'q: fil shohga yeta olmaydi."
+ },
+ {
+  "id": "ahj9qpe",
+  "matn": "Farzin bilan qora shohga shax ber: shunday yurki, keyingi yurishda shohga yeta olsin."
+ },
+ {
+  "id": "apth2tt",
+  "matn": "To'g'ri! Ot shohga hujum qilyapti — bu shax."
+ },
+ {
+  "id": "a4c6f4t",
+  "matn": "Shax bor: ot shohga yeta oladi."
+ },
+ {
+  "id": "a1de3hup",
+  "matn": "Qora shohga qara. Oq farzin unga hujum qilyaptimi? Ya'ni shax bormi?"
+ },
+ {
+  "id": "ag6vtdy",
+  "matn": "To'g'ri! Farzin shohga hujum qilyapti — bu shax."
+ },
+ {
+  "id": "avkf0yu",
+  "matn": "Shax bor: farzin shohga yeta oladi."
+ },
+ {
+  "id": "a27j6hx",
+  "matn": "Ot bilan qora shohga shax ber: shunday yurki, keyingi yurishda shohga yeta olsin."
+ },
+ {
+  "id": "aold0qt",
+  "matn": "To'g'ri! Shax yo'q: farzin shohga yeta olmaydi."
+ },
+ {
+  "id": "a1ntp0oz",
+  "matn": "Shax yo'q: farzin shohga yeta olmaydi."
+ },
+ {
+  "id": "a1x98bn0",
+  "matn": "To'g'ri! Shax yo'q: rux shohga yeta olmaydi."
+ },
+ {
+  "id": "aj38xcy",
+  "matn": "Shax yo'q: rux shohga yeta olmaydi."
+ },
+ {
+  "id": "a145wonv",
+  "matn": "To'g'ri! Fil shohga hujum qilyapti — bu shax."
+ },
+ {
+  "id": "a1dditl1",
+  "matn": "Shax bor: fil shohga yeta oladi."
+ },
+ {
+  "id": "a1srp0w3",
+  "matn": "Qora shohga qara. Bu mot, pat yoki faqat shaxmi?"
+ },
+ {
+  "id": "apw5805",
+  "matn": "To'g'ri! Bu mot: shohga shax, qochadigan joy ham yo'q."
+ },
+ {
+  "id": "ab9b5qb",
+  "matn": "Bu mot: shohga shax, qochadigan joy ham yo'q."
+ },
+ {
+  "id": "acdn8m8",
+  "matn": "Faqat shax"
+ },
+ {
+  "id": "a1ylrx2s",
+  "matn": "Bir yurishda mot qo'y: shohga hujum qil va unga qochadigan joy qoldirma."
+ },
+ {
+  "id": "a3y3rbz",
+  "matn": "Shohning qochadigan kataklarini sanab chiq."
+ },
+ {
+  "id": "ao8ai7g",
+  "matn": "Unday emas. Shohning qochadigan kataklarini sanab chiq."
+ },
+ {
+  "id": "a8vy00g",
+  "matn": "To'g'ri! Bu faqat shax: shoh qochib qutula oladi."
+ },
+ {
+  "id": "a1eivyly",
+  "matn": "Bu faqat shax: shoh qochib qutula oladi."
+ },
+ {
+  "id": "a3mzl3b",
+  "matn": "To'g'ri! Bu pat: shax yo'q, lekin shoh yura olmaydi. Durang."
+ },
+ {
+  "id": "ag73nh1",
+  "matn": "Bu pat: shax yo'q, lekin shoh yura olmaydi. Durang."
+ },
+ {
+  "id": "a1u74xwu",
+  "matn": "Vilka qil: bitta dona bilan ikki donaga hujum qil!"
+ },
+ {
+  "id": "an726sp",
+  "matn": "To'g'ri!"
+ },
+ {
+  "id": "a1svqkqf",
+  "matn": "Himoyasiz donani top va ur!"
+ },
+ {
+  "id": "a2zea84",
+  "matn": "Mot qo'y!"
+ },
+ {
+  "id": "a1t9gwdu",
+  "matn": "Mot! Raqib shohini qutqarib bo'lmaydi. Ajoyib g'alaba!"
+ },
+ {
+  "id": "a7pk4nj",
+  "matn": "Unday emas. Mot! Raqib shohini qutqarib bo'lmaydi. Ajoyib g'alaba!"
+ },
+ {
+  "id": "a142qt3p",
+  "matn": "Bu yerda mot qo'yish mumkin edi. Yashil strelka o'sha yurishni ko'rsatadi. Har doim avval shax beradigan yurishlarni tekshir."
+ },
+ {
+  "id": "a1aiao4l",
+  "matn": "Bu yerda mot qo'yish mumkin edi. Har doim avval shax beradigan yurishlarni tekshir."
+ },
+ {
+  "id": "a15zktzi",
+  "matn": "Unday emas. Bu yerda mot qo'yish mumkin edi. Har doim avval shax beradigan yurishlarni tekshir."
+ },
+ {
+  "id": "a1aw3ejl",
+  "matn": "Zo'r! Sen raqibning shohini yutding."
+ },
+ {
+  "id": "a1jgzzc8",
+  "matn": "Unday emas. Zo'r! Sen raqibning shohini yutding."
+ },
+ {
+  "id": "a8cvfhf",
+  "matn": "Zo'r! Sen raqibning farzinini yutding."
+ },
+ {
+  "id": "a3w0uny",
+  "matn": "Unday emas. Zo'r! Sen raqibning farzinini yutding."
+ },
+ {
+  "id": "a1f27c48",
+  "matn": "Zo'r! Sen raqibning ruxini yutding."
+ },
+ {
+  "id": "a16077zz",
+  "matn": "Unday emas. Zo'r! Sen raqibning ruxini yutding."
+ },
+ {
+  "id": "aaunm70",
+  "matn": "Zo'r! Sen raqibning filini yutding."
+ },
+ {
+  "id": "a5cge17",
+  "matn": "Unday emas. Zo'r! Sen raqibning filini yutding."
+ },
+ {
+  "id": "aqbx5e2",
+  "matn": "Zo'r! Sen raqibning otini yutding."
+ },
+ {
+  "id": "a1jof9q3",
+  "matn": "Unday emas. Zo'r! Sen raqibning otini yutding."
+ },
+ {
+  "id": "aj1i96q",
+  "matn": "Zo'r! Sen raqibning piyodasini yutding."
+ },
+ {
+  "id": "apn7ykd",
+  "matn": "Unday emas. Zo'r! Sen raqibning piyodasini yutding."
+ },
+ {
+  "id": "as4t5oe",
+  "matn": "Vilka! Shohing bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "azlc71t",
+  "matn": "Unday emas. Vilka! Shohing bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "a1j3akjo",
+  "matn": "Vilka! Farzining bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "a14qwa1v",
+  "matn": "Unday emas. Vilka! Farzining bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "a1n93sjr",
+  "matn": "Vilka! Ruxing bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "a1nmay2q",
+  "matn": "Unday emas. Vilka! Ruxing bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "atzgq6b",
+  "matn": "Vilka! Filing bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "a1lru0vq",
+  "matn": "Unday emas. Vilka! Filing bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "axmfsu1",
+  "matn": "Vilka! Oting bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "awnvsau",
+  "matn": "Unday emas. Vilka! Oting bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "a1642xm5",
+  "matn": "Vilka! Piyodang bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "aq6khps",
+  "matn": "Unday emas. Vilka! Piyodang bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi."
+ },
+ {
+  "id": "a8n7tl0",
+  "matn": "Yaxshi! Raqibning shohini urding."
+ },
+ {
+  "id": "alj8uv7",
+  "matn": "Unday emas. Yaxshi! Raqibning shohini urding."
+ },
+ {
+  "id": "asy3ium",
+  "matn": "Yaxshi! Raqibning farzinini urding."
+ },
+ {
+  "id": "a1oaydp5",
+  "matn": "Unday emas. Yaxshi! Raqibning farzinini urding."
+ },
+ {
+  "id": "aiqm603",
+  "matn": "Yaxshi! Raqibning ruxini urding."
+ },
+ {
+  "id": "aonzesa",
+  "matn": "Unday emas. Yaxshi! Raqibning ruxini urding."
+ },
+ {
+  "id": "a1m2jk07",
+  "matn": "Yaxshi! Raqibning filini urding."
+ },
+ {
+  "id": "a1m8ahiu",
+  "matn": "Unday emas. Yaxshi! Raqibning filini urding."
+ },
+ {
+  "id": "a15t60cl",
+  "matn": "Yaxshi! Raqibning otini urding."
+ },
+ {
+  "id": "a14wccqu",
+  "matn": "Unday emas. Yaxshi! Raqibning otini urding."
+ },
+ {
+  "id": "a1uaw425",
+  "matn": "Yaxshi! Raqibning piyodasini urding."
+ },
+ {
+  "id": "ab2eazk",
+  "matn": "Unday emas. Yaxshi! Raqibning piyodasini urding."
+ },
+ {
+  "id": "a67wb4g",
+  "matn": "Yaxshi! Rokirovka shohni xavfsiz joyga oldi."
+ },
+ {
+  "id": "aek6fzl",
+  "matn": "Unday emas. Yaxshi! Rokirovka shohni xavfsiz joyga oldi."
+ },
+ {
+  "id": "awaai30",
+  "matn": "Shax! Raqib shohini qutqarishga majbur."
+ },
+ {
+  "id": "a1yj4fyb",
+  "matn": "Unday emas. Shax! Raqib shohini qutqarishga majbur."
+ },
+ {
+  "id": "as9oqbz",
+  "matn": "Yaxshi! Shohni o'yinga chiqarding."
+ },
+ {
+  "id": "aa0qina",
+  "matn": "Unday emas. Yaxshi! Shohni o'yinga chiqarding."
+ },
+ {
+  "id": "a1x0fgzh",
+  "matn": "Yaxshi! Farzinni o'yinga chiqarding."
+ },
+ {
+  "id": "a17cxjw8",
+  "matn": "Unday emas. Yaxshi! Farzinni o'yinga chiqarding."
+ },
+ {
+  "id": "a1k9yt5g",
+  "matn": "Yaxshi! Ruxni o'yinga chiqarding."
+ },
+ {
+  "id": "a1k8bxqv",
+  "matn": "Unday emas. Yaxshi! Ruxni o'yinga chiqarding."
+ },
+ {
+  "id": "aycsze0",
+  "matn": "Yaxshi! Filni o'yinga chiqarding."
+ },
+ {
+  "id": "a1qdrx7v",
+  "matn": "Unday emas. Yaxshi! Filni o'yinga chiqarding."
+ },
+ {
+  "id": "a1jxpdzg",
+  "matn": "Yaxshi! Otni o'yinga chiqarding."
+ },
+ {
+  "id": "a1saihg5",
+  "matn": "Unday emas. Yaxshi! Otni o'yinga chiqarding."
+ },
+ {
+  "id": "a1vkcwxz",
+  "matn": "Yaxshi! Piyodani o'yinga chiqarding."
+ },
+ {
+  "id": "a5uer6e",
+  "matn": "Unday emas. Yaxshi! Piyodani o'yinga chiqarding."
+ },
+ {
+  "id": "a55rhin",
+  "matn": "Bu eng yaxshi yurish!"
+ },
+ {
+  "id": "aoo3fdk",
+  "matn": "Unday emas. Bu eng yaxshi yurish!"
+ },
+ {
+  "id": "a3lb6rf",
+  "matn": "Yaxshi yurish."
+ },
+ {
+  "id": "awl7m6",
+  "matn": "Unday emas. Yaxshi yurish."
+ },
+ {
+  "id": "abwz21f",
+  "matn": "Ehtiyot bo'l! Endi raqib bir yurishda mot qo'ya oladi. Shohingni himoya qilish kerak edi."
+ },
+ {
+  "id": "anxe79o",
+  "matn": "Unday emas. Ehtiyot bo'l! Endi raqib bir yurishda mot qo'ya oladi. Shohingni himoya qilish kerak edi."
+ },
+ {
+  "id": "ak0q18e",
+  "matn": "Shohni xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "a1q1l4ad",
+  "matn": "Unday emas. Shohni xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "a129smt8",
+  "matn": "Farzinni xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "a8nsk5z",
+  "matn": "Unday emas. Farzinni xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "a1hzrkcd",
+  "matn": "Ruxni xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "a1na71sg",
+  "matn": "Unday emas. Ruxni xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "a170d5tl",
+  "matn": "Filni xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "ajityf0",
+  "matn": "Unday emas. Filni xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "a1ha057z",
+  "matn": "Otni xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "a1lt6yxk",
+  "matn": "Unday emas. Otni xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "akj4r4e",
+  "matn": "Piyodani xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "aa5bsil",
+  "matn": "Unday emas. Piyodani xavfli katakka qo'yding: raqib uni urib oladi."
+ },
+ {
+  "id": "a1ai40zd",
+  "matn": "Sening shohing himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "a1h5qp2i",
+  "matn": "Unday emas. Sening shohing himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "ag639sb",
+  "matn": "Sening farzining himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "afrafaw",
+  "matn": "Unday emas. Sening farzining himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "ac5ef1g",
+  "matn": "Sening ruxing himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "av6y9p1",
+  "matn": "Unday emas. Sening ruxing himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "a1r87ti8",
+  "matn": "Sening filing himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "a16i7ill",
+  "matn": "Unday emas. Sening filing himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "a1f89htm",
+  "matn": "Sening oting himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "a18azipl",
+  "matn": "Unday emas. Sening oting himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "a193ieta",
+  "matn": "Sening piyodang himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "a12es4tr",
+  "matn": "Unday emas. Sening piyodang himoyasiz qoldi: raqib uni urib oladi."
+ },
+ {
+  "id": "anfpe06",
+  "matn": "Raqibning shohi himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "a1bfnyuf",
+  "matn": "Unday emas. Raqibning shohi himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "a1tu357w",
+  "matn": "Raqibning farzini himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "a6mjkhl",
+  "matn": "Unday emas. Raqibning farzini himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "a52z5xx",
+  "matn": "Raqibning ruxi himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "a1fvnr2u",
+  "matn": "Unday emas. Raqibning ruxi himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "a1dr3qyp",
+  "matn": "Raqibning fili himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "arwighm",
+  "matn": "Unday emas. Raqibning fili himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "aufv4z5",
+  "matn": "Raqibning oti himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "a67kawo",
+  "matn": "Unday emas. Raqibning oti himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "atiukqr",
+  "matn": "Raqibning piyodasi himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "awwwmuo",
+  "matn": "Unday emas. Raqibning piyodasi himoyasiz edi. Uni urib olsang bo'lardi."
+ },
+ {
+  "id": "a12id05h",
+  "matn": "Bundan yaxshiroq yurish bor edi. Yashil strelkaga qara."
+ },
+ {
+  "id": "a1wbaxe8",
+  "matn": "Bundan yaxshiroq yurish bor edi."
+ },
+ {
+  "id": "a1b80521",
+  "matn": "Unday emas. Bundan yaxshiroq yurish bor edi."
+ },
+ {
+  "id": "a5dumn8",
+  "matn": "Shoshilma: avval raqibning donalari nimaga hujum qilayotganini qara."
+ },
+ {
+  "id": "aip2zu5",
+  "matn": "Unday emas. Shoshilma: avval raqibning donalari nimaga hujum qilayotganini qara."
+ },
+ {
+  "id": "ablnw4l",
+  "matn": "Unday emas. Farzin 9 ochko, piyoda esa 1."
+ },
+ {
+  "id": "awls94h",
+  "matn": "Unday emas. Piyodani himoyalayotgan dona bor. Boshqa donaga qara."
+ },
+ {
+  "id": "a156rjgn",
+  "matn": "Unday emas. Fil faqat qiyshiq yuradi. Ruxni to'g'ri chiziq bo'ylab qochir."
+ },
+ {
+  "id": "a15b2udn",
+  "matn": "Unday emas. Ot sakraydigan kataklardan uzoqroq tur."
+ },
+ {
+  "id": "ayrt3oi",
+  "matn": "Unday emas. Farzin to'g'ri va qiyshiq yuradi. Shoh turgan chiziqqa chiq."
+ },
+ {
+  "id": "a16etm67",
+  "matn": "Unday emas. Shohni yon tomonga yur yoki fil bilan orani to's."
+ },
+ {
+  "id": "ay6wtv3",
+  "matn": "Unday emas. Shoh ham ura oladi, faqat bir katak."
+ },
+ {
+  "id": "a1kmuzoe",
+  "matn": "Unday emas. Qora shohning oldini o'z piyodalari to'sib turibdi. Orqa qatorga qara."
+ },
+ {
+  "id": "alllq0n",
+  "matn": "Unday emas. Qora shoh faqat yuqori qator bo'ylab qocha oladi."
+ },
+ {
+  "id": "awwe1il",
+  "matn": "Unday emas. Shohni bosgandan keyin g1 yoki c1 katakni bos."
+ },
+ {
+  "id": "af98gq3",
+  "matn": "Unday emas. Shoh va farzin oldidagi piyodalardan birini tanla."
+ },
+ {
+  "id": "a1qnyg42",
+  "matn": "Unday emas. Otlar f3 yoki c3 katakka chiqadi."
+ },
+ {
+  "id": "ao80cns",
+  "matn": "Unday emas. Shoh yonidagi filni ikki qadam oldinga qo'y."
+ },
+ {
+  "id": "arfsks3",
+  "matn": "Unday emas. Qaysi oq dona e4 katakka yeta oladi?"
+ },
+ {
+  "id": "a13i7re6",
+  "matn": "Unday emas. Ot qora shohga ham, burchakdagi ruxga ham sakray oladigan katakni top."
+ },
+ {
+  "id": "a16x5er0",
+  "matn": "Unday emas. Piyoda qiyshiq uradi. Uni ikki qora dona orasiga yur."
+ },
+ {
+  "id": "a1u9obf3",
+  "matn": "Unday emas. Fil, ot va qora shoh bir qiyshiq chiziqda tursin."
+ },
+ {
+  "id": "a1vm5az2",
+  "matn": "Unday emas. f7 katak faqat qora shoh tomonidan himoyalangan."
+ },
+ {
+  "id": "aayx1nx",
+  "matn": "Unday emas. Avval rux bilan shax ber, qora rux uni ursa, ikkinchi rux uradi."
+ },
+ {
+  "id": "aih4qig",
+  "matn": "Unday emas. Bir rux yettinchi qatorni yopsin, ikkinchisi sakkizinchi qatorda shax bersin."
+ },
+ {
+  "id": "a8614x7",
+  "matn": "Unday emas. Qora shoh a-chiziqdan qochib qutula olmasin."
+ },
+ {
+  "id": "a1h16vbz",
+  "matn": "Barakalla!"
+ },
+ {
+  "id": "au3yozd",
+  "matn": "Shohni urib bo'lmaydi! Unga hujum qiladigan katakka yur."
+ },
+ {
+  "id": "a1ravxan",
+  "matn": "Bu yerdan shohga yeta olmaysan. Shunday katak topki, keyingi yurishda shoh hujum ostida bo'lsin."
+ },
+ {
+  "id": "akyjvv2",
+  "matn": "Bu arzonroq dona. Qimmatrog'ini ur!"
+ },
+ {
+  "id": "ad3hhh",
+  "matn": "Yashil nuqtalar — shu dona bora oladigan kataklar."
+ },
+ {
+  "id": "a8aogs5",
+  "matn": "Avval o'z donangni bos."
+ },
+ {
+  "id": "a7yfwwh",
+  "matn": "Shohing shax ostida! Avval shohni qutqar."
+ },
+ {
+  "id": "a1dphncb",
+  "matn": "To'g'ri! Davom et."
+ },
+ {
+  "id": "a1oefejk",
+  "matn": "Qizil ramkali uchta katakdan birini tanla."
+ },
+ {
+  "id": "a167rl9q",
+  "matn": "Donalardan birini bos."
+ },
+ {
+  "id": "augfuxp",
+  "matn": "tugma:"
+ },
+ {
+  "id": "agem41o",
+  "matn": "Unday emas."
+ },
+ {
+  "id": "avq9k0r",
+  "matn": "Shax bo'ldi, lekin shoh qochib qutuladi. Mot bo'ladigan yurishni top!"
+ },
+ {
+  "id": "a1cjwmo",
+  "matn": "Bu mot emas. Raqib shohini qochadigan joysiz qoldir!"
+ },
+ {
+  "id": "a180rd35",
+  "matn": "Bu yurish shax bermaydi. Shohga hujum qil!"
+ },
+ {
+  "id": "a1hsaqe8",
+  "matn": "Bu katak xavfli: u yerda donangni urib olishadi. Boshqa joy top."
+ },
+ {
+  "id": "a1mb3iaz",
+  "matn": "Bu rokirovka emas. Shohni ikki katak yonga yur."
+ },
+ {
+  "id": "a1ry3oac",
+  "matn": "Unday emas, yana o'ylab ko'r."
+ },
+ {
+  "id": "a1rlrrck",
+  "matn": "Barcha darslar tugadi!"
+ },
+ {
+  "id": "a1i17gup",
+  "matn": "Endi o'ynab, masala yech."
+ },
+ {
+  "id": "ai7bn8a",
+  "matn": "Takrorlash uchun avval birorta darsni tugat."
+ },
+ {
+  "id": "a15cqlyb",
+  "matn": "Yana bir bor!"
+ },
+ {
+  "id": "a78myut",
+  "matn": "Avval o'tganlarni eslab olamiz!"
+ },
+ {
+  "id": "a1crfnra",
+  "matn": "Qiynalgan mavzular ertaga yana keladi."
+ },
+ {
+  "id": "a1klkl2u",
+  "matn": "Hammasini eslabsan! Bu mavzular endi kamroq keladi."
+ },
+ {
+  "id": "a165et7h",
+  "matn": "Barakalla! Qiynalgan joylaringni ertaga yana takrorlaymiz."
+ },
+ {
+  "id": "ad9l0hg",
+  "matn": "Zo'r! Sen hammasini eslab qolibsan!"
+ },
+ {
+  "id": "a1owlgc3",
+  "matn": "Salom! Men Aqlli Otman. Men senga shaxmat o'rgataman. Kim o'rganadi?"
+ },
+ {
+  "id": "a19v63fr",
+  "matn": "O'qishni bilasanmi? Bilsang, kitobni bos. Bilmasang, quloqni bos. Men senga hammasini ovoz bilan aytib beraman."
+ },
+ {
+  "id": "a1slrqyr",
+  "matn": "Avval kichkina o'yin o'ynaymiz. Men qancha bilishingni bilib olaman va darslarni shunga moslayman. Bilmasang ham hechqisi yo'q!"
+ },
+ {
+  "id": "amg306l",
+  "matn": "Zo'r! Biz eng boshidan, taxta va donalardan boshlaymiz. Men har qadamda yoningdaman."
+ },
+ {
+  "id": "alzis9o",
+  "matn": "Kim bilan o'ynaysan? Avval Jo'jadan boshla!"
+ },
+ {
+  "id": "a1xgegv7",
+  "matn": "Sen oq donalar bilan o'ynaysan. Birinchi yurish seniki!"
+ },
+ {
+  "id": "a1p1ipb1",
+  "matn": "Mot! Sen yutding! Tabriklayman!"
+ },
+ {
+  "id": "a1pdq5ld",
+  "matn": "yutdi. Keling, nega shunday bo'lganini ko'ramiz."
+ },
+ {
+  "id": "a1qkjel3",
+  "matn": "Pat! Durang: shohga shax yo'q, lekin yurish ham yo'q."
+ },
+ {
+  "id": "a1yo23l1",
+  "matn": "Durang: hech kim mot qo'ya olmaydi."
+ },
+ {
+  "id": "a1au3qn3",
+  "matn": "G'alaba!"
+ },
+ {
+  "id": "anrr958",
+  "matn": "o'ylayapti..."
+ },
+ {
+  "id": "alxk8nj",
+  "matn": "Shax! Shohingni qutqar."
+ },
+ {
+  "id": "aic7f1y",
+  "matn": "Shohing shax ostida! Avval uni qutqar."
+ },
+ {
+  "id": "a60eoso",
+  "matn": "Qaytarib, boshqa yurish qilasanmi?"
+ },
+ {
+  "id": "atp5s3f",
+  "matn": "Mayli, davom etamiz. Endi raqib yuradi."
+ },
+ {
+  "id": "a18052rx",
+  "matn": "Yaxshi, yana o'ylab ko'r."
+ },
+ {
+  "id": "a1k40ups",
+  "matn": "Ikki yurish orqaga qaytdi."
+ },
+ {
+  "id": "a1o7yc7b",
+  "matn": "Hechqisi yo'q! Har bir o'yin — yangi dars. Keling, tahlil qilamiz."
+ },
+ {
+  "id": "axp7kuu",
+  "matn": "Yurishni bos — men nega yaxshi yoki nega xato ekanini tushuntiraman."
+ },
+ {
+  "id": "a1hn46pv",
+  "matn": "Yashil strelka — eng yaxshi yurish."
+ },
+ {
+  "id": "a1be9vw",
+  "matn": "Shu pozitsiyada eng yaxshi yurishni top."
+ },
+ {
+  "id": "a1yzkamr",
+  "matn": "Zo'r! Endi bu xatoni takrorlamaysan."
+ },
+ {
+  "id": "a1k491fm",
+  "matn": "Mot qo'yish yo'lini top!"
+ },
+ {
+  "id": "a1qicmdo",
+  "matn": "Eng kuchli yurishni top!"
+ },
+ {
+  "id": "a155o5o5",
+  "matn": "To'g'ri! Masala yechildi."
+ },
+ {
+  "id": "aqb91du",
+  "matn": "PINlar mos kelmadi. Qaytadan boshlang."
+ },
+ {
+  "id": "ak2e5sq",
+  "matn": "PIN noto'g'ri."
+ },
+ {
+  "id": "a13y6ilj",
+  "matn": "Javob noto'g'ri."
+ },
+ {
+  "id": "azaqn8o",
+  "matn": "O'tilgan mavzularni bir necha kundan keyin ham to'g'ri bajaryapti."
+ },
+ {
+  "id": "azhbdej",
+  "matn": "Ba'zi mavzular unutilyapti. Qisqa va tez-tez takrorlash yordam beradi."
+ },
+ {
+  "id": "akysk4g",
+  "matn": "Mavzular bir necha kundan keyin esdan chiqyapti. Har kuni 10 daqiqa takrorlash va quyidagi mashqlarni sinab ko'ring."
+ },
+ {
+  "id": "a28s27g",
+  "matn": "Haqiqiy taxtada (yoki ilovada) u ko'rsatsin va tushuntirsin. Siz faqat tinglang va \"nega?\" deb so'rang."
+ },
+ {
+  "id": "a624vgj",
+  "matn": "Xatoni tuzatmang — \"qanday bilding?\" deb so'rang. 5–10 daqiqa yetarli."
+ },
+ {
+  "id": "a1crn96a",
+  "matn": "4–5 yoshli bolalar yechimni onasiga tushuntirganda, o'ziga tushuntirgan yoki shunchaki takrorlagan bolalarga qaraganda bilimni yangi masalalarga yaxshiroq ko'chirgan."
+ },
+ {
+  "id": "a1m348gk",
+  "matn": "Javobdan keyin to'g'risini albatta ayting yoki ko'rsating."
+ },
+ {
+  "id": "a19erg1n",
+  "matn": "Eslab ko'rish (o'zini tekshirish) qayta o'qishdan ko'ra yaxshiroq eslab qolishga yordam beradi; bu ta'sir boshlang'ich sinf bolalarida ham kuchli chiqqan. Maktabgacha yoshdagilarda esa ishora va javobni tekshirib berish muhim ekan."
+ },
+ {
+  "id": "acy9nt8",
+  "matn": "Haftada bir marta 1 soat o'rniga har kuni 10–15 daqiqa shug'ullaning."
+ },
+ {
+  "id": "amteg9x",
+  "matn": "Ilovadagi \"Takrorlash\" bo'limini har kuni bir marta oching — u eski mavzularni kerakli kunda o'zi qaytaradi."
+ },
+ {
+  "id": "a1pnli60",
+  "matn": "Ota-ona panelida kunlik vaqt chegarasini 15 yoki 30 daqiqaga qo'ying."
+ },
+ {
+  "id": "a9ejm3h",
+  "matn": "Yuzlab tajribalarni birlashtirgan meta-tahlil o'rganishni vaqt bo'yicha taqsimlash bir martada ko'p o'rganishdan ko'ra uzoqroq eslab qolishga olib kelishini ko'rsatgan."
+ },
+ {
+  "id": "akxivn4",
+  "matn": "Haqiqiy taxtaga darsdagi pozitsiyadan 2–4 dona qo'ying (masalan, mot pozitsiyasi)."
+ },
+ {
+  "id": "agbonwy",
+  "matn": "Bola 5 soniya qarasin, keyin taxtani yoping yoki donalarni oling."
+ },
+ {
+  "id": "aoycbw3",
+  "matn": "Bola donalarni xotiradan joyiga qo'ysin. Asta-sekin donalar sonini oshiring. Tasodifiy emas, ma'noli pozitsiyalar oling."
+ },
+ {
+  "id": "a3op3cc",
+  "matn": "Shaxmatchilar ma'noli pozitsiyani qisqa ko'rib eslab qoladi, chunki tanish naqshlarni bir butun bo'lak sifatida taniydi; tasodifiy joylashuvda bu ustunlik deyarli yo'qoladi. Shuning uchun mashq bilim bilan birga o'sadi."
+ },
+ {
+  "id": "apblt1a",
+  "matn": "Bola bilan o'ynayotganda yurishni o'zingiz ko'rsatmang."
+ },
+ {
+  "id": "arvvw4n",
+  "matn": "Qarorni bolaning o'zi qilsin; kerak bo'lsa, tanlovni ikkitaga qisqartiring."
+ },
+ {
+  "id": "aqt2f4k",
+  "matn": "\"Yo'naltirilgan o'yin\" — bola o'zi faol bo'ladi, katta odam esa maqsad sari yo'naltirib turadi. Tadqiqotlarga ko'ra, bolalar passiv tinglagandan ko'ra shunday faol o'rganganda yaxshiroq o'rganadi."
+ },
+ {
+  "id": "a1f4ar7f",
+  "matn": "\"Sen aqllisan\" o'rniga \"Yaxshi o'ylading\", \"Ko'p urinding, uddalading\" deng."
+ },
+ {
+  "id": "a1ejvmqx",
+  "matn": "Xato qilganda: \"Bu yerdan nimani o'rgandik?\" deb so'rang."
+ },
+ {
+  "id": "a19yilt7",
+  "matn": "Yutqazganda tahlilni birga ko'ring — \"Nega? Tahlil\" tugmasi."
+ },
+ {
+  "id": "a1oidpoc",
+  "matn": "Klassik tajribada aqlni maqtash bolalarning qiyin vazifadan qochishiga olib kelgan. Lekin keyingi katta takroriy tadqiqotlar bu natijani tasdiqlamagan — dalil aralash. Shunga qaramay, harakatni maqtash zararli emas."
+ },
+ {
+  "id": "a1k4ormy",
+  "matn": "Bugun ko'p o'rganding! Ko'zlaringga dam ber, ertaga davom etamiz."
+ },
+ {
+  "id": "a1jwp5rs",
+  "matn": "Qora shohga shax bormi?"
+ },
+ {
+  "id": "arb6y54",
+  "matn": "Bu nima?"
+ },
+ {
+  "id": "a1osyki0",
+  "matn": "Qaysi biri qimmatroq?"
+ },
+ {
+  "id": "as9d93a",
+  "matn": "Bu mot yoki pat?"
+ },
+ {
+  "id": "a1n8pw5z",
+  "matn": "Endi o'rganyapti. Donalarni tez-tez qoldirib ketadi."
+ },
+ {
+  "id": "ahj1s27",
+  "matn": "Urishni yaxshi ko'radi, lekin oldinni ko'rmaydi."
+ },
+ {
+  "id": "afx0d0",
+  "matn": "Ayyor: himoyasiz donani darrov ko'radi."
+ },
+ {
+  "id": "aoabrez",
+  "matn": "Kuchli raqib. Ikki yurish oldinni o'ylaydi."
+ },
+ {
+  "id": "alkv71f",
+  "matn": "Bu shoh. Shohni top!"
+ },
+ {
+  "id": "a1fkyayt",
+  "matn": "Bu shoh. Farzinni top!"
+ },
+ {
+  "id": "a175uoby",
+  "matn": "Bu shoh. Ruxni top!"
+ },
+ {
+  "id": "a1vchak2",
+  "matn": "Bu shoh. Filni top!"
+ },
+ {
+  "id": "at56ev6",
+  "matn": "Bu shoh. Otni top!"
+ },
+ {
+  "id": "a1fhnljz",
+  "matn": "Bu shoh. Piyodani top!"
+ },
+ {
+  "id": "a27jjnl",
+  "matn": "Bu farzin. Shohni top!"
+ },
+ {
+  "id": "akgvv8j",
+  "matn": "Bu farzin. Farzinni top!"
+ },
+ {
+  "id": "a1ep7op0",
+  "matn": "Bu farzin. Ruxni top!"
+ },
+ {
+  "id": "a10u89g0",
+  "matn": "Bu farzin. Filni top!"
+ },
+ {
+  "id": "a1vuq6ik",
+  "matn": "Bu farzin. Otni top!"
+ },
+ {
+  "id": "ae8nfzd",
+  "matn": "Bu farzin. Piyodani top!"
+ },
+ {
+  "id": "ar3n9tu",
+  "matn": "Bu rux. Shohni top!"
+ },
+ {
+  "id": "a4ajax4",
+  "matn": "Bu rux. Farzinni top!"
+ },
+ {
+  "id": "a2ude01",
+  "matn": "Bu rux. Ruxni top!"
+ },
+ {
+  "id": "at3vrgd",
+  "matn": "Bu rux. Filni top!"
+ },
+ {
+  "id": "a17o5dwz",
+  "matn": "Bu rux. Otni top!"
+ },
+ {
+  "id": "a1w5gaz6",
+  "matn": "Bu rux. Piyodani top!"
+ },
+ {
+  "id": "a1rc05t2",
+  "matn": "Bu fil. Shohni top!"
+ },
+ {
+  "id": "a12fudg",
+  "matn": "Bu fil. Farzinni top!"
+ },
+ {
+  "id": "a1qtsryl",
+  "matn": "Bu fil. Ruxni top!"
+ },
+ {
+  "id": "aw234r5",
+  "matn": "Bu fil. Filni top!"
+ },
+ {
+  "id": "a1q7nnlr",
+  "matn": "Bu fil. Otni top!"
+ },
+ {
+  "id": "a1026m3i",
+  "matn": "Bu fil. Piyodani top!"
+ },
+ {
+  "id": "a1jgxgvu",
+  "matn": "Bu ot. Shohni top!"
+ },
+ {
+  "id": "a1tw0jds",
+  "matn": "Bu ot. Farzinni top!"
+ },
+ {
+  "id": "a6ddgg9",
+  "matn": "Bu ot. Ruxni top!"
+ },
+ {
+  "id": "a9eksnp",
+  "matn": "Bu ot. Filni top!"
+ },
+ {
+  "id": "a1g7j4y3",
+  "matn": "Bu ot. Otni top!"
+ },
+ {
+  "id": "a10z9pey",
+  "matn": "Bu ot. Piyodani top!"
+ },
+ {
+  "id": "ayjn4ar",
+  "matn": "Bu piyoda. Shohni top!"
+ },
+ {
+  "id": "a112pdb9",
+  "matn": "Bu piyoda. Farzinni top!"
+ },
+ {
+  "id": "a1g5vpvy",
+  "matn": "Bu piyoda. Ruxni top!"
+ },
+ {
+  "id": "a1dz5emq",
+  "matn": "Bu piyoda. Filni top!"
+ },
+ {
+  "id": "a1i7jl5u",
+  "matn": "Bu piyoda. Otni top!"
+ },
+ {
+  "id": "afr9r3z",
+  "matn": "Bu piyoda. Piyodani top!"
+ },
+ {
+  "id": "ax4h2wi",
+  "matn": "Bu bo'sh katak. Shohni top!"
+ },
+ {
+  "id": "apodec8",
+  "matn": "Bu bo'sh katak. Farzinni top!"
+ },
+ {
+  "id": "a1h8mupd",
+  "matn": "Bu bo'sh katak. Ruxni top!"
+ },
+ {
+  "id": "arsftyl",
+  "matn": "Bu bo'sh katak. Filni top!"
+ },
+ {
+  "id": "a11woalf",
+  "matn": "Bu bo'sh katak. Otni top!"
+ },
+ {
+  "id": "a1ao1e5e",
+  "matn": "Bu bo'sh katak. Piyodani top!"
+ },
+ {
+  "id": "a12d8xog",
+  "matn": "Bu sening shohing. Bu mashqda shoh bilan yur."
+ },
+ {
+  "id": "a1e0mw1e",
+  "matn": "Bu sening shohing. Bu mashqda farzin bilan yur."
+ },
+ {
+  "id": "ay3vo65",
+  "matn": "Bu sening shohing. Bu mashqda rux bilan yur."
+ },
+ {
+  "id": "akv8mip",
+  "matn": "Bu sening shohing. Bu mashqda fil bilan yur."
+ },
+ {
+  "id": "agbawy1",
+  "matn": "Bu sening shohing. Bu mashqda ot bilan yur."
+ },
+ {
+  "id": "af686fg",
+  "matn": "Bu sening shohing. Bu mashqda piyoda bilan yur."
+ },
+ {
+  "id": "a1dvuz72",
+  "matn": "Bu sening farzining. Bu mashqda shoh bilan yur."
+ },
+ {
+  "id": "a1ywgozc",
+  "matn": "Bu sening farzining. Bu mashqda farzin bilan yur."
+ },
+ {
+  "id": "a1v5yxej",
+  "matn": "Bu sening farzining. Bu mashqda rux bilan yur."
+ },
+ {
+  "id": "a17s8y07",
+  "matn": "Bu sening farzining. Bu mashqda fil bilan yur."
+ },
+ {
+  "id": "aavjxdv",
+  "matn": "Bu sening farzining. Bu mashqda ot bilan yur."
+ },
+ {
+  "id": "a16w1lf2",
+  "matn": "Bu sening farzining. Bu mashqda piyoda bilan yur."
+ },
+ {
+  "id": "al94a8x",
+  "matn": "Bu sening ruxing. Bu mashqda shoh bilan yur."
+ },
+ {
+  "id": "aavujuf",
+  "matn": "Bu sening ruxing. Bu mashqda farzin bilan yur."
+ },
+ {
+  "id": "a16fb2fa",
+  "matn": "Bu sening ruxing. Bu mashqda rux bilan yur."
+ },
+ {
+  "id": "a1g1shki",
+  "matn": "Bu sening ruxing. Bu mashqda fil bilan yur."
+ },
+ {
+  "id": "a1agy6qg",
+  "matn": "Bu sening ruxing. Bu mashqda ot bilan yur."
+ },
+ {
+  "id": "aip38t5",
+  "matn": "Bu sening ruxing. Bu mashqda piyoda bilan yur."
+ },
+ {
+  "id": "a1qe1c9p",
+  "matn": "Bu sening filing. Bu mashqda shoh bilan yur."
+ },
+ {
+  "id": "amjkop7",
+  "matn": "Bu sening filing. Bu mashqda farzin bilan yur."
+ },
+ {
+  "id": "aw8oxey",
+  "matn": "Bu sening filing. Bu mashqda rux bilan yur."
+ },
+ {
+  "id": "auaclm6",
+  "matn": "Bu sening filing. Bu mashqda fil bilan yur."
+ },
+ {
+  "id": "ammdra4",
+  "matn": "Bu sening filing. Bu mashqda ot bilan yur."
+ },
+ {
+  "id": "anni2vh",
+  "matn": "Bu sening filing. Bu mashqda piyoda bilan yur."
+ },
+ {
+  "id": "a1ukhx9h",
+  "matn": "Bu sening oting. Bu mashqda shoh bilan yur."
+ },
+ {
+  "id": "a1015bar",
+  "matn": "Bu sening oting. Bu mashqda farzin bilan yur."
+ },
+ {
+  "id": "asth3s2",
+  "matn": "Bu sening oting. Bu mashqda rux bilan yur."
+ },
+ {
+  "id": "a1x4wmhi",
+  "matn": "Bu sening oting. Bu mashqda fil bilan yur."
+ },
+ {
+  "id": "aeyrxno",
+  "matn": "Bu sening oting. Bu mashqda ot bilan yur."
+ },
+ {
+  "id": "a121ub91",
+  "matn": "Bu sening oting. Bu mashqda piyoda bilan yur."
+ },
+ {
+  "id": "aim3xno",
+  "matn": "Bu sening piyodaing. Bu mashqda shoh bilan yur."
+ },
+ {
+  "id": "azdfh3i",
+  "matn": "Bu sening piyodaing. Bu mashqda farzin bilan yur."
+ },
+ {
+  "id": "alf39kp",
+  "matn": "Bu sening piyodaing. Bu mashqda rux bilan yur."
+ },
+ {
+  "id": "ayle3z9",
+  "matn": "Bu sening piyodaing. Bu mashqda fil bilan yur."
+ },
+ {
+  "id": "aj9ud",
+  "matn": "Bu sening piyodaing. Bu mashqda ot bilan yur."
+ },
+ {
+  "id": "a1exx614",
+  "matn": "Bu sening piyodaing. Bu mashqda piyoda bilan yur."
+ },
+ {
+  "id": "ayue7f0",
+  "matn": "Yo'lda o'z donang turibdi: shoh uning ustidan sakray olmaydi."
+ },
+ {
+  "id": "a1qlqlf2",
+  "matn": "Yo'lda o'z donang turibdi: farzin uning ustidan sakray olmaydi."
+ },
+ {
+  "id": "aevi6gx",
+  "matn": "Yo'lda o'z donang turibdi: rux uning ustidan sakray olmaydi."
+ },
+ {
+  "id": "a1wnqbzx",
+  "matn": "Yo'lda o'z donang turibdi: fil uning ustidan sakray olmaydi."
+ },
+ {
+  "id": "a17jq093",
+  "matn": "Yo'lda o'z donang turibdi: ot uning ustidan sakray olmaydi."
+ },
+ {
+  "id": "a1v2p0s4",
+  "matn": "Yo'lda o'z donang turibdi: piyoda uning ustidan sakray olmaydi."
+ },
+ {
+  "id": "ayw8ex7",
+  "matn": "Strelkalarga qara: shoh shu yo'nalishlarda yuradi."
+ },
+ {
+  "id": "a1nm2iex",
+  "matn": "Strelkalarga qara: farzin shu yo'nalishlarda yuradi."
+ },
+ {
+  "id": "aj3ti48",
+  "matn": "Strelkalarga qara: rux shu yo'nalishlarda yuradi."
+ },
+ {
+  "id": "a1sl103g",
+  "matn": "Strelkalarga qara: fil shu yo'nalishlarda yuradi."
+ },
+ {
+  "id": "aqwlkz6",
+  "matn": "Strelkalarga qara: ot shu yo'nalishlarda yuradi."
+ },
+ {
+  "id": "a1kl1vy3",
+  "matn": "Strelkalarga qara: piyoda shu yo'nalishlarda yuradi."
+ },
+ {
+  "id": "arz8uv1",
+  "matn": "Yashil nuqtalarga qara: shoh faqat o'sha kataklarga bora oladi."
+ },
+ {
+  "id": "a1ufn8jf",
+  "matn": "Yashil nuqtalarga qara: farzin faqat o'sha kataklarga bora oladi."
+ },
+ {
+  "id": "a1nt100k",
+  "matn": "Yashil nuqtalarga qara: rux faqat o'sha kataklarga bora oladi."
+ },
+ {
+  "id": "ar4hfi8",
+  "matn": "Yashil nuqtalarga qara: fil faqat o'sha kataklarga bora oladi."
+ },
+ {
+  "id": "a1idehu8",
+  "matn": "Yashil nuqtalarga qara: ot faqat o'sha kataklarga bora oladi."
+ },
+ {
+  "id": "a1yjxr1t",
+  "matn": "Yashil nuqtalarga qara: piyoda faqat o'sha kataklarga bora oladi."
+ },
+ {
+  "id": "a7t06as",
+  "matn": "Hm, shoh u yerga bora olmaydi. Yana urinib ko'r!"
+ },
+ {
+  "id": "agb8xe6",
+  "matn": "Hm, farzin u yerga bora olmaydi. Yana urinib ko'r!"
+ },
+ {
+  "id": "ar0r63j",
+  "matn": "Hm, rux u yerga bora olmaydi. Yana urinib ko'r!"
+ },
+ {
+  "id": "amvbxar",
+  "matn": "Hm, fil u yerga bora olmaydi. Yana urinib ko'r!"
+ },
+ {
+  "id": "a1p47kxv",
+  "matn": "Hm, ot u yerga bora olmaydi. Yana urinib ko'r!"
+ },
+ {
+  "id": "afiqfm8",
+  "matn": "Hm, piyoda u yerga bora olmaydi. Yana urinib ko'r!"
+ },
+ {
+  "id": "a1eff4p5",
+  "matn": "Strelkalar — shoh yuradigan yo'nalishlar. Endi o'zing top!"
+ },
+ {
+  "id": "ad4lrgr",
+  "matn": "Strelkalar — farzin yuradigan yo'nalishlar. Endi o'zing top!"
+ },
+ {
+  "id": "aqtvhio",
+  "matn": "Strelkalar — rux yuradigan yo'nalishlar. Endi o'zing top!"
+ },
+ {
+  "id": "a15ymwdg",
+  "matn": "Strelkalar — fil yuradigan yo'nalishlar. Endi o'zing top!"
+ },
+ {
+  "id": "a1k81m94",
+  "matn": "Strelkalar — ot yuradigan yo'nalishlar. Endi o'zing top!"
+ },
+ {
+  "id": "a1q7fg5l",
+  "matn": "Strelkalar — piyoda yuradigan yo'nalishlar. Endi o'zing top!"
+ },
+ {
+  "id": "af5scb3",
+  "matn": "Yashil nuqtalar — shoh bora oladigan kataklar."
+ },
+ {
+  "id": "a2qsu55",
+  "matn": "Yashil nuqtalar — farzin bora oladigan kataklar."
+ },
+ {
+  "id": "a97o6dm",
+  "matn": "Yashil nuqtalar — rux bora oladigan kataklar."
+ },
+ {
+  "id": "au76u6m",
+  "matn": "Yashil nuqtalar — fil bora oladigan kataklar."
+ },
+ {
+  "id": "a9llurw",
+  "matn": "Yashil nuqtalar — ot bora oladigan kataklar."
+ },
+ {
+  "id": "a1lnqttn",
+  "matn": "Yashil nuqtalar — piyoda bora oladigan kataklar."
+ },
+ {
+  "id": "alwlffm",
+  "matn": "Bu shoh u yerga bora olmaydi."
+ },
+ {
+  "id": "a1pxsm70",
+  "matn": "Bu farzin u yerga bora olmaydi."
+ },
+ {
+  "id": "akoste5",
+  "matn": "Bu rux u yerga bora olmaydi."
+ },
+ {
+  "id": "a1f3s5o9",
+  "matn": "Bu fil u yerga bora olmaydi."
+ },
+ {
+  "id": "ax7cxd1",
+  "matn": "Bu ot u yerga bora olmaydi."
+ },
+ {
+  "id": "azcenr6",
+  "matn": "Bu piyoda u yerga bora olmaydi."
+ },
+ {
+  "id": "awn2xrq",
+  "matn": "To'g'ri! Yana 0 ta katak qoldi."
+ },
+ {
+  "id": "ag5ysbp",
+  "matn": "To'g'ri! Yana 1 ta katak qoldi."
+ },
+ {
+  "id": "aqs657w",
+  "matn": "To'g'ri! Yana 2 ta katak qoldi."
+ },
+ {
+  "id": "af7mmvf",
+  "matn": "To'g'ri! Yana 3 ta katak qoldi."
+ },
+ {
+  "id": "a9nd5rm",
+  "matn": "To'g'ri! Yana 4 ta katak qoldi."
+ },
+ {
+  "id": "a1l3lf5",
+  "matn": "To'g'ri! Yana 5 ta katak qoldi."
+ },
+ {
+  "id": "a1tmepoo",
+  "matn": "To'g'ri! Yana 6 ta katak qoldi."
+ },
+ {
+  "id": "a14wn9tj",
+  "matn": "To'g'ri! Yana 7 ta katak qoldi."
+ },
+ {
+  "id": "ac7c2cu",
+  "matn": "To'g'ri! Yana 8 ta katak qoldi."
+ },
+ {
+  "id": "asc43kt",
+  "matn": "To'g'ri! Yana 9 ta katak qoldi."
+ },
+ {
+  "id": "alcnzf",
+  "matn": "To'g'ri! Yana 10 ta katak qoldi."
+ },
+ {
+  "id": "a6erhn0",
+  "matn": "To'g'ri! Yana 11 ta katak qoldi."
+ },
+ {
+  "id": "atjlx1h",
+  "matn": "To'g'ri! Yana 12 ta katak qoldi."
+ },
+ {
+  "id": "a1s7n47q",
+  "matn": "To'g'ri! Yana 13 ta katak qoldi."
+ },
+ {
+  "id": "a1lltw7",
+  "matn": "To'g'ri! Yana 14 ta katak qoldi."
+ },
+ {
+  "id": "a1t5zhgo",
+  "matn": "To'g'ri! Yana 15 ta katak qoldi."
+ },
+ {
+  "id": "ah499ht",
+  "matn": "To'g'ri! Yana 16 ta katak qoldi."
+ },
+ {
+  "id": "abpe4cy",
+  "matn": "To'g'ri! Yana 17 ta katak qoldi."
+ },
+ {
+  "id": "a107u4qr",
+  "matn": "To'g'ri! Yana 18 ta katak qoldi."
+ },
+ {
+  "id": "a127wdic",
+  "matn": "To'g'ri! Yana 19 ta katak qoldi."
+ },
+ {
+  "id": "a11smee0",
+  "matn": "To'g'ri! Yana 20 ta katak qoldi."
+ },
+ {
+  "id": "a1sr47d3",
+  "matn": "To'g'ri! Yana 21 ta katak qoldi."
+ },
+ {
+  "id": "ag3ww02",
+  "matn": "To'g'ri! Yana 22 ta katak qoldi."
+ },
+ {
+  "id": "a1c6gl4x",
+  "matn": "To'g'ri! Yana 23 ta katak qoldi."
+ },
+ {
+  "id": "a1fai48s",
+  "matn": "To'g'ri! Yana 24 ta katak qoldi."
+ },
+ {
+  "id": "a1by1w9n",
+  "matn": "To'g'ri! Yana 25 ta katak qoldi."
+ },
+ {
+  "id": "avq96h2",
+  "matn": "To'g'ri! Yana 26 ta katak qoldi."
+ },
+ {
+  "id": "a11bwiut",
+  "matn": "To'g'ri! Yana 27 ta katak qoldi."
+ },
+ {
+  "id": "a1fp6exc",
+  "matn": "To'g'ri! Yana 28 ta katak qoldi."
+ },
+ {
+  "id": "a1r6ygin",
+  "matn": "To'g'ri! Yana 29 ta katak qoldi."
+ },
+ {
+  "id": "acsalst",
+  "matn": "To'g'ri! Yana 30 ta katak qoldi."
+ },
+ {
+  "id": "a6qmjzi",
+  "matn": "To'g'ri! Yana 31 ta katak qoldi."
+ },
+ {
+  "id": "asm0iar",
+  "matn": "To'g'ri! Yana 32 ta katak qoldi."
+ },
+ {
+  "id": "a1micx38",
+  "matn": "To'g'ri! Yana 33 ta katak qoldi."
+ },
+ {
+  "id": "a3h6xd5",
+  "matn": "To'g'ri! Yana 34 ta katak qoldi."
+ },
+ {
+  "id": "alrjt3e",
+  "matn": "To'g'ri! Yana 35 ta katak qoldi."
+ },
+ {
+  "id": "a13s23m7",
+  "matn": "To'g'ri! Yana 36 ta katak qoldi."
+ },
+ {
+  "id": "a1pteny8",
+  "matn": "To'g'ri! Yana 37 ta katak qoldi."
+ },
+ {
+  "id": "apbysh1",
+  "matn": "To'g'ri! Yana 38 ta katak qoldi."
+ },
+ {
+  "id": "aakrdx2",
+  "matn": "To'g'ri! Yana 39 ta katak qoldi."
+ },
+ {
+  "id": "a1hzfqyi",
+  "matn": "To'g'ri! Yana 40 ta katak qoldi."
+ },
+ {
+  "id": "ah7z42v",
+  "matn": "Shoh u yerga bora olmaydi."
+ },
+ {
+  "id": "a1rc39zx",
+  "matn": "Farzin u yerga bora olmaydi."
+ },
+ {
+  "id": "a4kn57y",
+  "matn": "Rux u yerga bora olmaydi."
+ },
+ {
+  "id": "a190krsi",
+  "matn": "Fil u yerga bora olmaydi."
+ },
+ {
+  "id": "a1gcrhpc",
+  "matn": "Ot u yerga bora olmaydi."
+ },
+ {
+  "id": "aj63q1j",
+  "matn": "Piyoda u yerga bora olmaydi."
+ },
+ {
+  "id": "avdu1uk",
+  "matn": "Yo'q. Yashil kataklarga qara — shoh faqat o'sha joylarga bora oladi."
+ },
+ {
+  "id": "a19e7aji",
+  "matn": "Yo'q. Yashil kataklarga qara — farzin faqat o'sha joylarga bora oladi."
+ },
+ {
+  "id": "a10so443",
+  "matn": "Yo'q. Yashil kataklarga qara — rux faqat o'sha joylarga bora oladi."
+ },
+ {
+  "id": "a4uak8f",
+  "matn": "Yo'q. Yashil kataklarga qara — fil faqat o'sha joylarga bora oladi."
+ },
+ {
+  "id": "a1bgiqit",
+  "matn": "Yo'q. Yashil kataklarga qara — ot faqat o'sha joylarga bora oladi."
+ },
+ {
+  "id": "a1q2r7ao",
+  "matn": "Yo'q. Yashil kataklarga qara — piyoda faqat o'sha joylarga bora oladi."
+ },
+ {
+  "id": "a1npn8ps",
+  "matn": "Shoh yulduzchaga yeta olmaydi: yashil kataklarga qara."
+ },
+ {
+  "id": "a1gw0dze",
+  "matn": "Farzin yulduzchaga yeta olmaydi: yashil kataklarga qara."
+ },
+ {
+  "id": "a1yil6rl",
+  "matn": "Rux yulduzchaga yeta olmaydi: yashil kataklarga qara."
+ },
+ {
+  "id": "aup3z19",
+  "matn": "Fil yulduzchaga yeta olmaydi: yashil kataklarga qara."
+ },
+ {
+  "id": "ala5d07",
+  "matn": "Ot yulduzchaga yeta olmaydi: yashil kataklarga qara."
+ },
+ {
+  "id": "a539z8w",
+  "matn": "Piyoda yulduzchaga yeta olmaydi: yashil kataklarga qara."
+ },
+ {
+  "id": "a1lotuh1",
+  "matn": "Bu mashqda shoh bilan yur."
+ },
+ {
+  "id": "aflv1ar",
+  "matn": "Bu mashqda farzin bilan yur."
+ },
+ {
+  "id": "a1dcu43m",
+  "matn": "Bu mashqda rux bilan yur."
+ },
+ {
+  "id": "a1r6s7xy",
+  "matn": "Bu mashqda fil bilan yur."
+ },
+ {
+  "id": "amnxibo",
+  "matn": "Bu mashqda ot bilan yur."
+ },
+ {
+  "id": "a1g5on2t",
+  "matn": "Bu mashqda piyoda bilan yur."
+ },
+ {
+  "id": "a14f4goy",
+  "matn": "Ajoyib! Sen \"Shaxmat taxtasi\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a1yf7agr",
+  "matn": "Ajoyib! Sen \"Rux\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a19knxo7",
+  "matn": "Ajoyib! Sen \"Fil\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "ag8uq9u",
+  "matn": "Ajoyib! Sen \"Farzin\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "ay8rh04",
+  "matn": "Ajoyib! Sen \"Shoh\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a1jhilwz",
+  "matn": "Ajoyib! Sen \"Ot\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "ah1lpbo",
+  "matn": "Ajoyib! Sen \"Piyoda\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "anazg6v",
+  "matn": "Ajoyib! Sen \"Donalar qiymati\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "ak9ammj",
+  "matn": "Ajoyib! Sen \"Foydali urish\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "at97vx3",
+  "matn": "Ajoyib! Sen \"Donani qutqarish\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a6vr2lm",
+  "matn": "Ajoyib! Sen \"Shax\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a1gtii1e",
+  "matn": "Ajoyib! Sen \"Shaxdan qutulish\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a5ydeqc",
+  "matn": "Ajoyib! Sen \"Mot\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a366jfp",
+  "matn": "Ajoyib! Sen \"Pat\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "atqhvui",
+  "matn": "Ajoyib! Sen \"Rokirovka\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a92d5r4",
+  "matn": "Ajoyib! Sen \"Piyodaning aylanishi\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "ab1xwmi",
+  "matn": "Ajoyib! Sen \"O'tib ketayotgan piyodani urish\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a1wpep1w",
+  "matn": "Ajoyib! Sen \"Markaz va donalar\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "afnx32k",
+  "matn": "Ajoyib! Sen \"Shoh xavfsizligi\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a1b0epq7",
+  "matn": "Ajoyib! Sen \"Himoyasiz dona\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a1x56jgf",
+  "matn": "Ajoyib! Sen \"Vilka\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a1vez4sh",
+  "matn": "Ajoyib! Sen \"Bog'lash\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "avkb2d0",
+  "matn": "Ajoyib! Sen \"Bir yurishda mot\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "arnblxr",
+  "matn": "Ajoyib! Sen \"Rux bilan mot\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a1ahznm2",
+  "matn": "Ajoyib! Sen \"Farzin bilan mot\" darsini xatosiz tugatding!"
+ },
+ {
+  "id": "a1gq7c9p",
+  "matn": "Barakalla! \"Shaxmat taxtasi\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "ao87968",
+  "matn": "Barakalla! \"Rux\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "awm95h0",
+  "matn": "Barakalla! \"Fil\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a1ha31ev",
+  "matn": "Barakalla! \"Farzin\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "aytu3r9",
+  "matn": "Barakalla! \"Shoh\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a1gvv746",
+  "matn": "Barakalla! \"Ot\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a1xmr7o5",
+  "matn": "Barakalla! \"Piyoda\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "atg254g",
+  "matn": "Barakalla! \"Donalar qiymati\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a13bwqzs",
+  "matn": "Barakalla! \"Foydali urish\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "amjz4km",
+  "matn": "Barakalla! \"Donani qutqarish\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "auy21or",
+  "matn": "Barakalla! \"Shax\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a1c65sl7",
+  "matn": "Barakalla! \"Shaxdan qutulish\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a159ao9z",
+  "matn": "Barakalla! \"Mot\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a149czwq",
+  "matn": "Barakalla! \"Pat\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "afmxc09",
+  "matn": "Barakalla! \"Rokirovka\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a16nvt0x",
+  "matn": "Barakalla! \"Piyodaning aylanishi\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a105fc6h",
+  "matn": "Barakalla! \"O'tib ketayotgan piyodani urish\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "asbfbjv",
+  "matn": "Barakalla! \"Markaz va donalar\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a1rn6iyl",
+  "matn": "Barakalla! \"Shoh xavfsizligi\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "ajl31wa",
+  "matn": "Barakalla! \"Himoyasiz dona\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "av8z26c",
+  "matn": "Barakalla! \"Vilka\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "ackato8",
+  "matn": "Barakalla! \"Bog'lash\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a15gypm9",
+  "matn": "Barakalla! \"Bir yurishda mot\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a1us2hus",
+  "matn": "Barakalla! \"Rux bilan mot\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "a1o28tq3",
+  "matn": "Barakalla! \"Farzin bilan mot\" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin."
+ },
+ {
+  "id": "afmn30l",
+  "matn": "Barakalla! Sen ko'p narsani bilasan. Biz \"Taxta va donalar\" bo'limidan boshlaymiz."
+ },
+ {
+  "id": "a3xjmoe",
+  "matn": "Barakalla! Sen ko'p narsani bilasan. Biz \"Donalar qanday yuradi\" bo'limidan boshlaymiz."
+ },
+ {
+  "id": "a93hjx0",
+  "matn": "Barakalla! Sen ko'p narsani bilasan. Biz \"Urish va himoya\" bo'limidan boshlaymiz."
+ },
+ {
+  "id": "a1gilft3",
+  "matn": "Barakalla! Sen ko'p narsani bilasan. Biz \"Shax, mot va pat\" bo'limidan boshlaymiz."
+ },
+ {
+  "id": "a1be2629",
+  "matn": "Barakalla! Sen ko'p narsani bilasan. Biz \"Maxsus yurishlar\" bo'limidan boshlaymiz."
+ },
+ {
+  "id": "a1y8mqdo",
+  "matn": "Barakalla! Sen ko'p narsani bilasan. Biz \"O'yinni boshlash\" bo'limidan boshlaymiz."
+ },
+ {
+  "id": "a1jpe8wz",
+  "matn": "Barakalla! Sen ko'p narsani bilasan. Biz \"Oddiy taktika\" bo'limidan boshlaymiz."
+ },
+ {
+  "id": "a17vqcb",
+  "matn": "Barakalla! Sen ko'p narsani bilasan. Biz \"Oddiy endshpil\" bo'limidan boshlaymiz."
+ },
+ {
+  "id": "a17r6cyw",
+  "matn": "Har bir masala — kichik jumboq. 0 ta masalani yechding!"
+ },
+ {
+  "id": "a10ky3m7",
+  "matn": "Har bir masala — kichik jumboq. 1 ta masalani yechding!"
+ },
+ {
+  "id": "a8z4k7y",
+  "matn": "Har bir masala — kichik jumboq. 2 ta masalani yechding!"
+ },
+ {
+  "id": "azbfvs5",
+  "matn": "Har bir masala — kichik jumboq. 3 ta masalani yechding!"
+ },
+ {
+  "id": "a1kie3bw",
+  "matn": "Har bir masala — kichik jumboq. 4 ta masalani yechding!"
+ },
+ {
+  "id": "ah63y6b",
+  "matn": "Har bir masala — kichik jumboq. 5 ta masalani yechding!"
+ },
+ {
+  "id": "ac5d7du",
+  "matn": "Har bir masala — kichik jumboq. 6 ta masalani yechding!"
+ },
+ {
+  "id": "aiwjnk9",
+  "matn": "Har bir masala — kichik jumboq. 7 ta masalani yechding!"
+ },
+ {
+  "id": "a10vis28",
+  "matn": "Har bir masala — kichik jumboq. 8 ta masalani yechding!"
+ },
+ {
+  "id": "axkksvr",
+  "matn": "Har bir masala — kichik jumboq. 9 ta masalani yechding!"
+ },
+ {
+  "id": "a1qfxfsj",
+  "matn": "Har bir masala — kichik jumboq. 10 ta masalani yechding!"
+ },
+ {
+  "id": "a58zfd8",
+  "matn": "Har bir masala — kichik jumboq. 11 ta masalani yechding!"
+ },
+ {
+  "id": "arc194p",
+  "matn": "Har bir masala — kichik jumboq. 12 ta masalani yechding!"
+ },
+ {
+  "id": "a112x1jm",
+  "matn": "Har bir masala — kichik jumboq. 13 ta masalani yechding!"
+ },
+ {
+  "id": "auoo0hr",
+  "matn": "Har bir masala — kichik jumboq. 14 ta masalani yechding!"
+ },
+ {
+  "id": "a1vx74wo",
+  "matn": "Har bir masala — kichik jumboq. 15 ta masalani yechding!"
+ },
+ {
+  "id": "a2j3rpx",
+  "matn": "Har bir masala — kichik jumboq. 16 ta masalani yechding!"
+ },
+ {
+  "id": "a8tcccu",
+  "matn": "Har bir masala — kichik jumboq. 17 ta masalani yechding!"
+ },
+ {
+  "id": "a1o018t7",
+  "matn": "Har bir masala — kichik jumboq. 18 ta masalani yechding!"
+ },
+ {
+  "id": "aywicz8",
+  "matn": "Har bir masala — kichik jumboq. 19 ta masalani yechding!"
+ },
+ {
+  "id": "ao0tf9s",
+  "matn": "Har bir masala — kichik jumboq. 20 ta masalani yechding!"
+ },
+ {
+  "id": "akpvg3b",
+  "matn": "Har bir masala — kichik jumboq. 21 ta masalani yechding!"
+ },
+ {
+  "id": "a1ud1x3a",
+  "matn": "Har bir masala — kichik jumboq. 22 ta masalani yechding!"
+ },
+ {
+  "id": "aa8ov4d",
+  "matn": "Har bir masala — kichik jumboq. 23 ta masalani yechding!"
+ },
+ {
+  "id": "adcbp8k",
+  "matn": "Har bir masala — kichik jumboq. 24 ta masalani yechding!"
+ },
+ {
+  "id": "a1mmbanf",
+  "matn": "Har bir masala — kichik jumboq. 25 ta masalani yechding!"
+ },
+ {
+  "id": "az81pai",
+  "matn": "Har bir masala — kichik jumboq. 26 ta masalani yechding!"
+ },
+ {
+  "id": "a56maep",
+  "matn": "Har bir masala — kichik jumboq. 27 ta masalani yechding!"
+ },
+ {
+  "id": "auwh06g",
+  "matn": "Har bir masala — kichik jumboq. 28 ta masalani yechding!"
+ },
+ {
+  "id": "anq8qtr",
+  "matn": "Har bir masala — kichik jumboq. 29 ta masalani yechding!"
+ },
+ {
+  "id": "a19u1ftp",
+  "matn": "Har bir masala — kichik jumboq. 30 ta masalani yechding!"
+ },
+ {
+  "id": "ar400pi",
+  "matn": "Har bir masala — kichik jumboq. 31 ta masalani yechding!"
+ },
+ {
+  "id": "ag5jhon",
+  "matn": "Har bir masala — kichik jumboq. 32 ta masalani yechding!"
+ },
+ {
+  "id": "ae9dvs0",
+  "matn": "Har bir masala — kichik jumboq. 33 ta masalani yechding!"
+ },
+ {
+  "id": "a1e5r24h",
+  "matn": "Har bir masala — kichik jumboq. 34 ta masalani yechding!"
+ },
+ {
+  "id": "a1vl2cey",
+  "matn": "Har bir masala — kichik jumboq. 35 ta masalani yechding!"
+ },
+ {
+  "id": "a1i49gsb",
+  "matn": "Har bir masala — kichik jumboq. 36 ta masalani yechding!"
+ },
+ {
+  "id": "aqpvwgk",
+  "matn": "Har bir masala — kichik jumboq. 37 ta masalani yechding!"
+ },
+ {
+  "id": "atrnh4l",
+  "matn": "Har bir masala — kichik jumboq. 38 ta masalani yechding!"
+ },
+ {
+  "id": "a65wby",
+  "matn": "Har bir masala — kichik jumboq. 39 ta masalani yechding!"
+ },
+ {
+  "id": "as2smne",
+  "matn": "Har bir masala — kichik jumboq. 40 ta masalani yechding!"
+ },
+ {
+  "id": "a1giz598",
+  "matn": "Mot. Bu safar Jo'ja yutdi. Keling, nega shunday bo'lganini ko'ramiz."
+ },
+ {
+  "id": "a1lh376v",
+  "matn": "Mot. Bu safar Quyon yutdi. Keling, nega shunday bo'lganini ko'ramiz."
+ },
+ {
+  "id": "a1q59b9k",
+  "matn": "Mot. Bu safar Tulki yutdi. Keling, nega shunday bo'lganini ko'ramiz."
+ },
+ {
+  "id": "avnu8hg",
+  "matn": "Mot. Bu safar Bo'ri yutdi. Keling, nega shunday bo'lganini ko'ramiz."
+ },
+ {
+  "id": "a161pjju",
+  "matn": "Qizil tugma:"
+ },
+ {
+  "id": "a3mz45n",
+  "matn": "Ko'k tugma:"
+ },
+ {
+  "id": "az4rax5",
+  "matn": "Sariq tugma:"
+ },
+ {
+  "id": "a1kc3p5f",
+  "matn": "Yashil tugma:"
+ }
+]
