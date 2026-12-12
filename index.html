@@ -1077,7 +1077,7 @@ function speakOne(text, gen) {
     a.play().catch(fallback);
   });
 }
-function markNoVoice() { if (noVoice) return; noVoice = true; const n = $('#novoice'); if (n) n.hidden = false; }
+function markNoVoice() { noVoice = true; const n = $('#novoice'); if (n && listenMode()) n.hidden = false; }
 async function speakSeq(list) {
   try { (window.__said = window.__said || []).push(...list.filter(Boolean)); } catch (e) {}
   if (!S.voice) return; const gen = ++speakGen;
