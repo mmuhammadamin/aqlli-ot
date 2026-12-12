@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Aqlli Ot</title>
+<meta name="claude:search" content="Aqlli Ot — bolalar va yangi boshlovchilar uchun o'zbekcha shaxmat o'rgatuvchi Telegram Mini App. Daraja testi, 8 modulli ovozli darslar, botlar bilan o'yin, har bir yurishni tushuntiruvchi tahlil, masalalar va ota-ona paneli. Yashil fon, yog'och taxta, ot-personaj. Shaxmat maktabi, o'quv o'yini.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1f6b52,#0f2e24);--bg2:light-dark(#185a45,#0b241c);--card:light-dark(#fffaf0,#17362c);--ink:light-dark(#163a2e,#eef7f2);--soft:light-dark(#5a766b,#a9c7bb);--line:light-dark(#e8dcc4,#2a4a3f);--lt:#f0d9b5;--dk:#b58863;--gold:#f5b301;--gold2:#a87400;--ok:#2fa36b;--bad:#e2574c;--warn:#e69a28}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.15}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{max-width:540px;margin:0 auto;padding:12px 14px 28px;display:flex;flex-direction:column;gap:12px;min-height:100vh}
+.top{display:flex;align-items:center;gap:10px;color:#fff;min-height:44px}
+.top h1{font-size:22px;font-weight:900;flex:1}
+.top .back{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:26px;line-height:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:800}
+.iconbtn{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff}
+.coach{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:20px;padding:12px 14px;min-height:92px}
+.face{flex:none;width:60px;height:60px}
+.face.jump{animation:jump .5s}
+@keyframes jump{40%{transform:translateY(-10px) rotate(-6deg)}}
+.say{flex:1}.say p{margin:0 0 4px;font-size:18px;font-weight:800}
+.big .say p{font-size:20px}
+.replay{color:var(--soft);font-size:15px;display:inline-flex;gap:6px;align-items:center;min-height:40px}
+.coach.win{box-shadow:0 0 0 3px var(--ok) inset}.coach.oops{box-shadow:0 0 0 3px var(--warn) inset}
+.board{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:14px;overflow:hidden;border:6px solid #7a5230;box-shadow:0 10px 30px rgba(0,0,0,.25);touch-action:manipulation;width:100%}
+.sq{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;overflow:hidden;font-size:min(10vw,52px);line-height:1;user-select:none;padding:0}
+.sq.l{background:var(--lt)}.sq.d{background:var(--dk)}
+.sq.sel{box-shadow:inset 0 0 0 4px var(--gold)}
+.sq.last{background-image:linear-gradient(rgba(245,179,1,.35),rgba(245,179,1,.35))}
+.sq.chk{background-image:radial-gradient(circle,rgba(226,87,76,.85) 20%,rgba(226,87,76,0) 72%)}
+.sq.hint::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(31,107,82,.55)}
+.sq.hint.cap::after{width:86%;height:86%;background:none;border:5px solid rgba(31,107,82,.6)}
+.sq.path{background:#9fd4b4!important}
+.sq.hl{box-shadow:inset 0 0 0 5px rgba(226,87,76,.8)}
+.sq.no{animation:no .4s}
+@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pc.w{color:#fff;-webkit-text-stroke:1.6px #163a2e;paint-order:stroke}
+.pc.b{color:#1b1b1b}
+.star{color:var(--gold);font-size:.8em;text-shadow:0 2px 0 var(--gold2);animation:tw 1.6s infinite}
+@keyframes tw{50%{transform:scale(1.12)}}
+.cf,.cr{position:absolute;font-size:10px;font-weight:800;opacity:.65;pointer-events:none}
+.cf{right:3px;bottom:1px}.cr{left:3px;top:1px}
+.sq.l .cf,.sq.l .cr{color:var(--dk)}.sq.d .cf,.sq.d .cr{color:var(--lt)}
+.arrows{position:absolute;inset:0;pointer-events:none}
+.bar{display:flex;gap:10px;flex-wrap:wrap}.bar .btn{flex:1 1 auto}.bar .btn.ghost{flex:0 0 auto}
+.btn{flex:none;min-height:54px;border-radius:16px;background:var(--gold);color:#3a2a00;font-weight:900;font-size:18px;box-shadow:0 4px 0 var(--gold2);padding:0 16px}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gold2)}
+.btn.ghost{background:rgba(255,255,255,.15);color:#fff;box-shadow:none;flex:0 0 auto}
+.btn.white{background:var(--card);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn[hidden],[hidden]{display:none!important}
+.card{background:var(--card);border-radius:20px;padding:16px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3)}
+.dots i.on{background:var(--gold)}.dots i.done{background:#fff}
+.note{color:rgba(255,255,255,.75);font-size:13px;text-align:center;margin:0}
+.hero{background:var(--card);border-radius:24px;padding:18px;display:flex;gap:14px;align-items:center}
+.hero .face{width:84px;height:84px}
+.hero h2{font-size:24px}.hero p{margin:4px 0 0;color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:380px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--card);border-radius:18px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:900;font-size:14px;min-height:100px;justify-content:center;position:relative}
+.tile svg{width:40px;height:40px}
+.tile .badge{position:absolute;top:8px;right:8px;background:var(--bad);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px}
+.mod{background:var(--card);border-radius:18px;padding:14px}
+.mod h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.mod .num{width:30px;height:30px;border-radius:50%;background:var(--bg);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.mod.lock{opacity:.55}
+.mod .ls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lsn{min-height:44px;border-radius:12px;border:2px solid var(--line);padding:6px 12px;font-size:15px;font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.lsn.done{border-color:var(--ok);color:var(--ok)}
+.lsn.next{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.sec{color:#fff;font-size:15px;font-weight:900;margin:6px 2px 0;opacity:.9}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.ch{background:var(--card);border-radius:18px;min-height:72px;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.ch .g{font-size:40px}
+.ch.right{box-shadow:0 0 0 4px var(--ok) inset}.ch.wrong{box-shadow:0 0 0 4px var(--bad) inset}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.who button{background:var(--card);border-radius:22px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:20px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.who svg{width:84px;height:84px}
+.result .lvl{font-size:44px;font-weight:900;color:var(--gold);line-height:1}
+.skills{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.skills li{display:flex;gap:10px;align-items:center}
+.ok,.no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
+.ok{background:var(--ok)}.no{background:var(--bad)}.na{background:var(--line);color:var(--soft)}
+.bots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bot{background:var(--card);border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bot b{font-size:19px}.bot span{font-size:14px;color:var(--soft);font-weight:700}
+.bot i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:900;color:#fff}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:16px;padding:10px 14px;min-height:56px}
+.sw{width:54px;height:32px;border-radius:999px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--ok)}.sw.on::after{left:26px}
+.moves{display:flex;flex-direction:column;gap:6px;max-height:none}
+.mv{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:8px 12px;min-height:48px;text-align:left;width:100%}
+.mv.cur{box-shadow:0 0 0 3px var(--gold) inset}
+.mv .n{color:var(--soft);font-size:14px;width:28px}
+.lab{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;color:#fff;white-space:nowrap}
+.lab.brill{background:#1aa3a3}.lab.great{background:#2d7fd3}.lab.good{background:var(--ok)}.lab.inacc{background:#c7a21b}.lab.mistake{background:var(--warn)}.lab.blunder{background:var(--bad)}
+.acc{display:flex;gap:14px;align-items:center}
+.acc .v{font-size:44px;font-weight:900;color:var(--gold);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border-radius:16px;padding:12px}
+.stat .v{font-size:28px;font-weight:900}.stat .k{font-size:14px;color:var(--soft)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);font-weight:800}
+.seg button.on{background:var(--gold);color:#3a2a00}
+.stopcard{text-align:center}
+.stopcard .big{font-size:52px;color:var(--gold)}
+.cele{font-size:46px;color:var(--gold);text-align:center;letter-spacing:6px}
+.small{font-size:14px;color:var(--soft)}
+.status{color:#fff;font-weight:800;text-align:center;min-height:24px}
+.pz{position:absolute;inset:4%;width:92%;height:92%;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18));pointer-events:none}
+.ch .g{position:relative;flex:none;width:48px;height:48px;display:inline-block}
+@media (min-width:700px){.ch .g{width:60px;height:60px}}.lab{flex:none}
+.mod.lock .lsn{opacity:.7}
+.pbar{height:10px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:-4px}.pbar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s}
+.term{display:inline;padding:0 2px;font:inherit;color:inherit;border-bottom:3px dotted var(--gold);border-radius:0;cursor:help}
+.term-back{display:inline-block;margin-left:6px;font-size:14px;color:var(--soft);text-decoration:underline;min-height:32px}
+.pins{display:flex;gap:14px;justify-content:center;margin:14px 0 4px}.pins i{width:18px;height:18px;border-radius:50%;border:3px solid var(--soft)}.pins i.on{background:var(--ink);border-color:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pad button{min-height:64px;border-radius:18px;background:var(--card);font-size:26px;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}.wd{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}.wd .col{height:90px;width:100%;display:flex;align-items:flex-end;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:8px;overflow:hidden}.wd .col i{display:block;width:100%;background:var(--ok);border-radius:8px 8px 0 0}.wd small{color:var(--soft)}
+.srow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.srow:last-child{border-bottom:0}
+.stab .srow{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));text-align:right}.stab .srow span:first-child{text-align:left}.stab .srow.h{font-size:12px;color:var(--soft);font-weight:800}
+.ex ol{margin:8px 0;padding-left:20px;font-size:15px;font-weight:700}.ex li{margin:4px 0}.exh{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ex summary{cursor:pointer;color:var(--soft);font-weight:800;min-height:36px;display:flex;align-items:center}
+.coach.listen .replay{font-size:18px;padding:10px 16px;background:var(--gold);color:#3a2a00;border-radius:16px;font-weight:900;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.coach.listen .replay{animation:none}}
+.novoice{font-size:14px;color:#a3402f;font-weight:800;margin:6px 0 0}
+.choices.lm .ch{display:flex;align-items:center;gap:10px;min-height:64px;font-size:20px}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid rgba(0,0,0,.2)}.dot.c0{background:#e2574c}.dot.c1{background:#2d7fd3}.dot.c2{background:#f5b301}.dot.c3{background:#1f9d55}
+.yn{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:900;margin-right:6px}.yn.y{background:#1f9d55}.yn.n{background:#e2574c}
+.ch .spk{margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--line) 70%,transparent);color:var(--ink)}
+.bigspk{align-self:center;display:flex;gap:8px;align-items:center}
+/* ===== Planshet (iPad) ===== */
+@media (min-width:700px){
+  .app{max-width:820px;padding:20px 28px 36px;gap:16px}
+  .top h1{font-size:28px}
+  .coach{padding:16px 20px;border-radius:24px}
+  .coach .say p{font-size:22px}
+  .coach.big .say p{font-size:26px}
+  .coach .face{width:76px;height:76px}
+  .btn{min-height:62px;font-size:21px;border-radius:18px}
+  .tile{font-size:17px;min-height:128px}.tile svg{width:52px;height:52px}
+  .ch{min-height:84px;font-size:24px}
+  .who svg{width:120px;height:120px}.who button{font-size:24px;padding:26px 12px}
+  .card,.note,.small{font-size:17px}
+  /* tik holatda: taxta pastdagi tugmalar sig'adigan qilib */
+  .app > .board,.app > #bwrap > .board{width:min(100%,calc(100vh - 400px));min-width:360px;margin:0 auto}
+}
+/* Yotiq planshet: chapda ustoz va tugmalar, o'ngda katta taxta */
+@media (min-width:900px) and (orientation:landscape){
+  .app:has(.board){max-width:1400px;display:grid;grid-template-columns:minmax(320px,1fr) min(calc(100vh - 48px),62vw);column-gap:28px;row-gap:0;grid-template-rows:repeat(10,auto) 1fr;align-content:start;grid-auto-flow:row dense;min-height:0}
+  .app:has(.board) > *:not(.board):not(#bwrap){margin-bottom:14px}
+  .app:has(.board) > *{grid-column:1}
+  .app:has(.board) > .board,.app:has(.board) > #bwrap{grid-column:2;grid-row:1 / 12;align-self:start;position:sticky;top:20px}
+  .app:has(.board) > .board,.app:has(.board) > #bwrap > .board{width:100%;min-width:0;margin:0}
+  .app:has(.board) .bar{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div id="view"><div class="app"><div class="top"><h1>Aqlli Ot</h1></div><div class="card">Yuklanmoqda…</div></div></div>
+<!-- Aqlli Ot. Shaxmat qoidalari va dvijok ushbu loyiha uchun yozilgan (tashqi kutubxonasiz). -->
+<script>
+/* Aqlli Ot — shaxmat qoidalari va oddiy dvijok (0x88). Tashqi kutubxonasiz. */
+const FILES = 'abcdefgh';
+const sqName = s => FILES[s & 7] + ((s >> 4) + 1);
+const sqIdx = n => (n.charCodeAt(1) - 49) * 16 + (n.charCodeAt(0) - 97);
+const colorOf = p => (p === p.toUpperCase() ? 'w' : 'b');
+const KN = [33, 31, 18, 14, -33, -31, -18, -14];
+const KG = [1, -1, 16, -16, 17, 15, -17, -15];
+const DIAG = [17, 15, -17, -15];
+const ORTH = [1, -1, 16, -16];
+const VAL = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
+const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
+class Chess {
+  constructor(fen = START) { this.load(fen); }
+  load(fen) {
+    const [pl, turn, cas, ep, hm, fm] = fen.trim().split(/\s+/);
+    this.b = new Array(128).fill(null);
+    let r = 7, f = 0;
+    for (const c of pl) {
+      if (c === '/') { r--; f = 0; }
+      else if (/\d/.test(c)) f += +c;
+      else { this.b[r * 16 + f] = c; f++; }
+    }
+    this.turn = turn || 'w';
+    this.cas = cas && cas !== '-' ? cas : '';
+    this.ep = ep && ep !== '-' ? sqIdx(ep) : -1;
+    this.hm = +(hm || 0); this.fm = +(fm || 1);
+    this.hist = [];
+    return this;
+  }
+  fen() {
+    let s = '';
+    for (let r = 7; r >= 0; r--) {
+      let e = 0;
+      for (let f = 0; f < 8; f++) {
+        const p = this.b[r * 16 + f];
+        if (!p) e++; else { if (e) { s += e; e = 0; } s += p; }
+      }
+      if (e) s += e;
+      if (r) s += '/';
+    }
+    return `${s} ${this.turn} ${this.cas || '-'} ${this.ep >= 0 ? sqName(this.ep) : '-'} ${this.hm} ${this.fm}`;
+  }
+  get(n) { return this.b[sqIdx(n)]; }
+  king(c) { const k = c === 'w' ? 'K' : 'k'; for (let s = 0; s < 120; s++) if (!(s & 0x88) && this.b[s] === k) return s; return -1; }
+  attacked(s, by) {
+    const b = this.b;
+    const pd = by === 'w' ? -16 : 16, P = by === 'w' ? 'P' : 'p';
+    for (const d of [pd - 1, pd + 1]) { const t = s + d; if (!(t & 0x88) && b[t] === P) return true; }
+    const N = by === 'w' ? 'N' : 'n', K = by === 'w' ? 'K' : 'k';
+    for (const d of KN) { const t = s + d; if (!(t & 0x88) && b[t] === N) return true; }
+    for (const d of KG) { const t = s + d; if (!(t & 0x88) && b[t] === K) return true; }
+    const BQ = by === 'w' ? 'BQ' : 'bq', RQ = by === 'w' ? 'RQ' : 'rq';
+    for (const d of DIAG) { let t = s + d; while (!(t & 0x88)) { const p = b[t]; if (p) { if (BQ.includes(p)) return true; break; } t += d; } }
+    for (const d of ORTH) { let t = s + d; while (!(t & 0x88)) { const p = b[t]; if (p) { if (RQ.includes(p)) return true; break; } t += d; } }
+    return false;
+  }
+  inCheck(c = this.turn) { const k = this.king(c); return k >= 0 && this.attacked(k, c === 'w' ? 'b' : 'w'); }
+  pseudo(onlyCaps = false) {
+    const b = this.b, us = this.turn, them = us === 'w' ? 'b' : 'w', out = [];
+    const add = (from, to, flag, promo) => {
+      const piece = b[from], cap = flag === 'e' ? (us === 'w' ? 'p' : 'P') : b[to];
+      if (promo) for (const q of 'qrbn') out.push({ from, to, piece, captured: cap, promo: us === 'w' ? q.toUpperCase() : q, flag });
+      else out.push({ from, to, piece, captured: cap, flag });
+    };
+    for (let s = 0; s < 120; s++) {
+      if (s & 0x88) continue;
+      const p = b[s]; if (!p || colorOf(p) !== us) continue;
+      const t = p.toLowerCase();
+      if (t === 'p') {
+        const d = us === 'w' ? 16 : -16, startR = us === 'w' ? 1 : 6, lastR = us === 'w' ? 7 : 0;
+        const one = s + d;
+        if (!onlyCaps && !(one & 0x88) && !b[one]) {
+          add(s, one, 'n', (one >> 4) === lastR);
+          const two = one + d;
+          if ((s >> 4) === startR && !b[two]) add(s, two, 'b');
+        }
+        for (const c of [d - 1, d + 1]) {
+          const to = s + c; if (to & 0x88) continue;
+          if (b[to] && colorOf(b[to]) === them) add(s, to, 'c', (to >> 4) === lastR);
+          else if (to === this.ep) add(s, to, 'e');
+        }
+      } else if (t === 'n' || t === 'k') {
+        for (const d of (t === 'n' ? KN : KG)) {
+          const to = s + d; if (to & 0x88) continue;
+          const q = b[to];
+          if (!q) { if (!onlyCaps) add(s, to, 'n'); } else if (colorOf(q) === them) add(s, to, 'c');
+        }
+        if (t === 'k' && !onlyCaps) {
+          const home = us === 'w' ? 4 : 116;
+          if (s === home && !this.attacked(s, them)) {
+            const K = us === 'w' ? 'K' : 'k', Q = us === 'w' ? 'Q' : 'q', R = us === 'w' ? 'R' : 'r';
+            if (this.cas.includes(K) && b[s + 3] === R && !b[s + 1] && !b[s + 2] && !this.attacked(s + 1, them) && !this.attacked(s + 2, them)) add(s, s + 2, 'k');
+            if (this.cas.includes(Q) && b[s - 4] === R && !b[s - 1] && !b[s - 2] && !b[s - 3] && !this.attacked(s - 1, them) && !this.attacked(s - 2, them)) add(s, s - 2, 'q');
+          }
+        }
+      } else {
+        const dirs = t === 'b' ? DIAG : t === 'r' ? ORTH : KG;
+        for (const d of dirs) {
+          let to = s + d;
+          while (!(to & 0x88)) {
+            const q = b[to];
+            if (!q) { if (!onlyCaps) add(s, to, 'n'); }
+            else { if (colorOf(q) === them) add(s, to, 'c'); break; }
+            to += d;
+          }
+        }
+      }
+    }
+    return out;
+  }
+  make(m) {
+    const b = this.b, us = this.turn;
+    this.hist.push({ m, cas: this.cas, ep: this.ep, hm: this.hm, fm: this.fm });
+    b[m.to] = m.promo || m.piece; b[m.from] = null;
+    if (m.flag === 'e') b[m.to + (us === 'w' ? -16 : 16)] = null;
+    if (m.flag === 'k') { b[m.to - 1] = b[m.to + 1]; b[m.to + 1] = null; }
+    if (m.flag === 'q') { b[m.to + 1] = b[m.to - 2]; b[m.to - 2] = null; }
+    this.ep = m.flag === 'b' ? (m.from + m.to) >> 1 : -1;
+    const strip = ch => { this.cas = this.cas.replace(ch, ''); };
+    if (m.piece === 'K') { strip('K'); strip('Q'); }
+    if (m.piece === 'k') { strip('k'); strip('q'); }
+    for (const s of [m.from, m.to]) { if (s === 0) strip('Q'); if (s === 7) strip('K'); if (s === 112) strip('q'); if (s === 119) strip('k'); }
+    this.hm = m.piece.toLowerCase() === 'p' || m.captured ? 0 : this.hm + 1;
+    if (us === 'b') this.fm++;
+    this.turn = us === 'w' ? 'b' : 'w';
+  }
+  undo() {
+    const h = this.hist.pop(); if (!h) return null;
+    const { m } = h, b = this.b;
+    this.turn = this.turn === 'w' ? 'b' : 'w';
+    const us = this.turn;
+    b[m.from] = m.piece;
+    b[m.to] = m.flag === 'e' ? null : (m.captured || null);
+    if (m.flag === 'e') b[m.to + (us === 'w' ? -16 : 16)] = m.captured;
+    if (m.flag === 'k') { b[m.to + 1] = b[m.to - 1]; b[m.to - 1] = null; }
+    if (m.flag === 'q') { b[m.to - 2] = b[m.to + 1]; b[m.to + 1] = null; }
+    this.cas = h.cas; this.ep = h.ep; this.hm = h.hm; this.fm = h.fm;
+    return m;
+  }
+  legal(onlyCaps = false) {
+    const us = this.turn, out = [];
+    for (const m of this.pseudo(onlyCaps)) { this.make(m); if (!this.inCheck(us)) out.push(m); this.undo(); }
+    return out;
+  }
+  san(m, all) {
+    let s;
+    if (m.flag === 'k') s = 'O-O';
+    else if (m.flag === 'q') s = 'O-O-O';
+    else {
+      const t = m.piece.toUpperCase();
+      s = t === 'P' ? '' : t;
+      if (t !== 'P') {
+        const amb = (all || this.legal()).filter(o => o.piece === m.piece && o.to === m.to && o.from !== m.from);
+        if (amb.length) {
+          const sf = amb.some(o => (o.from & 7) === (m.from & 7)), sr = amb.some(o => (o.from >> 4) === (m.from >> 4));
+          s += !sf ? FILES[m.from & 7] : !sr ? (m.from >> 4) + 1 : sqName(m.from);
+        }
+      }
+      if (m.captured) s += (t === 'P' ? FILES[m.from & 7] : '') + 'x';
+      s += sqName(m.to);
+      if (m.promo) s += '=' + m.promo.toUpperCase();
+    }
+    this.make(m);
+    if (this.inCheck()) s += this.legal().length ? '+' : '#';
+    this.undo();
+    return s;
+  }
+  /* Tashqi qulay API: {from:'e2',to:'e4',promo:'q'} */
+  find(from, to, promo) {
+    const f = sqIdx(from), t = sqIdx(to);
+    const ms = this.legal().filter(m => m.from === f && m.to === t);
+    if (!ms.length) return null;
+    if (ms.length > 1) return ms.find(m => m.promo && m.promo.toLowerCase() === (promo || 'q')) || ms[0];
+    return ms[0];
+  }
+  move(from, to, promo) { const m = this.find(from, to, promo); if (!m) return null; const s = this.san(m); this.make(m); return { ...m, san: s }; }
+  moveSan(san) {
+    const all = this.legal();
+    const clean = x => x.replace(/[+#!?]/g, '');
+    const m = all.find(o => clean(this.san(o, all)) === clean(san));
+    if (!m) return null; const s = this.san(m, all); this.make(m); return { ...m, san: s };
+  }
+  movesFrom(name) { const s = sqIdx(name); return this.legal().filter(m => m.from === s); }
+  isMate() { return this.inCheck() && !this.legal().length; }
+  isStalemate() { return !this.inCheck() && !this.legal().length; }
+  insufficient() {
+    const ps = this.b.filter(Boolean).map(p => p.toLowerCase()).filter(p => p !== 'k');
+    return ps.length === 0 || (ps.length === 1 && 'bn'.includes(ps[0]));
+  }
+  over() { return !this.legal().length || this.insufficient() || this.hm >= 100; }
+  clone() { const c = new Chess(this.fen()); return c; }
+}
+
+/* ---------- Baholash va qidiruv ---------- */
+const PST_N = [-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,5,5,0,-20,-40,-30,5,10,15,15,10,5,-30,-30,0,15,20,20,15,0,-30,-30,5,15,20,20,15,5,-30,-30,0,10,15,15,10,0,-30,-40,-20,0,0,0,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50];
+const PST_P = [0,0,0,0,0,0,0,0,5,10,10,-20,-20,10,10,5,5,-5,-10,0,0,-10,-5,5,0,0,0,20,20,0,0,0,5,5,10,25,25,10,5,5,10,10,20,30,30,20,10,10,50,50,50,50,50,50,50,50,0,0,0,0,0,0,0,0];
+const PST_B = [-20,-10,-10,-10,-10,-10,-10,-20,-10,5,0,0,0,0,5,-10,-10,10,10,10,10,10,10,-10,-10,0,10,10,10,10,0,-10,-10,5,5,10,10,5,5,-10,-10,0,5,10,10,5,0,-10,-10,0,0,0,0,0,0,-10,-20,-10,-10,-10,-10,-10,-10,-20];
+const PST_K = [20,30,10,0,0,10,30,20,20,20,0,0,0,0,20,20,-10,-20,-20,-20,-20,-20,-20,-10,-20,-30,-30,-40,-40,-30,-30,-20,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30];
+function pst(p, s) {
+  const t = p.toLowerCase(), w = p !== t;
+  const f = s & 7, r = s >> 4, i = (w ? r : 7 - r) * 8 + f;
+  return t === 'n' ? PST_N[i] : t === 'p' ? PST_P[i] : t === 'b' ? PST_B[i] : t === 'k' ? PST_K[i] : 0;
+}
+function evaluate(c) { // oq nuqtai nazaridan, santipiyodada
+  let s = 0;
+  for (let q = 0; q < 120; q++) {
+    if (q & 0x88) continue; const p = c.b[q]; if (!p) continue;
+    const v = VAL[p.toLowerCase()] + pst(p, q);
+    s += colorOf(p) === 'w' ? v : -v;
+  }
+  return s;
+}
+const MATE = 100000;
+function order(ms) { return ms.sort((a, b) => ((b.captured ? VAL[b.captured.toLowerCase()] * 10 - VAL[b.piece.toLowerCase()] : 0) + (b.promo ? 800 : 0)) - ((a.captured ? VAL[a.captured.toLowerCase()] * 10 - VAL[a.piece.toLowerCase()] : 0) + (a.promo ? 800 : 0))); }
+function quiesce(c, alpha, beta, st) {
+  st.n++;
+  const sign = c.turn === 'w' ? 1 : -1;
+  const stand = sign * evaluate(c);
+  if (st.noQ) return stand;
+  if (stand >= beta) return stand;
+  if (stand > alpha) alpha = stand;
+  if (st.n > st.max) return alpha;
+  for (const m of order(c.legal(true))) {
+    c.make(m); const v = -quiesce(c, -beta, -alpha, st); c.undo();
+    if (v >= beta) return v;
+    if (v > alpha) alpha = v;
+  }
+  return alpha;
+}
+function negamax(c, depth, alpha, beta, ply, st) {
+  const ms = c.legal();
+  if (!ms.length) return c.inCheck() ? -MATE + ply : 0;
+  if (c.hm >= 100 || c.insufficient()) return 0;
+  if (depth <= 0) return quiesce(c, alpha, beta, st);
+  st.n++;
+  let best = -Infinity;
+  for (const m of order(ms)) {
+    c.make(m); const v = -negamax(c, depth - 1, -beta, -alpha, ply + 1, st); c.undo();
+    if (v > best) best = v;
+    if (v > alpha) alpha = v;
+    if (alpha >= beta) break;
+  }
+  return best;
+}
+/* Har bir yurishni baholash: [{m, score}] — score yuruvchi tomon nuqtai nazaridan */
+function scoreMoves(c, depth = 2, max = 60000, noQ = false) {
+  const st = { n: 0, max, noQ };
+  const ms = c.legal(), out = [];
+  for (const m of order(ms)) {
+    c.make(m); const v = -negamax(c, depth - 1, -Infinity, Infinity, 1, st); c.undo();
+    out.push({ m, score: v });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+function bestMove(c, depth = 3, max = 80000) { const s = scoreMoves(c, depth, max); return s[0] || null; }
+/* Pozitsiya bahosi yuruvchi tomon uchun */
+function evalPos(c, depth = 2) {
+  if (!c.legal().length) return c.inCheck() ? -MATE : 0;
+  const s = scoreMoves(c, depth); return s[0].score;
+}
+
+
+/* ---------- Dars yordamchilari ---------- */
+/* Erkin rejim: shohsiz taxtada bitta donaning yurishlari (oq donalar katta harf) */
+function freeMoves(pieces, sq) {
+  const p = pieces[sq]; if (!p) return [];
+  const t = p.toLowerCase(), white = p !== t, out = [];
+  const f0 = FILES.indexOf(sq[0]), r0 = +sq[1] - 1;
+  const at = (f, r) => (f < 0 || f > 7 || r < 0 || r > 7) ? undefined : (pieces[FILES[f] + (r + 1)] || null);
+  const enemy = q => q && (q === q.toUpperCase()) !== white;
+  const push = (f, r) => out.push(FILES[f] + (r + 1));
+  if (t === 'p') {
+    const d = white ? 1 : -1;
+    if (at(f0, r0 + d) === null) { push(f0, r0 + d); if (r0 === (white ? 1 : 6) && at(f0, r0 + 2 * d) === null) push(f0, r0 + 2 * d); }
+    for (const df of [-1, 1]) { const q = at(f0 + df, r0 + d); if (enemy(q)) push(f0 + df, r0 + d); }
+    return out;
+  }
+  const jumps = t === 'n' ? [[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]] : t === 'k' ? [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]] : null;
+  if (jumps) { for (const [a, b] of jumps) { const q = at(f0 + a, r0 + b); if (q === null || enemy(q)) push(f0 + a, r0 + b); } return out; }
+  const dirs = t === 'r' ? [[1,0],[-1,0],[0,1],[0,-1]] : t === 'b' ? [[1,1],[1,-1],[-1,1],[-1,-1]] : [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  for (const [a, b] of dirs) { let f = f0 + a, r = r0 + b; while (true) { const q = at(f, r); if (q === undefined) break; if (q === null) { push(f, r); } else { if (enemy(q)) push(f, r); break; } f += a; r += b; } }
+  return out;
+}
+const stripSan = x => x.replace(/[+#!?]/g, '');
+/* move: {san, captured, flag, promo, piece}; scores: oldindan hisoblangan scoreMoves natijasi (good uchun) */
+function goalMet(goal, mv, scores) {
+  if (!goal || goal.any) return true;
+  if (goal.san) return goal.san.map(stripSan).includes(stripSan(mv.san));
+  if (goal.mate) return mv.san.endsWith('#');
+  if (goal.check) return /[+#]$/.test(mv.san);
+  if (goal.capture) return !!mv.captured;
+  if (goal.castle) return mv.flag === 'k' || mv.flag === 'q';
+  if (goal.promo) return !!mv.promo;
+  if (goal.ep) return mv.flag === 'e';
+  if (goal.good != null) {
+    if (goal.piece && mv.piece.toUpperCase() !== goal.piece) return false;
+    const best = scores[0].score, me = scores.find(x => x.m.from === mv.from && x.m.to === mv.to && (x.m.promo || '') === (mv.promo || ''));
+    return !!me && me.score >= best - goal.good;
+  }
+  return false;
+}
+
+function perft(c, d) { if (!d) return 1; let n = 0; for (const m of c.legal()) { c.make(m); n += perft(c, d - 1); c.undo(); } return n; }
+
+const ENGINE = { freeMoves, goalMet, stripSan, Chess, START, sqName, sqIdx, colorOf, VAL, MATE, evaluate, scoreMoves, bestMove, evalPos, perft };
+if (typeof module !== 'undefined') module.exports = ENGINE;
+</script>
+<script>
+/* Aqlli Ot — o'quv mazmuni: daraja testi, 8 modul, masalalar, botlar.
+   Qadam turlari:
+   info    — tushuntirish (fen yoki pieces, hl: yoritiladigan kataklar)
+   show    — donaning yurishlarini yashil ko'rsatish (pieces, sq)
+   tap     — kerakli donani bosish (fen, want: 'n' | 'K' ...)
+   stars   — erkin rejim: dona yulduzchalarni yig'adi yoki target'ni uradi (pieces, stars | target)
+   move    — haqiqiy shaxmat pozitsiyasi (fen, goal, line)
+   choice  — savol va javob tugmalari */
+const SP = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
+const MODULES = [
+{ id: 'm1', title: 'Taxta va donalar', icon: 'board', lessons: [
+  { id: 'l1', title: 'Shaxmat taxtasi', steps: [
+    { t: 'info', pieces: {}, say: "Bu shaxmat taxtasi. Unda 64 ta katak bor: och va to'q kataklar navbat bilan keladi." },
+    { t: 'info', fen: SP, say: "O'yin boshida har bir tomonda 16 ta dona bo'ladi. Oqlar pastda, qoralar tepada. Birinchi bo'lib doim oqlar yuradi." },
+    { t: 'tap', fen: SP, want: 'K', say: "Oq shohni top va bos. U eng muhim dona: boshida toj bor.", win: "Topding! Bu shoh." },
+    { t: 'tap', fen: SP, want: 'Q', say: "Endi farzinni bos. Farzin eng kuchli dona, u shohning yonida turadi.", win: "To'g'ri! Bu farzin." },
+    { t: 'tap', fen: SP, want: 'R', say: "Ruxni bos. U minoraga o'xshaydi va burchakda turadi.", win: "Barakalla! Bu rux." },
+    { t: 'tap', fen: SP, want: 'B', say: "Filni bos. Uning boshi uchli.", win: "Zo'r! Bu fil." },
+    { t: 'tap', fen: SP, want: 'N', say: "Otni bos. U haqiqiy ot boshiga o'xshaydi, xuddi menga o'xshab!", win: "Ha, bu ot!" },
+    { t: 'tap', fen: SP, want: 'P', say: "Piyodani bos. Piyodalar eng ko'p, ular oldingi qatorda turadi.", win: "Ajoyib! Sen hamma donalarni taniysan." },
+  ]},
+]},
+{ id: 'm2', title: 'Donalar qanday yuradi', icon: 'move', lessons: [
+  { id: 'rook', title: 'Rux', steps: [
+    { t: 'show', pieces: { d4: 'R' }, sq: 'd4', say: "Bu rux. Rux to'g'ri chiziq bo'ylab yuradi: oldinga, orqaga, o'ngga va chapga. Strelkalarga qara: ular rux yuradigan yo'nalishlar." },
+    { t: 'stars', pieces: { a1: 'R' }, stars: ['a6'], say: "Endi sen! Ruxni bos, keyin yulduzchani bos.", win: "Barakalla! Rux tepaga to'g'ri yurdi." },
+    { t: 'stars', pieces: { b2: 'R' }, stars: ['b7', 'g7', 'g2'], say: "Uchta yulduzchani yig'. Rux burchakdan burila olmaydi, har safar to'g'ri yur.", win: "Zo'r! Hamma yulduzchalar seniki." },
+    { t: 'stars', pieces: { a1: 'R', c1: 'P', a6: 'p' }, target: 'a6', say: "Qora piyodani ur! Esingda bo'lsin: rux o'z donasi ustidan sakray olmaydi.", win: "Ajoyib! Rux qora piyodani urdi." },
+  ]},
+  { id: 'bishop', title: 'Fil', steps: [
+    { t: 'show', pieces: { d4: 'B' }, sq: 'd4', say: "Bu fil. Fil faqat qiyshiq chiziq bo'ylab yuradi. U doim bir xil rangdagi kataklarda qoladi. Strelkalar uning to'rtta yo'lini ko'rsatadi." },
+    { t: 'stars', pieces: { c1: 'B' }, stars: ['f4'], say: "Filni yulduzchaga olib bor.", win: "To'g'ri, fil qiyshiq yurdi!" },
+    { t: 'stars', pieces: { c1: 'B' }, stars: ['h6', 'f8', 'a3'], say: "Uchta yulduzchani yig'. Fil faqat qiyshiq yuradi!", win: "Barakalla! Sen filni boshqara olasan." },
+    { t: 'stars', pieces: { f1: 'B', d3: 'P', h3: 'p' }, target: 'h3', say: "Qora piyodani ur. Oq piyoda bir yo'lni to'sib turibdi.", win: "Zo'r! Fil boshqa yo'ldan borib urdi." },
+  ]},
+  { id: 'queen', title: 'Farzin', steps: [
+    { t: 'show', pieces: { d4: 'Q' }, sq: 'd4', say: "Bu farzin, eng kuchli dona. U rux kabi to'g'ri ham, fil kabi qiyshiq ham yuradi. Strelkalarni sanab ko'r: sakkizta yo'l!" },
+    { t: 'stars', pieces: { d1: 'Q' }, stars: ['d7', 'h3'], say: "Ikkita yulduzchani yig'.", win: "Farzin juda tez, to'g'rimi?" },
+    { t: 'stars', pieces: { d1: 'Q', h5: 'r', a4: 'p' }, target: 'h5', say: "Farzin bilan qora ruxni ur.", win: "Ajoyib! Rux qimmat dona edi." },
+  ]},
+  { id: 'king', title: 'Shoh', steps: [
+    { t: 'show', pieces: { e4: 'K' }, sq: 'e4', say: "Bu shoh. Shoh har tomonga yuradi, lekin faqat bitta katak. Kalta strelkalar shuni ko'rsatadi." },
+    { t: 'stars', pieces: { e1: 'K' }, stars: ['e3', 'g3'], say: "Shoh bilan ikkala yulduzchani yig'. Har safar bitta katak!", win: "Barakalla! Shoh sekin, lekin har tomonga yura oladi." },
+    { t: 'info', pieces: { e1: 'K', e8: 'k' }, say: "Shohni urib bo'lmaydi. Unga hujum qilish shax deyiladi. Shoh hech qachon hujum ostidagi katakka yurmaydi. Bu haqida keyinroq o'rganamiz." },
+  ]},
+  { id: 'knight', title: 'Ot', steps: [
+    { t: 'show', pieces: { d4: 'N' }, sq: 'd4', say: "Bu ot, mening do'stim! Ot L harfi kabi sakraydi: ikki katak to'g'ri, keyin bir katak yonga. Strelkalarga qara!" },
+    { t: 'stars', pieces: { g1: 'N' }, stars: ['f3'], say: "Otni yulduzchaga sakrat.", win: "Hop! Ot sakradi." },
+    { t: 'stars', pieces: { b1: 'N' }, stars: ['c3', 'd5', 'f6'], say: "Uchta yulduzchani yig'. Har sakrash L harfi shaklida: ikki katak to'g'ri, bir katak yonga.", win: "Zo'r! Sen ot bilan sakrashni o'rganding." },
+    { t: 'stars', pieces: { b1: 'N', a2: 'P', b2: 'P', c2: 'P', d2: 'P', c3: 'p' }, target: 'c3', say: "Ot donalar ustidan sakray oladigan yagona dona! Piyodalar ustidan sakrab, qora piyodani ur.", win: "Ajoyib sakrash!" },
+  ]},
+  { id: 'pawn', title: 'Piyoda', steps: [
+    { t: 'show', pieces: { e2: 'P' }, sq: 'e2', say: "Bu piyoda. Piyoda faqat oldinga yuradi. Birinchi yurishida ikki katak yurishi mumkin, keyin bittadan. Orqaga qaytmaydi!" },
+    { t: 'stars', pieces: { e2: 'P' }, stars: ['e5'], say: "Piyodani yulduzchagacha olib bor.", win: "Barakalla, piyoda oldinga bordi!" },
+    { t: 'info', pieces: { e4: 'P', d5: 'p', f5: 'p' }, hl: ['d5', 'f5'], say: "Piyoda to'g'ri yuradi, lekin qiyshiq uradi: bir katak oldinga va yonga." },
+    { t: 'stars', pieces: { e4: 'P', e5: 'p', d5: 'p' }, target: 'd5', say: "Qora piyodalardan birini ur. Diqqat: oldidagi piyodani ura olmaydi!", win: "To'g'ri! Piyoda qiyshiq urdi." },
+  ]},
+]},
+{ id: 'm3', title: 'Urish va himoya', icon: 'shield', lessons: [
+  { id: 'value', title: 'Donalar qiymati', steps: [
+    { t: 'info', pieces: { a4: 'P', b4: 'N', c4: 'B', d4: 'R', e4: 'Q', f4: 'K' }, say: "Har bir dona qimmati har xil. Piyoda 1 ochko, ot 3, fil 3, rux 5, farzin 9. Shoh bebaho: uni yo'qotsang, o'yin tugaydi." },
+    { t: 'choice', q: "Qaysi biri qimmatroq?", options: [{ label: 'Rux', piece: 'R', ok: true }, { label: 'Ot', piece: 'N' }], say: "Qaysi biri qimmatroq: rux yoki ot?", win: "To'g'ri! Rux 5 ochko, ot esa 3.", fail: "Yo'q, rux 5 ochko, ot 3 ochko." },
+    { t: 'choice', q: "Farzin nechta piyodaga teng?", options: [{ label: '3' }, { label: '9', ok: true }, { label: '5' }], say: "Farzin nechta piyodaga teng?", win: "Ha, farzin 9 ochko!", fail: "Farzin 9 ta piyodaga teng." },
+  ]},
+  { id: 'capture', title: 'Foydali urish', steps: [
+    { t: 'move', fen: 'r3k3/pppq1ppp/8/4N3/8/8/PPP2PPP/4K3 w - - 0 1', goal: { san: ['Nxd7'] }, say: "Ot ikki donaga hujum qilyapti. Qaysi birini urish foydaliroq?", win: "To'g'ri! Farzin piyodadan ancha qimmat.", hint: "Farzin 9 ochko, piyoda esa 1." },
+    { t: 'info', fen: '4k3/4p3/3p4/7n/8/8/8/3QK3 w - - 0 1', hl: ['d6', 'e7'], say: "Bu qora piyoda himoyada: uning ortida yana bir piyoda bor. Agar farzin uni ursa, piyoda farzinni urib oladi." },
+    { t: 'move', fen: '4k3/4p3/3p4/7n/8/8/8/3QK3 w - - 0 1', goal: { san: ['Qxh5'] }, say: "Qaysi donani urish xavfsiz? Himoyasiz donani tanla.", win: "Barakalla! Ot himoyasiz edi. Piyodani ursang, farzinni yo'qotarding.", hint: "Piyodani himoyalayotgan dona bor. Boshqa donaga qara." },
+  ]},
+  { id: 'defend', title: 'Donani qutqarish', steps: [
+    { t: 'info', fen: '4k3/8/8/8/3b4/8/8/R3K3 w - - 0 1', hl: ['d4', 'a1'], say: "Qora fil ruxingga hujum qilyapti: fil qiyshiq chiziq bo'ylab ruxgacha yeta oladi. Hujum ostidagi donani qutqarish kerak." },
+    { t: 'move', fen: '4k3/8/8/8/3b4/8/8/R3K3 w - - 0 1', goal: { good: 80, piece: 'R' }, say: "Ruxni fil yeta olmaydigan xavfsiz katakka olib bor.", win: "To'g'ri! Rux endi xavfsiz.", hint: "Fil faqat qiyshiq yuradi. Ruxni to'g'ri chiziq bo'ylab qochir." },
+    { t: 'move', fen: '4k3/8/8/2n5/8/3R4/8/4K3 w - - 0 1', goal: { good: 80, piece: 'R' }, say: "Qora ot ruxingga hujum qilyapti! Ruxni qutqar.", win: "Barakalla! Rux qochib qutuldi.", hint: "Ot sakraydigan kataklardan uzoqroq tur." },
+  ]},
+]},
+{ id: 'm4', title: 'Shax, mot va pat', icon: 'crown', lessons: [
+  { id: 'check', title: 'Shax', steps: [
+    { t: 'info', fen: '4k3/8/8/8/8/8/8/4RK2 b - - 0 1', hl: ['e8'], say: "Rux qora shohga hujum qilyapti. Bu shax deyiladi. Shax bo'lsa, shohni albatta qutqarish kerak." },
+    { t: 'move', fen: '4k3/8/8/8/8/8/8/3QK3 w - - 0 1', goal: { check: true }, say: "Endi sen shax ber! Farzin bilan qora shohga hujum qil.", win: "Shax! Zo'r.", hint: "Farzin to'g'ri va qiyshiq yuradi. Shoh turgan chiziqqa chiq." },
+  ]},
+  { id: 'escape', title: 'Shaxdan qutulish', steps: [
+    { t: 'info', fen: '4r1k1/8/8/8/8/8/3B4/4K3 w - - 0 1', hl: ['e1', 'e8'], say: "Shaxdan uch yo'l bilan qutulish mumkin: shohni qochirish, orani to'sish yoki hujum qilayotgan donani urish." },
+    { t: 'move', fen: '4r1k1/8/8/8/8/8/3B4/4K3 w - - 0 1', goal: { any: true }, say: "Sening shohingga shax! Uni qutqar.", win: "Barakalla! Shoh xavfsiz.", hint: "Shohni yon tomonga yur yoki fil bilan orani to's." },
+    { t: 'move', fen: '4k3/8/8/8/8/8/3q4/4K3 w - - 0 1', goal: { capture: true }, say: "Qora farzin shax berdi, lekin u himoyasiz. Uni ur!", win: "Ajoyib! Shohning o'zi farzinni urdi.", hint: "Shoh ham ura oladi, faqat bir katak." },
+  ]},
+  { id: 'mate', title: 'Mot', steps: [
+    { t: 'info', fen: '3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1', hl: ['g8'], say: "Qora shohga shax, uni qutqarishning iloji yo'q. Bu mot! Mot qo'ygan tomon g'olib bo'ladi." },
+    { t: 'move', fen: '6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1', goal: { mate: true }, say: "Bir yurishda mot qo'y!", win: "Mot! Sen yutding!", hint: "Qora shohning oldini o'z piyodalari to'sib turibdi. Orqa qatorga qara." },
+    { t: 'move', fen: 'k7/8/1K6/8/8/8/7Q/8 w - - 0 1', goal: { mate: true }, say: "Farzin bilan mot qo'y. Shohing yordam beradi.", win: "Mot! Shoh va farzin birga zo'r ishladi.", hint: "Qora shoh faqat yuqori qator bo'ylab qocha oladi." },
+  ]},
+  { id: 'stalemate', title: 'Pat', steps: [
+    { t: 'info', fen: 'k7/8/1Q6/8/8/8/8/K7 b - - 0 1', hl: ['a8'], say: "Bu yerda qora shohga shax yo'q, lekin uning yuradigan joyi ham yo'q. Bu pat, ya'ni durang. Hech kim yutmaydi!" },
+    { t: 'choice', fen: '3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1', q: "Bu mot yoki pat?", options: [{ label: 'Mot', ok: true }, { label: 'Pat' }], say: "Qora shohga qara. Bu mot yoki pat?", win: "To'g'ri, bu mot: shohga shax va qochadigan joy yo'q.", fail: "Shohga shax bor, demak bu mot." },
+    { t: 'choice', fen: 'k7/8/1Q6/8/8/8/8/K7 b - - 0 1', q: "Bu mot yoki pat?", options: [{ label: 'Mot' }, { label: 'Pat', ok: true }], say: "Bu-chi? Mot yoki pat?", win: "To'g'ri, bu pat: shax yo'q, lekin yurish ham yo'q.", fail: "Shohga shax yo'q, demak bu pat." },
+  ]},
+]},
+{ id: 'm5', title: 'Maxsus yurishlar', icon: 'star', lessons: [
+  { id: 'castle', title: 'Rokirovka', steps: [
+    { t: 'info', fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1', hl: ['e1', 'h1', 'g1', 'f1'], say: "Rokirovka — shoh va rux bir yurishda joy almashadi. Shoh ikki katak yonga yuradi, rux esa uning ustidan sakrab o'tadi." },
+    { t: 'move', fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1', goal: { castle: true }, say: "Rokirovka qil: shohni bos, keyin uni ikki katak yonga yur.", win: "Zo'r! Shoh endi xavfsiz burchakda.", hint: "Shohni bosgandan keyin g1 yoki c1 katakni bos." },
+    { t: 'info', pieces: { e1: 'K', h1: 'R' }, say: "Rokirovka faqat shoh va rux hali yurmagan bo'lsa, oralarida dona bo'lmasa va shohga shax bo'lmasa mumkin." },
+  ]},
+  { id: 'promo', title: 'Piyodaning aylanishi', steps: [
+    { t: 'info', pieces: { e7: 'P' }, hl: ['e8'], say: "Piyoda oxirgi qatorga yetsa, u farzinga aylanadi! Kichkina piyoda eng kuchli donaga aylanishi mumkin." },
+    { t: 'move', fen: '8/4P3/8/8/8/2k5/8/4K3 w - - 0 1', goal: { promo: true }, say: "Piyodani oxirgi qatorga yur va uni farzinga aylantir!", win: "Hurra! Piyoda farzin bo'ldi. Piyodadan farzingacha!" },
+  ]},
+  { id: 'ep', title: "O'tib ketayotgan piyodani urish", steps: [
+    { t: 'info', fen: '4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1', hl: ['d5', 'd6'], say: "Qora piyoda hozirgina ikki katak yurib, oq piyodaning yoniga keldi. Shu zahoti oq piyoda uni xuddi bir katak yurgandek urishi mumkin." },
+    { t: 'move', fen: '4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1', goal: { ep: true }, say: "Oq piyoda bilan qora piyodani o'tib ketayotganda ur: d6 katakka qiyshiq yur.", win: "Zo'r! Bu qoidani ko'p odam bilmaydi." },
+  ]},
+]},
+{ id: 'm6', title: "O'yinni boshlash", icon: 'flag', lessons: [
+  { id: 'center', title: 'Markaz va donalar', steps: [
+    { t: 'info', fen: SP, hl: ['d4', 'e4', 'd5', 'e5'], say: "O'yinni markazdan boshla. Markazdagi to'rt katak eng muhim joy." },
+    { t: 'move', fen: SP, goal: { san: ['e4', 'd4'] }, say: "Birinchi yurish: markazdagi piyodalardan birini ikki katak oldinga yur.", win: "Zo'r boshlanish!", hint: "Shoh va farzin oldidagi piyodalardan birini tanla." },
+    { t: 'move', fen: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2', goal: { san: ['Nf3', 'Nc3'] }, say: "Endi otni o'yinga chiqar. Ot markazga yaqin turishi kerak.", win: "To'g'ri! Ot markazni nazorat qilyapti.", hint: "Otlar f3 yoki c3 katakka chiqadi." },
+    { t: 'move', fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3', goal: { san: ['Bc4', 'Bb5'] }, say: "Endi filni chiqar.", win: "Barakalla! Donalaring o'yinga tayyor.", hint: "Shoh yonidagi filni ikki qadam oldinga qo'y." },
+  ]},
+  { id: 'safety', title: 'Shoh xavfsizligi', steps: [
+    { t: 'move', fen: 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', goal: { castle: true }, say: "Donalar chiqdi. Endi shohni xavfsiz joyga ol: rokirovka qil!", win: "Ajoyib! Shoh himoyada, rux esa o'yinga chiqdi." },
+    { t: 'info', fen: 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4', say: "Uch oddiy qoida: markazni egalla, donalarni chiqar, shohni rokirovka bilan himoyala. Farzinni juda erta chiqarma!" },
+  ]},
+]},
+{ id: 'm7', title: 'Oddiy taktika', icon: 'bolt', lessons: [
+  { id: 'hanging', title: 'Himoyasiz dona', steps: [
+    { t: 'info', fen: '4k3/8/8/3n4/8/8/3R4/4K3 w - - 0 1', hl: ['d5'], say: "Hech kim himoya qilmayotgan dona himoyasiz dona deyiladi. Uni bepul urib olish mumkin!" },
+    { t: 'move', fen: '4k3/8/8/3n4/8/8/3R4/4K3 w - - 0 1', goal: { san: ['Rxd5'] }, say: "Himoyasiz donani ur!", win: "Bepul ot! Barakalla." },
+    { t: 'move', fen: 'rnbqkb1r/pppp1ppp/8/4p3/4n3/2N5/PPPP1PPP/R1BQKBNR w KQkq - 0 3', goal: { san: ['Nxe4'] }, say: "Qora ot sening piyodangni urdi. Lekin ot himoyasiz qoldi! Uni ur.", win: "To'g'ri! Endi sen bir dona oldindasan.", hint: "Qaysi oq dona e4 katakka yeta oladi?" },
+  ]},
+  { id: 'fork', title: 'Vilka', steps: [
+    { t: 'info', fen: 'r3k3/2N5/8/8/8/8/8/4K3 b - - 0 1', hl: ['e8', 'a8'], say: "Vilka — bitta dona bir vaqtda ikkita donaga hujum qiladi. Raqib ikkalasini qutqara olmaydi!" },
+    { t: 'move', fen: 'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1', line: ['Nc7+', 'Kd7', 'Nxa8'], say: "Ot bilan vilka qil: shohga va ruxga birdan hujum qil!", win: "Vilka ishladi! Rux seniki.", hint: "Ot qora shohga ham, burchakdagi ruxga ham sakray oladigan katakni top." },
+    { t: 'move', fen: '4k3/8/8/2r1n3/8/3P4/8/7K w - - 0 1', goal: { san: ['d4'] }, say: "Piyoda ham vilka qila oladi! Ikki donaga birdan hujum qil.", win: "Piyoda vilkasi! Raqib donalaridan birini yo'qotadi.", hint: "Piyoda qiyshiq uradi. Uni ikki qora dona orasiga yur." },
+  ]},
+  { id: 'pin', title: "Bog'lash", steps: [
+    { t: 'info', fen: '4k3/8/2n5/1B6/8/8/8/4K3 b - - 0 1', hl: ['c6', 'e8'], say: "Bog'lash — dona orqasida qimmatroq dona yoki shoh turgani uchun qimirlay olmaydi. Bu ot qimirlasa, shohga shax bo'ladi." },
+    { t: 'move', fen: '4k3/8/2n5/8/8/8/8/4KB2 w - - 0 1', goal: { san: ['Bb5'] }, say: "Fil bilan qora otni shohga bog'la.", win: "Zo'r! Ot endi qimirlay olmaydi.", hint: "Fil, ot va qora shoh bir qiyshiq chiziqda tursin." },
+  ]},
+  { id: 'mate1', title: 'Bir yurishda mot', steps: [
+    { t: 'move', fen: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', goal: { mate: true }, say: "Bir yurishda mot qo'y.", win: "Mot!" },
+    { t: 'move', fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', goal: { mate: true }, say: "Farzin va fil birga ishlaydi. Mot qo'y!", win: "Mot! Bu juda mashhur mot.", hint: "f7 katak faqat qora shoh tomonidan himoyalangan." },
+    { t: 'move', fen: 'r5k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1', line: ['Re8+', 'Rxe8', 'Rxe8#'], say: "Ikki yurishda mot qo'y. Ikki rux birga hujum qilsin!", win: "Ikki yurishli mot! Sen haqiqiy shaxmatchisan.", hint: "Avval rux bilan shax ber, qora rux uni ursa, ikkinchi rux uradi." },
+  ]},
+]},
+{ id: 'm8', title: 'Oddiy endshpil', icon: 'trophy', lessons: [
+  { id: 'rookmate', title: 'Rux bilan mot', steps: [
+    { t: 'info', fen: 'k7/8/1K6/8/8/8/8/7R w - - 0 1', hl: ['a8', 'b6'], say: "O'yin oxirida donalar kam qoladi. Shoh ham hujumga qo'shilishi kerak." },
+    { t: 'move', fen: 'k7/8/1K6/8/8/8/8/7R w - - 0 1', goal: { mate: true }, say: "Rux bilan mot qo'y.", win: "Mot! Shoh va rux birga zo'r." },
+    { t: 'move', fen: '7k/8/8/8/8/8/R7/1R4K1 w - - 0 1', line: ['Ra7', 'Kg8', 'Rb8#'], say: "Ikki rux zinapoya qilib mot qo'yadi. Birinchi rux shohning yo'lini to'ssin.", win: "Zinapoya mot! Ajoyib.", hint: "Bir rux yettinchi qatorni yopsin, ikkinchisi sakkizinchi qatorda shax bersin." },
+  ]},
+  { id: 'queenmate', title: 'Farzin bilan mot', steps: [
+    { t: 'move', fen: 'k7/2K5/8/8/8/8/8/6Q1 w - - 0 1', goal: { mate: true }, say: "Farzin bilan mot qo'y.", win: "Mot!", hint: "Qora shoh a-chiziqdan qochib qutula olmasin." },
+    { t: 'info', fen: 'k7/2Q5/1K6/8/8/8/8/8 b - - 0 1', say: "Ehtiyot bo'l! Qora shohga hujum qilmay turib, uning yuradigan hamma kataklarini yopib qo'ysang, shoh qimirlay olmay qoladi. Bu pat deyiladi: o'yin durang bo'ladi, hech kim yutmaydi. Shuning uchun oxirgi yurishda shohga albatta hujum qil." },
+  ]},
+]},
+];
+
+/* Daraja testi: 6 bosqich, har birida 2 topshiriq. Ikkalasi xato bo'lsa, test to'xtaydi. */
+const TEST = [
+  { id: 'A', name: 'Donalarni tanish', skill: 'Donalarni taniydi', items: [
+    { t: 'tap', fen: SP, want: 'N', say: "Taxtadagi oq otni bos. U ot boshiga o'xshaydi. Bilmasang, \"Bilmayman\"ni bos." },
+    { t: 'tap', fen: SP, want: 'Q', say: "Farzinni bos." },
+  ]},
+  { id: 'B', name: 'Yurish', skill: 'Donalar yurishini biladi', items: [
+    { t: 'stars', pieces: { g1: 'N' }, stars: ['f3'], say: "Otni yulduzchaga olib bor." },
+    { t: 'stars', pieces: { c1: 'B' }, stars: ['g5'], say: "Filni yulduzchaga olib bor." },
+  ]},
+  { id: 'C', name: 'Urish', skill: 'Urishni biladi', items: [
+    { t: 'stars', pieces: { e4: 'P', e5: 'p', d5: 'p' }, target: 'd5', say: "Oq piyoda bilan qora donani ur." },
+    { t: 'stars', pieces: { a1: 'R', c1: 'P', a6: 'p' }, target: 'a6', say: "Rux bilan qora piyodani ur." },
+  ]},
+  { id: 'D', name: 'Qoidalar', skill: 'Shax va rokirovkani biladi', items: [
+    { t: 'move', fen: '4r1k1/8/8/8/8/8/3B4/4K3 w - - 0 1', goal: { any: true }, say: "Qora rux sening shohingga hujum qilyapti — buni shax deyiladi. Shohingni qutqar. Bilmasang, \"Bilmayman\"ni bos." },
+    { t: 'move', fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1', goal: { castle: true }, say: "Rokirovka — shoh va rux bir yurishda joy almashadi. Rokirovka qila olasanmi? Bilmasang, \"Bilmayman\"ni bos." },
+  ]},
+  { id: 'E', name: 'Mot', skill: "Motni ko'radi", items: [
+    { t: 'move', fen: '6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1', goal: { mate: true }, say: "Mot — shohga shunday hujumki, uni hech qanday qutqarib bo'lmaydi. Bir yurishda mot qo'y. Bilmasang, \"Bilmayman\"ni bos." },
+    { t: 'move', fen: 'k7/8/1K6/8/8/8/7Q/8 w - - 0 1', goal: { mate: true }, say: "Yana bir mot: farzin bilan qora shohni qutqarib bo'lmaydigan hujum qil." },
+  ]},
+  { id: 'F', name: 'Taktika', skill: "Taktikani ko'radi", items: [
+    { t: 'move', fen: 'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1', goal: { san: ['Nc7+'] }, say: "Ot bilan bir yurishda ikki qora donaga birdan hujum qil. Bilmasang, \"Bilmayman\"ni bos." },
+    { t: 'move', fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', goal: { mate: true }, say: "Eng kuchli yurishni top: bir yurishda mot bor." },
+  ]},
+];
+/* O'tilgan bosqichlar soni -> daraja */
+const LEVEL_BY_PASSED = [0, 1, 1, 2, 3, 3, 4];
+const LEVELS = [
+  { n: 0, name: 'Yangi boshlovchi', start: 'm1' },
+  { n: 1, name: 'Donalarni taniydi', start: 'm2' },
+  { n: 2, name: 'Yurish va urishni biladi', start: 'm4' },
+  { n: 3, name: "Qoidalarni biladi", start: 'm6' },
+  { n: 4, name: "Taktikani ko'radi", start: 'm7' },
+  { n: 5, name: 'Klub darajasi', start: 'm8' },
+];
+
+/* Masalalar: mavzu bo'yicha. goal yoki line. */
+const PUZZLES = [
+  { id: 'p1', theme: 'himoyasiz', fen: '4k3/8/8/3n4/8/8/3R4/4K3 w - - 0 1', goal: { san: ['Rxd5'] } },
+  { id: 'p2', theme: 'himoyasiz', fen: '4k3/8/2q5/8/8/N7/8/4K2B w - - 0 1', goal: { san: ['Bxc6+'] } },
+  { id: 'p3', theme: 'himoyasiz', fen: 'r3k3/8/8/8/8/8/8/Q3K3 w - - 0 1', goal: { san: ['Qxa8+'] } },
+  { id: 'p4', theme: 'himoyasiz', fen: '4k3/8/8/1b6/8/8/8/1R2K3 w - - 0 1', goal: { san: ['Rxb5'] } },
+  { id: 'p5', theme: 'vilka', fen: 'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1', line: ['Nc7+', 'Kd7', 'Nxa8'] },
+  { id: 'p6', theme: 'vilka', fen: '4k3/8/8/2r1n3/8/3P4/8/7K w - - 0 1', goal: { san: ['d4'] } },
+  { id: 'p7', theme: 'vilka', fen: '3q3k/8/8/6N1/8/8/8/4K3 w - - 0 1', line: ['Nf7+', 'Kg8', 'Nxd8'] },
+  { id: 'p8', theme: 'vilka', fen: 'k7/8/8/7b/8/8/3Q4/6K1 w - - 0 1', line: ['Qd5+', 'Kb8', 'Qxh5'] },
+  { id: 'p9', theme: 'mot1', fen: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', goal: { mate: true } },
+  { id: 'p10', theme: 'mot1', fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', goal: { mate: true } },
+  { id: 'p11', theme: 'mot1', fen: 'k7/8/1K6/8/8/8/8/7R w - - 0 1', goal: { mate: true } },
+  { id: 'p12', theme: 'mot1', fen: 'k7/2K5/8/8/8/8/8/6Q1 w - - 0 1', goal: { mate: true } },
+  { id: 'p14', theme: 'mot1', fen: '6k1/5ppp/8/8/8/8/1Q6/6K1 w - - 0 1', goal: { mate: true } },
+  { id: 'p15', theme: 'mot2', fen: 'r5k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1', line: ['Re8+', 'Rxe8', 'Rxe8#'] },
+  { id: 'p16', theme: 'mot2', fen: '7k/8/8/8/8/8/R7/1R4K1 w - - 0 1', line: ['Ra7', 'Kg8', 'Rb8#'] },
+  { id: 'p17', theme: 'bog\'lash', fen: '4k3/8/2n5/8/8/8/8/4KB2 w - - 0 1', goal: { san: ['Bb5'] } },
+  { id: 'p18', theme: 'himoyasiz', fen: 'rnbqkbnr/ppp2ppp/8/3pp3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3', goal: { san: ['Nxe5', 'exd5'] } },
+];
+const THEMES = { himoyasiz: 'Himoyasiz dona', vilka: 'Vilka', mot1: 'Bir yurishda mot', mot2: 'Ikki yurishda mot', "bog'lash": "Bog'lash" };
+
+/* Botlar: depth 0 — faqat yurishdan keyingi holatni ko'radi (insonga o'xshab ochko'z), margin — tasodifiy tanlov oralig'i */
+const BOTS = [
+  { id: 'joja', name: "Jo'ja", about: "Endi o'rganyapti. Donalarni tez-tez qoldirib ketadi.", depth: 0, noQ: true, margin: 120, color: '#f5c542' },
+  { id: 'quyon', name: 'Quyon', about: "Urishni yaxshi ko'radi, lekin oldinni ko'rmaydi.", depth: 1, noQ: true, margin: 40, color: '#e8a0a0' },
+  { id: 'tulki', name: 'Tulki', about: "Ayyor: himoyasiz donani darrov ko'radi.", depth: 1, margin: 30, color: '#e07b39' },
+  { id: 'bori', name: "Bo'ri", about: "Kuchli raqib. Ikki yurish oldinni o'ylaydi.", depth: 2, margin: 10, color: '#6b7a8f' },
+];
+
+/* Lug'at: matnda shu so'zlar bosiladigan bo'ladi */
+const GLOSSARY = [
+  { re: "shax(?!mat)", word: 'Shax', def: "Shax — shohga hujum. Raqib donasi keyingi yurishda shohni ura oladigan bo'lsa, bu shax. Shax bo'lsa, shohni darhol qutqarish kerak." },
+  { re: 'mot', word: 'Mot', def: "Mot — shohga hujum bor va uni hech qanday qutqarib bo'lmaydi. Mot qo'ygan tomon yutadi." },
+  { re: 'pat(?!nis)', word: 'Pat', def: "Pat — shohga hujum yo'q, lekin yuradigan birorta ham yurish yo'q. Bunda o'yin durang bo'ladi." },
+  { re: 'durang', word: 'Durang', def: "Durang — hech kim yutmagan o'yin. Teng natija." },
+  { re: 'rokirovka', word: 'Rokirovka', def: "Rokirovka — shoh ikki katak yonga yuradi, rux esa uning ustidan sakrab yoniga o'tadi. Shohni xavfsiz joyga olish uchun." },
+  { re: 'vilka', word: 'Vilka', def: "Vilka — bitta dona bir vaqtda ikkita donaga hujum qiladi. Raqib ikkalasini qutqara olmaydi." },
+  { re: "bog'la", word: "Bog'lash", def: "Bog'lash — dona qimirlay olmaydi, chunki orqasida shoh yoki qimmatroq dona turibdi." },
+  { re: 'himoyasiz', word: 'Himoyasiz dona', def: "Himoyasiz dona — uni hech kim qo'riqlamayapti. Bunday donani bepul urib olish mumkin." },
+  { re: 'endshpil', word: 'Endshpil', def: "Endshpil — o'yinning oxiri, taxtada donalar kam qolganda." },
+  { re: 'diagonal', word: 'Diagonal', def: "Diagonal — qiyshiq chiziq, kataklar burchakma-burchak tutashgan yo'l." },
+];
+const CONTENT = { GLOSSARY, SP, MODULES, TEST, LEVEL_BY_PASSED, LEVELS, PUZZLES, THEMES, BOTS };
+if (typeof module !== 'undefined') module.exports = CONTENT;
+</script>
+<script>
+/* Aqlli Ot — mashq generatori (Duolingo uslubi: bitta tushuncha, har xil mashqlar) va takrorlash jadvali. */
+const PR = (() => {
+  const E = typeof ENGINE !== 'undefined' ? ENGINE : require('./engine.js');
+  const C = typeof CONTENT !== 'undefined' ? CONTENT : require('./content.js');
+  const F = 'abcdefgh';
+  const NAME = { K: 'shoh', Q: 'farzin', R: 'rux', B: 'fil', N: 'ot', P: 'piyoda' };
+  const GEN_ = { K: 'shohning', Q: 'farzinning', R: 'ruxning', B: 'filning', N: 'otning', P: 'piyodaning' };
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  const ri = (n, r) => Math.floor(r() * n);
+  const pick = (a, r) => a[ri(a.length, r)];
+  const shuffle = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1, r); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const sq = (f, r) => (f < 0 || f > 7 || r < 0 || r > 7) ? null : F[f] + (r + 1);
+  const allSq = () => { const o = []; for (let f = 0; f < 8; f++) for (let r = 0; r < 8; r++) o.push(sq(f, r)); return o; };
+  const randSq = (r, piece, avoid = []) => {
+    for (let k = 0; k < 200; k++) {
+      const f = 1 + ri(6, r), rk = piece === 'P' ? 1 + ri(4, r) : 1 + ri(6, r);
+      const s = sq(f, rk); if (!avoid.includes(s)) return s;
+    }
+    return 'd4';
+  };
+  const PIECE_OF = { rook: 'R', bishop: 'B', queen: 'Q', king: 'K', knight: 'N', pawn: 'P' };
+
+  /* --- Dona yurishi mashqlari --- */
+  function pieceEx(P, kind, r, level) {
+    const name = NAME[P], Name = cap(name);
+    const s0 = randSq(r, P);
+    let pieces = { [s0]: P };
+    // qiyinroq darajada o'z donasi bilan to'siq
+    if (level > 0 && 'RBQ'.includes(P) && r() < .6) {
+      const mv = E.freeMoves(pieces, s0); const b = pick(mv, r); if (b) pieces[b] = 'P';
+    }
+    const moves = E.freeMoves(pieces, s0);
+    const empty = allSq().filter(s => !pieces[s]);
+    if (kind === 'tapall' && moves.length <= 9 && moves.length >= 2)
+      return { t: 'tapall', pieces, sq: s0, say: `${cap(GEN_[P])} hamma yo'llarini top: ${name} bora oladigan har bir katakni bos.`, win: `Barakalla! ${Name} borishi mumkin bo'lgan hamma kataklarni topding.` };
+    if (kind === 'yesno' || kind === 'tapall') {
+      const yes = r() < .5;
+      const pool = yes ? moves.filter(s => !pieces[s]) : empty.filter(s => !moves.includes(s));
+      const t = pick(pool, r) || pick(empty, r);
+      const ans = moves.includes(t);
+      return { t: 'choice', pieces, hl: [t], q: `${Name} qizil katakka bora oladimi?`, options: [{ label: 'Ha', ok: ans }, { label: "Yo'q", ok: !ans }], say: `${Name} qizil ramkali katakka bir yurishda bora oladimi?`, win: ans ? `To'g'ri! ${Name} u yerga bora oladi.` : `To'g'ri! ${Name} u yerga bora olmaydi.`, fail: ans ? `Aslida bora oladi. Yashil kataklarga qara.` : `Yo'q, bora olmaydi. Yashil kataklarga qara.`, showAfter: s0 };
+    }
+    if (kind === 'pick') {
+      const good = pick(moves.filter(s => !pieces[s]), r);
+      const bad = shuffle(empty.filter(s => !moves.includes(s) && s !== good), r).slice(0, 2);
+      if (!good || bad.length < 2) return pieceEx(P, 'stars', r, level);
+      return { t: 'pick', pieces, sq: s0, options: shuffle([good, ...bad], r), answer: good, say: `${Name} uchta qizil katakdan qaysi biriga bora oladi? Uni bos.`, win: `To'g'ri! ${Name} shu katakka bora oladi.` };
+    }
+    if (kind === 'capture' && P !== 'K') {
+      const f0 = F.indexOf(s0[0]), r0 = +s0[1];
+      const tgt = P === 'P' ? pick([sq(f0 - 1, r0), sq(f0 + 1, r0)].filter(x => x && !pieces[x]), r) : pick(moves.filter(s => !pieces[s]), r);
+      if (!tgt) return pieceEx(P, 'stars', r, level);
+      const p2 = { ...pieces, [tgt]: 'p' };
+      // chalg'ituvchi: bora olmaydigan joyda yana bir qora piyoda
+      const far = pick(empty.filter(s => s !== tgt && !E.freeMoves(p2, s0).includes(s) && !(P === 'P' && s[1] === '1')), r); if (far) p2[far] = 'p';
+      return { t: 'stars', pieces: p2, target: tgt, mover: s0, say: `${Name} bilan qora piyodalardan birini ur. Qaysi biriga yeta olasan?`, win: `Zo'r! ${Name} qora piyodani urdi.` };
+    }
+    if (kind === 'which') {
+      const others = ['R', 'B', 'N', 'K'].filter(x => x !== P);
+      for (let k = 0; k < 60; k++) {
+        const Q = pick(others, r), s1 = randSq(r, Q, [s0]);
+        const pc = { [s0]: P, [s1]: Q };
+        const a = E.freeMoves(pc, s0), b = E.freeMoves(pc, s1);
+        const only = a.filter(s => !b.includes(s) && !pc[s]);
+        if (only.length) { const st = pick(only, r); return { t: 'pickpiece', pieces: pc, stars: [st], answer: s0, say: `Qaysi dona yulduzchaga bir yurishda yeta oladi? O'sha donani bos.`, win: `To'g'ri! ${Name} yeta oladi.` }; }
+      }
+      return pieceEx(P, 'stars', r, level);
+    }
+    // stars: 1-2 ta yulduzcha, ketma-ket yetsa bo'ladigan
+    const n = level > 0 ? 2 : 1; let cur = s0; const stars = [];
+    for (let k = 0; k < n; k++) {
+      const tmp = { ...pieces }; delete tmp[s0]; tmp[cur] = P;
+      const mv = E.freeMoves(tmp, cur).filter(s => !tmp[s] && !stars.includes(s) && s !== s0);
+      if (!mv.length) break; cur = pick(mv, r); stars.push(cur);
+    }
+    return { t: 'stars', pieces, stars, mover: s0, say: stars.length > 1 ? `${Name} bilan ikkala yulduzchani yig'.` : `${Name}ni yulduzchaga olib bor.`, win: `Barakalla! ${Name} yulduzchaga yetdi.` };
+  }
+
+  /* --- Shax --- */
+  function checkEx(kind, r) {
+    for (let k = 0; k < 100; k++) {
+      const A = pick(['R', 'B', 'Q', 'N'], r), sa = randSq(r, A), sk = randSq(r, 'K', [sa]);
+      const pieces = { [sa]: A, [sk]: 'k' };
+      const att = E.freeMoves(pieces, sa).includes(sk);
+      if (kind === 'yesno') {
+        if ((k % 2 === 0) !== att && k < 90) continue;
+        return { t: 'choice', pieces, q: 'Qora shohga shax bormi?', options: [{ label: 'Ha', ok: att }, { label: "Yo'q", ok: !att }], say: `Qora shohga qara. Oq ${NAME[A]} unga hujum qilyaptimi? Ya'ni shax bormi?`, win: att ? `To'g'ri! ${cap(NAME[A])} shohga hujum qilyapti — bu shax.` : `To'g'ri! Shax yo'q: ${NAME[A]} shohga yeta olmaydi.`, fail: att ? `Shax bor: ${NAME[A]} shohga yeta oladi.` : `Shax yo'q: ${NAME[A]} shohga yeta olmaydi.`, showAfter: sa };
+      }
+      if (att) continue;
+      const can = E.freeMoves(pieces, sa).filter(s => s !== sk && E.freeMoves({ [s]: A, [sk]: 'k' }, s).includes(sk));
+      if (!can.length) continue;
+      return { t: 'stars', pieces, checkKing: sk, mover: sa, say: `${cap(NAME[A])} bilan qora shohga shax ber: shunday yurki, keyingi yurishda shohga yeta olsin.`, win: 'Shax! Zo\'r.' };
+    }
+    return checkEx('yesno', r);
+  }
+
+  /* --- Mot / pat pozitsiyalari --- */
+  const MATE_POS = [
+    { fen: '3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1', a: 'mot' },
+    { fen: 'k7/1Q6/1K6/8/8/8/8/8 b - - 0 1', a: 'mot' },
+    { fen: '7k/7Q/6K1/8/8/8/8/8 b - - 0 1', a: 'mot' },
+    { fen: 'k7/8/1Q6/8/8/8/8/K7 b - - 0 1', a: 'pat' },
+    { fen: '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1', a: 'pat' },
+    { fen: '4k3/8/8/8/8/8/8/4R1K1 b - - 0 1', a: 'shax' },
+    { fen: 'k7/8/8/8/8/8/8/R5K1 b - - 0 1', a: 'shax' },
+  ];
+  const MATE1 = ['6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1', 'k7/8/1K6/8/8/8/7Q/8 w - - 0 1', '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', 'k7/8/1K6/8/8/8/8/7R w - - 0 1', '6k1/5ppp/8/8/8/8/1Q6/6K1 w - - 0 1', 'k7/2K5/8/8/8/8/8/6Q1 w - - 0 1', '7k/8/6K1/8/8/8/8/R7 w - - 0 1'];
+  function mateEx(kind, r) {
+    if (kind === 'yesno') {
+      const p = pick(MATE_POS, r);
+      const opts = [{ label: 'Mot', ok: p.a === 'mot' }, { label: 'Pat', ok: p.a === 'pat' }, { label: 'Faqat shax', ok: p.a === 'shax' }];
+      const why = { mot: "Bu mot: shohga shax, qochadigan joy ham yo'q.", pat: "Bu pat: shax yo'q, lekin shoh yura olmaydi. Durang.", shax: 'Bu faqat shax: shoh qochib qutula oladi.' }[p.a];
+      return { t: 'choice', fen: p.fen, q: 'Bu nima?', options: opts, say: 'Qora shohga qara. Bu mot, pat yoki faqat shaxmi?', win: "To'g'ri! " + why, fail: why };
+    }
+    return { t: 'move', fen: pick(MATE1, r), goal: { mate: true }, say: "Bir yurishda mot qo'y: shohga hujum qil va unga qochadigan joy qoldirma.", win: 'Mot!', hint: "Shohning qochadigan kataklarini sanab chiq." };
+  }
+
+  /* --- Qiymat --- */
+  function valueEx(kind, r) {
+    const V = { P: 1, N: 3, B: 3, R: 5, Q: 9 };
+    if (kind === 'yesno') {
+      let a, b; do { a = pick('PNBRQ', r); b = pick('PNBRQ', r); } while (V[a] === V[b]);
+      return { t: 'choice', q: 'Qaysi biri qimmatroq?', options: shuffle([{ label: cap(NAME[a]), piece: a, ok: V[a] > V[b] }, { label: cap(NAME[b]), piece: b, ok: V[b] > V[a] }], r), say: `Qaysi biri qimmatroq: ${NAME[a]} yoki ${NAME[b]}?`, win: `To'g'ri! ${cap(NAME[a])} ${V[a]} ochko, ${NAME[b]} ${V[b]} ochko.`, fail: `${cap(NAME[a])} ${V[a]} ochko, ${NAME[b]} ${V[b]} ochko.` };
+    }
+    for (let k = 0; k < 100; k++) {
+      const M = pick(['R', 'Q', 'B', 'N'], r), sm = randSq(r, M);
+      const mv = shuffle(E.freeMoves({ [sm]: M }, sm), r);
+      if (mv.length < 2) continue;
+      let a, b; do { a = pick('pnbrq', r); b = pick('pnbrq', r); } while (V[a.toUpperCase()] === V[b.toUpperCase()]);
+      const pieces = { [sm]: M, [mv[0]]: a, [mv[1]]: b };
+      const okA = E.freeMoves(pieces, sm).includes(mv[0]), okB = E.freeMoves(pieces, sm).includes(mv[1]);
+      if (!okA || !okB) continue;
+      const tgt = V[a.toUpperCase()] > V[b.toUpperCase()] ? mv[0] : mv[1];
+      return { t: 'stars', pieces, target: tgt, mover: sm, strict: true, say: `${cap(NAME[M])} ikki qora donani ura oladi. Qimmatrog'ini ur!`, win: "To'g'ri! Qimmatroq donani yutding." };
+    }
+  }
+
+  const KINDS = { piece: ['stars', 'yesno', 'pick', 'tapall', 'capture', 'which', 'stars', 'yesno', 'pick', 'capture'], check: ['yesno', 'give', 'yesno', 'give'], mate: ['yesno', 'move', 'move', 'yesno'], value: ['yesno', 'cap', 'cap', 'yesno'] };
+  const LESSON_CONCEPT = { 'm2/rook': 'rook', 'm2/bishop': 'bishop', 'm2/queen': 'queen', 'm2/king': 'king', 'm2/knight': 'knight', 'm2/pawn': 'pawn', 'm3/value': 'value', 'm3/capture': 'value', 'm4/check': 'check', 'm4/escape': 'check', 'm4/mate': 'mate', 'm4/stalemate': 'mate', 'm7/hanging': 'hanging', 'm7/fork': 'fork', 'm7/mate1': 'mate1', 'm8/rookmate': 'mate1' };
+  const CONCEPT_NAME = { rook: 'Rux', bishop: 'Fil', queen: 'Farzin', king: 'Shoh', knight: 'Ot', pawn: 'Piyoda', value: 'Donalar qiymati', check: 'Shax', mate: 'Mot va pat', fork: 'Vilka', hanging: 'Himoyasiz dona', mate1: 'Bir yurishda mot' };
+
+  function gen(concept, i, r = Math.random, level = 0) {
+    const P = PIECE_OF[concept];
+    let st;
+    if (P) { const k = KINDS.piece[i % KINDS.piece.length]; st = pieceEx(P, k, r, i >= 5 ? 1 : level); }
+    else if (concept === 'check') st = checkEx(KINDS.check[i % 4] === 'give' ? 'give' : 'yesno', r);
+    else if (concept === 'mate') st = mateEx(KINDS.mate[i % 4], r);
+    else if (concept === 'value') st = valueEx(KINDS.value[i % 4] === 'cap' ? 'cap' : 'yesno', r);
+    else if (concept === 'fork' || concept === 'hanging' || concept === 'mate1') {
+      const th = { fork: 'vilka', hanging: 'himoyasiz', mate1: 'mot1' }[concept];
+      const p = pick(C.PUZZLES.filter(x => x.theme === th), r);
+      st = { t: 'move', fen: p.fen, goal: p.goal, line: p.line, say: { fork: 'Vilka qil: bitta dona bilan ikki donaga hujum qil!', hanging: 'Himoyasiz donani top va ur!', mate1: "Mot qo'y!" }[concept], win: "To'g'ri!" };
+    }
+    if (st) st.concept = concept;
+    return st;
+  }
+  function practice(concept, n, r = Math.random) { const o = []; for (let i = 0; i < n; i++) { const s = gen(concept, i, r); if (s) o.push(s); } return o; }
+
+  /* --- Takrorlash jadvali --- */
+  const GAPS = [1, 1, 2, 4, 7, 14, 30];
+  const addDays = (d, n) => { const t = new Date(d + 'T12:00:00'); t.setDate(t.getDate() + n); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+  function learn(cs, concept, today) { const c = cs[concept] || { lvl: 0, due: today }; if (c.lvl < 1) { c.lvl = 1; c.due = addDays(today, 1); } cs[concept] = c; }
+  function due(cs, today) { return Object.keys(cs).filter(k => cs[k].due <= today).sort((a, b) => cs[a].lvl - cs[b].lvl); }
+  function grade(cs, results, today) { // results: {concept: [ok,ok,false]}
+    for (const [k, rs] of Object.entries(results)) {
+      const c = cs[k] || { lvl: 1, due: today };
+      if (rs.every(Boolean)) c.lvl = Math.min(GAPS.length - 1, c.lvl + 1); else c.lvl = Math.max(1, c.lvl - 1);
+      c.due = addDays(today, rs.every(Boolean) ? GAPS[c.lvl] : 1); cs[k] = c;
+    }
+  }
+  function reviewSet(cs, today, n = 8, r = Math.random) {
+    let ks = due(cs, today); if (!ks.length) ks = Object.keys(cs);
+    if (!ks.length) return [];
+    const o = []; for (let i = 0; i < n; i++) { const k = ks[i % ks.length]; const s = gen(k, ri(10, r), r, cs[k].lvl > 2 ? 1 : 0); if (s) o.push(s); }
+    return shuffle(o, r);
+  }
+  return { gen, practice, learn, due, grade, reviewSet, LESSON_CONCEPT, CONCEPT_NAME, MATE_POS, MATE1, addDays };
+})();
+if (typeof module !== 'undefined') module.exports = PR;
+</script>
+<script>
+/* Aqlli Ot — bot va "Nega?" tahlili. ENGINE ustiga quriladi. */
+const AN = (() => {
+  const E = typeof ENGINE !== 'undefined' ? ENGINE : require('./engine.js');
+  const NAME = { k: 'shoh', q: 'farzin', r: 'rux', b: 'fil', n: 'ot', p: 'piyoda' };
+  const ACC = { k: 'shohni', q: 'farzinni', r: 'ruxni', b: 'filni', n: 'otni', p: 'piyodani' };
+  const GEN = { k: 'shohi', q: 'farzini', r: 'ruxi', b: 'fili', n: 'oti', p: 'piyodasi' };
+  const MINE = { k: 'shohing', q: 'farzining', r: 'ruxing', b: 'filing', n: 'oting', p: 'piyodang' };
+  const POSS = { k: 'shohini', q: 'farzinini', r: 'ruxini', b: 'filini', n: 'otini', p: 'piyodasini' };
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  const desc = m => {
+    const pt = m.piece.toLowerCase(), sq = E.sqName(m.to);
+    if (m.flag === 'k' || m.flag === 'q') return 'rokirovka qilish';
+    if (m.captured) return `${NAME[pt]} bilan ${sq} dagi ${ACC[m.captured.toLowerCase()]} urish`;
+    return `${ACC[pt]} ${sq} ga yurish`;
+  };
+  /* Ovozli matnlar: katak nomisiz, shuning uchun hammasini oldindan ovozga aylantirib bo'ladi */
+  const V = {
+    mate: () => "Mot! Raqib shohini qutqarib bo'lmaydi. Ajoyib g'alaba!",
+    missMate: () => "Bu yerda mot qo'yish mumkin edi. Yashil strelka o'sha yurishni ko'rsatadi. Har doim avval shax beradigan yurishlarni tekshir.",
+    wonCap: p => `Zo'r! Sen raqibning ${POSS[p]} yutding.`,
+    fork: p => `Vilka! ${cap(MINE[p])} bir vaqtda ikki donaga hujum qilyapti. Raqib ikkalasini qutqara olmaydi.`,
+    capt: p => `Yaxshi! Raqibning ${POSS[p]} urding.`,
+    castle: () => "Yaxshi! Rokirovka shohni xavfsiz joyga oldi.",
+    check: () => "Shax! Raqib shohini qutqarishga majbur.",
+    develop: p => `Yaxshi! ${cap(NAME[p])}ni o'yinga chiqarding.`,
+    best: () => "Bu eng yaxshi yurish!",
+    good: () => "Yaxshi yurish.",
+    allowMate: () => "Ehtiyot bo'l! Endi raqib bir yurishda mot qo'ya oladi. Shohingni himoya qilish kerak edi.",
+    badSq: p => `${cap(NAME[p])}ni xavfli katakka qo'yding: raqib uni urib oladi.`,
+    hang: p => `Sening ${MINE[p]} himoyasiz qoldi: raqib uni urib oladi.`,
+    missCap: p => `Raqibning ${GEN[p]} himoyasiz edi. Uni urib olsang bo'lardi.`,
+    better: () => "Bundan yaxshiroq yurish bor edi. Yashil strelkaga qara.",
+  };
+  const voiceList = () => { const out = new Set(); for (const f of Object.values(V)) for (const p of 'kqrbnp') out.add(f(p)); return [...out]; };
+  const clampMate = v => v > 50000 ? 3000 : v < -50000 ? -3000 : v;
+
+  function botMove(c, bot, rnd = Math.random) {
+    const sc = E.scoreMoves(c, bot.depth, 40000, !!bot.noQ);
+    if (!sc.length) return null;
+    const best = sc[0].score;
+    const pool = sc.filter(x => x.score >= best - bot.margin);
+    // eng yaxshisiga ko'proq ehtimol
+    const w = pool.map((x, i) => 1 / (i + 1));
+    let r = rnd() * w.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) return pool[i].m; }
+    return pool[0].m;
+  }
+
+  /* moved piece attacks after the move */
+  function attacksFrom(c, sq) {
+    const t = c.clone(); t.turn = E.colorOf(t.b[sq]); t.ep = -1;
+    return t.pseudo(true).filter(m => m.from === sq).map(m => m.captured);
+  }
+
+  /* Bitta yurishni tahlil qilish. c — yurishdan oldingi pozitsiya (yuruvchi = foydalanuvchi). */
+  function judge(c, m, depth = 2) {
+    const all = c.legal();
+    const sc = E.scoreMoves(c, depth, 30000);
+    const best = sc[0];
+    const mine = sc.find(x => x.m.from === m.from && x.m.to === m.to && (x.m.promo || '') === (m.promo || ''));
+    const san = c.san(m, all), bestSan = c.san(best.m, all);
+    const drop = Math.max(0, clampMate(best.score) - clampMate(mine.score));
+    const isBest = best.m.from === m.from && best.m.to === m.to;
+    const pt = m.piece.toLowerCase();
+    let label, cls, text, voice;
+    c.make(m);
+    const mated = c.isMate();
+    let reply = null, replySan = '';
+    if (!mated && c.legal().length) { const r = E.scoreMoves(c, 1, 15000)[0]; reply = r.m; replySan = c.san(r.m); }
+    const targets = mated ? [] : attacksFrom(c, m.to).filter(x => x && (x.toLowerCase() === 'k' || E.VAL[x.toLowerCase()] >= E.VAL[pt] || E.VAL[x.toLowerCase()] >= 300));
+    const check = c.inCheck();
+    c.undo();
+    const bestMate = best.score > 50000;
+    if (mated) { label = 'Mot!'; cls = 'brill'; text = voice = V.mate(); }
+    else if (bestMate && !(mine.score > 50000)) {
+      label = drop > 300 ? 'Qo\'pol xato' : 'Xato'; cls = drop > 300 ? 'blunder' : 'mistake';
+      text = `Bu yerda mot qo'yish mumkin edi: ${desc(best.m)}. Har doim avval shax beradigan yurishlarni tekshir.`; voice = V.missMate();
+    } else if (drop <= 30) {
+      const fork = targets.length >= 2;
+      if (m.captured && isBest) { label = "Zo'r"; cls = 'great'; text = voice = V.wonCap(m.captured.toLowerCase()); }
+      else if (fork) { label = 'Vilka!'; cls = 'brill'; text = voice = V.fork(pt); }
+      else if (m.captured) { label = 'Yaxshi'; cls = 'good'; text = voice = V.capt(m.captured.toLowerCase()); }
+      else if (m.flag === 'k' || m.flag === 'q') { label = 'Yaxshi'; cls = 'good'; text = voice = V.castle(); }
+      else if (check) { label = 'Yaxshi'; cls = 'good'; text = voice = V.check(); }
+      else if (c.fm <= 8 && 'nb'.includes(pt) && (m.from >> 4) === (E.colorOf(m.piece) === 'w' ? 0 : 7)) { label = 'Yaxshi'; cls = 'good'; text = voice = V.develop(pt); }
+      else if (isBest) { label = "Eng yaxshi"; cls = 'great'; text = voice = V.best(); }
+      else { label = 'Yaxshi'; cls = 'good'; text = voice = V.good(); }
+    } else {
+      label = drop > 300 ? "Qo'pol xato" : drop > 100 ? 'Xato' : 'Noaniq';
+      cls = drop > 300 ? 'blunder' : drop > 100 ? 'mistake' : 'inacc';
+      if (reply && replySan.endsWith('#')) text = voice = V.allowMate();
+      else if (reply && reply.captured && drop > 100) {
+        const lost = reply.captured.toLowerCase();
+        const same = reply.to === m.to;
+        text = same ? `${cap(NAME[pt])}ni xavfli katakka qo'yding: raqib uni ${E.sqName(reply.to)} katakda urib oladi.` : `Sening ${MINE[lost]} himoyasiz qoldi: raqib uni ${E.sqName(reply.to)} katakda urib oladi.`;
+        voice = same ? V.badSq(pt) : V.hang(lost);
+      } else if (best.m.captured && !m.captured) { text = `Raqibning ${GEN[best.m.captured.toLowerCase()]} ${E.sqName(best.m.to)} katakda himoyasiz edi. Uni urib olsang bo'lardi.`; voice = V.missCap(best.m.captured.toLowerCase()); }
+      else { text = `Bundan yaxshiroq yurish bor edi: ${desc(best.m)}.`; voice = V.better(); }
+    }
+    return { san, label, cls, text, voice: voice || text, drop, bestSan, best: best.m, from: m.from, to: m.to, isBest };
+  }
+
+  function themeOf(j) {
+    if (/mot qo'yish mumkin|mot qo'yadi/.test(j.text)) return 'mot1';
+    if (/himoyasiz|xavfli katak/.test(j.text)) return 'himoyasiz';
+    return null;
+  }
+  function accuracy(js) { if (!js.length) return 0; const avg = js.reduce((a, j) => a + Math.min(j.drop, 600), 0) / js.length; return Math.max(0, Math.round(100 - avg / 6)); }
+  return { botMove, judge, themeOf, accuracy, desc, NAME, ACC, voiceList };
+})();
+if (typeof module !== 'undefined') module.exports = AN;
+</script>
+<script>
+/* Aqlli Ot — ilova interfeysi. ENGINE, CONTENT, AN global obyektlariga tayanadi. */
+{
+const E = ENGINE, C = CONTENT;
+const tg = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined ? window.Telegram.WebApp : null;
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#1f6b52'); tg.setBackgroundColor && tg.setBackgroundColor('#1f6b52'); } catch (e) {} }
+const buzz = t => { try { if (!tg || !tg.HapticFeedback) return; if (t === 'ok') tg.HapticFeedback.notificationOccurred('success'); else if (t === 'bad') tg.HapticFeedback.notificationOccurred('error'); else tg.HapticFeedback.impactOccurred('light'); } catch (e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const GLYPH = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟' };
+const PNAME = { k: 'shoh', q: 'farzin', r: 'rux', b: 'fil', n: 'ot', p: 'piyoda' };
+
+/* ---------- Saqlash ---------- */
+const KEY = 'aqlliot_v1';
+const fresh = () => ({ v: 1, ts: 0, mode: null, level: null, map: {}, done: {}, xp: 0, games: [], mist: [], puz: { ok: {}, again: [] }, cs: {}, st: {}, days: {}, pin: null, time: {}, limit: 0, voice: true, help: true });
+let S = fresh();
+try { const j = localStorage.getItem(KEY); if (j) S = Object.assign(fresh(), JSON.parse(j)); } catch (e) {}
+let saveT = 0;
+function save() {
+  S.ts = Date.now();
+  const t = { ...S, games: S.games.slice(-15), mist: S.mist.slice(-12) };
+  let j = JSON.stringify(t);
+  try { localStorage.setItem(KEY, j); } catch (e) {}
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { try { if (tg && tg.CloudStorage) { if (j.length > 4000) j = JSON.stringify({ ...t, games: t.games.slice(-4), mist: t.mist.slice(-4) }); tg.CloudStorage.setItem('state', j); } } catch (e) {} }, 800);
+}
+function cloudLoad(done) {
+  try {
+    if (!tg || !tg.CloudStorage) return done();
+    tg.CloudStorage.getItem('state', (err, v) => {
+      try { if (!err && v) { const c = JSON.parse(v); if (c.ts > (S.ts || 0)) S = Object.assign(fresh(), c); } } catch (e) {}
+      done();
+    });
+  } catch (e) { done(); }
+}
+
+/* ---------- Ovoz ---------- */
+const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 'a' + (h >>> 0).toString(36); };
+let curAudio = null;
+let speakGen = 0, noVoice = false;
+const listenMode = () => S.mode === 'bola' && S.reader === false;
+/* Bitta matnni o'qiydi; tugaganda resolve. Avval tayyor mp3, bo'lmasa telefonning o'zbek ovozi. */
+function speakOne(text, gen) {
+  return new Promise(res => {
+    if (gen !== speakGen) return res();
+    const a = new Audio('audio/' + hash(text) + '.mp3'); curAudio = a;
+    a.onended = () => res(); a.onerror = () => fallback();
+    let fell = false;
+    const fallback = () => {
+      if (fell) return; fell = true;
+      try {
+        const v = speechSynthesis.getVoices().find(v => /^uz/i.test(v.lang));
+        if (!v) { markNoVoice(); return res(); }
+        const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = .9;
+        u.onend = () => res(); u.onerror = () => res(); speechSynthesis.speak(u);
+      } catch (e) { markNoVoice(); res(); }
+    };
+    a.play().catch(fallback);
+  });
+}
+function markNoVoice() { if (noVoice) return; noVoice = true; const n = $('#novoice'); if (n) n.hidden = false; }
+async function speakSeq(list) {
+  try { (window.__said = window.__said || []).push(...list.filter(Boolean)); } catch (e) {}
+  if (!S.voice) return; const gen = ++speakGen;
+  try { curAudio && curAudio.pause(); speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
+  for (const t of list.filter(Boolean)) { if (gen !== speakGen) return; await speakOne(t, gen); await wait(250); }
+}
+let lastSeq = null;
+function speak(text) { if (text) { lastSeq = null; speakSeq([text]); } }
+
+/* ---------- Umumiy bo'laklar ---------- */
+const FACE = `<svg class="face" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#f5b301"/><path d="M22 52c0-10 3-16 8-20l-6-4c-2-8 4-16 12-16 9 0 15 8 14 18l-2 22z" fill="#fffaf0" stroke="#163a2e" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 13c1-5 5-6 7-5-1 3-2 5-4 6" fill="#fffaf0" stroke="#163a2e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="38" cy="24" r="2.6" fill="#163a2e"/><path d="M27 31c2 1 4 1 6 0" stroke="#163a2e" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M44 15c4 3 6 9 5 15" stroke="#1f6b52" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+const ICON = {
+  play: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1f6b52"/><text x="20" y="28" text-anchor="middle" font-size="24" fill="#fff">♞</text></svg>',
+  puzzle: '<svg viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="9" fill="#f5b301"/><text x="20" y="29" text-anchor="middle" font-size="24" fill="#3a2a00">★</text></svg>',
+  rev: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2d7fd3"/><path d="M12 21a8 8 0 1 0 3-7" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M11 9v6h6" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  fix: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e2574c"/><path d="M13 21l5 5 10-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  gear: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+  book: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#cfe6ff"/><path d="M20 26c8-3 15-2 22 3v32c-7-5-14-6-22-3z" fill="#fff" stroke="#2b5d9a" stroke-width="3" stroke-linejoin="round"/><path d="M64 26c-8-3-15-2-22 3v32c7-5 14-6 22-3z" fill="#fff" stroke="#2b5d9a" stroke-width="3" stroke-linejoin="round"/><path d="M25 35h11M25 42h11M48 35h11M48 42h11" stroke="#2b5d9a" stroke-width="2.5" stroke-linecap="round"/></svg>',
+  ear: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#ffe0b8"/><path d="M33 58c0 6 4 9 9 9 6 0 8-5 9-9 1-5 9-9 9-21 0-11-8-18-18-18S24 26 24 37" fill="none" stroke="#a5521c" stroke-width="5" stroke-linecap="round"/><path d="M34 38c0-5 3-8 8-8s8 3 8 8c0 4-4 5-5 9" fill="none" stroke="#a5521c" stroke-width="4" stroke-linecap="round"/><path d="M64 28c3 4 4 9 3 14M70 22c5 7 6 16 3 24" stroke="#e07a1f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  spk: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8" stroke="currentColor" stroke-width="2" fill="none"/></svg>',
+  kid: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#f5c542"/><circle cx="42" cy="36" r="16" fill="#fde2c4"/><path d="M26 33c2-12 30-14 32 0-6-4-12-6-16-2-4-4-10-2-16 2z" fill="#4a2b14"/><circle cx="36" cy="37" r="2" fill="#222"/><circle cx="48" cy="37" r="2" fill="#222"/><path d="M37 44c3 3 7 3 10 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M22 74c2-12 10-18 20-18s18 6 20 18" fill="#2d7fd3"/></svg>',
+  adult: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#9fd4b4"/><circle cx="42" cy="32" r="13" fill="#e9c39b"/><path d="M29 30c0-10 26-10 26 0-4-3-22-3-26 0z" fill="#333"/><circle cx="37" cy="33" r="1.8" fill="#222"/><circle cx="47" cy="33" r="1.8" fill="#222"/><path d="M38 39c2.5 2 5.5 2 8 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18 78c2-16 12-26 24-26s22 10 24 26" fill="#1f6b52"/></svg>',
+};
+function top(title, back, extra = '') {
+  return `<div class="top">${back ? '<button class="back" data-back aria-label="Orqaga">‹</button>' : ''}<h1>${esc(title)}</h1>${extra}</div>`;
+}
+const GLO = C.GLOSSARY.map(g => ({ ...g, rx: new RegExp("(^|[^a-zA-Z'ʻ’])(" + g.re + "[a-zA-Z'ʻ’]*)", 'gi') }));
+function markTerms(text) {
+  let h = esc(text);
+  GLO.forEach((g, k) => { h = h.replace(g.rx, (m0, pre, w) => `${pre}<button class="term" data-g="${k}" type="button">${w}</button>`); });
+  return h;
+}
+function coachHTML(text, cls = '') { return `<div class="coach ${cls} ${S.mode === 'bola' ? 'big' : ''} ${listenMode() ? 'listen' : ''}" id="coach">${FACE}<div class="say"><p id="msg">${markTerms(text)}</p><p class="novoice" id="novoice" ${noVoice && listenMode() ? '' : 'hidden'}>Bu telefonda o'zbekcha ovoz topilmadi. Iltimos, bolaga matnni o'qib bering.</p><button class="replay" id="replay" type="button">${ICON.spk}Qayta eshitish</button></div></div>`; }
+let lastSay = '';
+function say(text, cls, voice) {
+  lastSay = text; const m = $('#msg'); if (!m) return;
+  m.innerHTML = markTerms(text);
+  const co = $('#coach'); co.classList.remove('win', 'oops'); if (cls) co.classList.add(cls);
+  const f = co.querySelector('.face'); f.classList.remove('jump'); void f.offsetWidth; f.classList.add('jump');
+  if (Array.isArray(voice)) { lastSeq = voice.filter(Boolean); speakSeq(lastSeq); } else speak(text);
+}
+function bindCommon(root) {
+  const b = root.querySelector('[data-back]'); if (b) b.onclick = () => goBack();
+  const r = root.querySelector('#replay'); if (r) r.onclick = () => (lastSeq ? speakSeq(lastSeq) : speak(lastSay));
+  const co = root.querySelector('#coach');
+  if (co) co.addEventListener('click', e => {
+    const t = e.target.closest('.term'), bk = e.target.closest('.term-back'); const m = $('#msg');
+    if (t) { const g = C.GLOSSARY[+t.dataset.g]; m.innerHTML = `<b>${esc(g.word)}.</b> ${esc((d => d[0].toUpperCase() + d.slice(1))(g.def.replace(/^[^—]+— /, '')))} <button class="term-back" type="button">Ortga</button>`; speak(g.def); }
+    else if (bk) { m.innerHTML = markTerms(lastSay); }
+  });
+}
+
+/* ---------- Navigatsiya ---------- */
+let backStack = [];
+const view = () => $('#view');
+function show(fn, ...args) { backStack.push([fn, args]); render(fn, args); }
+function render(fn, args) {
+  window.scrollTo(0, 0); fn(...args); bindCommon(view());
+  try { if (tg && tg.BackButton) { backStack.length > 1 ? tg.BackButton.show() : tg.BackButton.hide(); } } catch (e) {}
+}
+function goBack() { if (backStack.length > 1) { backStack.pop(); const [fn, args] = backStack[backStack.length - 1]; render(fn, args); } }
+function goHome() { backStack = []; show(home); }
+try { tg && tg.BackButton && tg.BackButton.onClick(goBack); } catch (e) {}
+
+
+/* Donalar rasmi (SVG, shu loyiha uchun chizilgan) */
+const PIECE_PATH = {
+  P: '<circle cx="50" cy="31" r="13"/><path d="M41 44h18l6 30H35z"/>',
+  R: '<path d="M30 20h9v8h6v-8h10v8h6v-8h9v18l-6 5v31H36V43l-6-5z"/>',
+  B: '<circle cx="50" cy="15" r="6"/><path d="M50 22c12 9 17 19 13 30-2 6-7 9-13 9s-11-3-13-9c-4-11 1-21 13-30z"/><path d="M38 64h24l4 10H34z"/>',
+  N: '<path d="M33 74c-1-14 5-21 15-27-6 1-11 4-15 9l-6-7c4-12 12-21 22-26l1-7 6 6c13 3 20 16 18 30l-3 22z"/>',
+  Q: '<path d="M26 30l10 22 6-26 8 24 8-24 6 26 10-22-6 44H32z"/><circle cx="26" cy="27" r="5"/><circle cx="42" cy="22" r="5"/><circle cx="58" cy="22" r="5"/><circle cx="74" cy="27" r="5"/>',
+  K: '<path d="M47 8h6v7h7v6h-7v8h-6v-8h-7v-6h7z"/><path d="M50 30c16 0 24 8 22 20l-6 24H34l-6-24c-2-12 6-20 22-20z"/>',
+};
+const DETAIL = { B: '<path d="M54 32l-8 12"/>', N: '<circle cx="54" cy="34" r="2.6"/>', K: '<path d="M38 52h24"/>', Q: '<path d="M36 62h28"/>', R: '<path d="M38 46h24"/>', P: '' };
+function pieceSVG(p) {
+  const t = p.toUpperCase(), w = p === t;
+  const fill = w ? '#ffffff' : '#2e2e2e', stroke = w ? '#163a2e' : '#0f0f0f', det = w ? '#163a2e' : '#d9d9d9';
+  return `<svg viewBox="16 4 68 88" class="pz"><g fill="${fill}" stroke="${stroke}" stroke-width="4.5" stroke-linejoin="round">${PIECE_PATH[t]}<rect x="28" y="74" width="44" height="13" rx="5"/></g><g fill="none" stroke="${det}" stroke-width="3.5" stroke-linecap="round">${DETAIL[t].replace('<circle', '<circle fill="' + det + '"')}</g></svg>`;
+}
+
+/* ---------- Taxta ---------- */
+function Board(el, onTap) {
+  const st = { piece: () => null, sel: null, hints: [], path: [], last: [], stars: [], hl: [], chk: null, arrows: [] };
+  el.classList.add('board'); el.setAttribute('role', 'grid'); el.setAttribute('aria-label', 'Shaxmat taxtasi');
+  el.addEventListener('click', e => { const b = e.target.closest('.sq'); if (b) onTap(b.dataset.s, b); });
+  function draw() {
+    let h = '';
+    for (let r = 7; r >= 0; r--) for (let f = 0; f < 8; f++) {
+      const s = 'abcdefgh'[f] + (r + 1), p = st.piece(s);
+      let c = 'sq ' + ((f + r) % 2 ? 'l' : 'd');
+      if (s === st.sel) c += ' sel';
+      if (st.path.includes(s)) c += ' path';
+      if (st.last.includes(s)) c += ' last';
+      if (st.hl.includes(s)) c += ' hl';
+      if (s === st.chk) c += ' chk';
+      if (st.hints.includes(s)) c += ' hint' + (p ? ' cap' : '');
+      let inner = '';
+      if (p) inner = pieceSVG(p);
+      else if (st.stars.includes(s)) inner = '<span class="star">★</span>';
+      if (r === 0) inner += `<span class="cf">${'abcdefgh'[f]}</span>`;
+      if (f === 0) inner += `<span class="cr">${r + 1}</span>`;
+      const lab = s + (p ? ' ' + (p === p.toUpperCase() ? 'oq ' : 'qora ') + PNAME[p.toLowerCase()] : st.stars.includes(s) ? ' yulduzcha' : '');
+      h += `<button class="${c}" data-s="${s}" type="button" aria-label="${lab}">${inner}</button>`;
+    }
+    if (st.arrows.length) {
+      const pt = s => [('abcdefgh'.indexOf(s[0]) + .5) * 12.5, (8 - s[1] + .5) * 12.5];
+      h += `<svg class="arrows" viewBox="0 0 100 100"><defs><marker id="ah-g" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f9d55"/></marker><marker id="ah-o" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e69a28"/></marker><marker id="ah-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7bd6"/></marker></defs>` +
+        st.arrows.map(a => { const pts = [a.from, ...(a.via ? [a.via] : []), a.to].map(pt).map(q => q.join(',')).join(' '); const k = { g: '#1f9d55', o: '#e69a28', b: '#2b7bd6' }[a.color]; return `<polyline points="${pts}" fill="none" stroke="${k}" stroke-width="${a.color === 'b' ? 2.2 : 2.6}" stroke-linecap="round" stroke-linejoin="round" opacity="${a.dim ? .45 : .9}" marker-end="url(#ah-${a.color})"/>`; }).join('') + '</svg>';
+    }
+    el.innerHTML = h;
+  }
+  return { st, draw, el, shake(s) { const b = el.querySelector(`[data-s="${s}"]`); if (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); } } };
+}
+const chessPiece = c => s => c.get(s);
+const checkSq = c => { if (!c.inCheck()) return null; return E.sqName(c.king(c.turn)); };
+
+/* ---------- Qadam o'yinchisi: dars, test, masala uchun umumiy ---------- */
+/* opts: {mode:'lesson'|'test'|'puzzle', onDone(ok, misses), title, progress:[i,n], back} */
+function playStep(step, opts) {
+  window.__step = step;
+  const test = opts.mode === 'test';
+  const v = view();
+  v.innerHTML = `<div class="app">${top(opts.title || '', opts.back !== false, opts.progress ? `<span class="chip">${opts.progress[0] + 1}/${opts.progress[1]}</span>` : '')}
+    ${opts.progress ? `<div class="pbar"><i style="width:${Math.round(100 * opts.progress[0] / opts.progress[1])}%"></i></div>` : ''}
+    ${coachHTML(step.say || '')}
+    <div id="bwrap"></div><div id="cwrap"></div>
+    <div class="bar"><button class="btn ghost" id="hintB" type="button" hidden>Yordam</button><button class="btn" id="nextB" type="button" hidden>Keyingisi</button></div></div>`;
+  bindCommon(v);
+  lastSay = step.say || '';
+  const vbase = step.voice || [step.say];
+  if (!(step.t === 'choice' && listenMode())) { if (step.voice) { lastSeq = vbase; speakSeq(vbase); } else speak(lastSay); }
+  let misses = 0, finished = false; const t0 = Date.now();
+  const nextB = $('#nextB'), hintB = $('#hintB');
+  const finish = ok => {
+    if (finished) return; finished = true; hintB.hidden = true; const ms = Date.now() - t0;
+    if (test) { setTimeout(() => opts.onDone(ok, misses, ms), ok ? 500 : 700); return; }
+    nextB.hidden = false; nextB.textContent = 'Keyingisi'; nextB.onclick = () => opts.onDone(ok, misses, ms);
+  };
+  const win = (txt) => { buzz('ok'); say(txt || step.win || "Barakalla!", 'win'); finish(true); };
+  const oops = (txt) => { buzz('bad'); say(txt, 'oops'); };
+  let board = null;
+  const needBoard = step.t !== 'choice' || step.fen || step.pieces;
+  if (needBoard) { const d = document.createElement('div'); $('#bwrap').appendChild(d); board = Board(d, (s, b) => tap(s, b)); }
+  let tap = () => {};
+  if (test) { hintB.hidden = false; hintB.textContent = 'Bilmayman'; hintB.onclick = () => { misses++; finish(false); }; }
+
+  if (step.t === 'info' || step.t === 'show') {
+    if (step.fen) { const c = new E.Chess(step.fen); board.st.piece = chessPiece(c); board.st.chk = checkSq(c); }
+    else board.st.piece = s => (step.pieces || {})[s] || null;
+    board.st.hl = step.hl || [];
+    board.draw();
+    if (step.t === 'show') demo(board, step);
+    nextB.hidden = false; nextB.textContent = 'Tushundim'; nextB.onclick = () => opts.onDone(true, 0);
+    return;
+  }
+  if (step.t === 'tap') {
+    const c = new E.Chess(step.fen); board.st.piece = chessPiece(c); board.draw();
+    tap = s => {
+      if (finished) return;
+      const p = c.get(s);
+      if (p === step.want) { board.st.sel = s; board.draw(); return win(step.win || "To'g'ri!"); }
+      misses++; board.shake(s);
+      if (test) return finish(false);
+      oops(p ? `Bu ${PNAME[p.toLowerCase()]}. ${cap(PNAME[step.want.toLowerCase()])}ni top!` : `Bu bo'sh katak. ${cap(PNAME[step.want.toLowerCase()])}ni top!`);
+      if (misses >= 2) { board.st.hl = E.sqName ? sqsOf(c, step.want) : []; board.draw(); }
+    };
+    return;
+  }
+  if (step.t === 'stars') {
+    const pos = { ...step.pieces }; let stars = [...(step.stars || [])];
+    const moverStart = step.mover || Object.keys(step.pieces)[0]; const moverP = step.pieces[moverStart];
+    let at = moverStart, hints = false, arr = false;
+    const redraw = () => { board.st.piece = s => pos[s] || null; board.st.stars = stars; board.st.sel = finished ? null : at; board.st.hints = hints ? E.freeMoves(pos, at) : []; board.st.arrows = arr && !hints && !finished ? dirArrows(pos, at).map(x => ({ ...x, dim: (pos[at] || '').toLowerCase() === 'n' })) : []; board.draw(); };
+    redraw();
+    const blocked = (from, to) => { // to'siq bormi
+      const f0 = 'abcdefgh'.indexOf(from[0]), r0 = +from[1], f1 = 'abcdefgh'.indexOf(to[0]), r1 = +to[1];
+      const df = Math.sign(f1 - f0), dr = Math.sign(r1 - r0);
+      if (!(f0 === f1 || r0 === r1 || Math.abs(f1 - f0) === Math.abs(r1 - r0))) return false;
+      let f = f0 + df, r = r0 + dr;
+      while (f !== f1 || r !== r1) { const q = pos['abcdefgh'[f] + r]; if (q) return q; f += df; r += dr; }
+      return false;
+    };
+    tap = s => {
+      if (finished) return;
+      if (s === at) return;
+      const legal = E.freeMoves(pos, at);
+      if (!legal.includes(s)) {
+        if (pos[s] && pos[s] === pos[s].toUpperCase()) { board.shake(s); return oops(`Bu sening ${PNAME[pos[s].toLowerCase()]}ing. Bu mashqda ${PNAME[moverP.toLowerCase()]} bilan yur.`); }
+        misses++; board.shake(s);
+        if (test) return finish(false);
+        const bl = blocked(at, s), mp = PNAME[moverP.toLowerCase()];
+        if (bl && bl === bl.toUpperCase() && 'rbq'.includes(moverP.toLowerCase())) oops(`Yo'lda o'z donang turibdi: ${mp} uning ustidan sakray olmaydi.`);
+        else if (misses === 1) { arr = true; oops(`Strelkalarga qara: ${mp} shu yo'nalishlarda yuradi.`); }
+        else if (misses >= 2) { hints = true; oops(`Yashil nuqtalarga qara: ${mp} faqat o'sha kataklarga bora oladi.`); }
+        else oops(`Hm, ${mp} u yerga bora olmaydi. Yana urinib ko'r!`);
+        redraw(); return;
+      }
+      if (step.checkKing || step.strict) {
+        const ok = step.checkKing ? s !== step.checkKing && E.freeMoves({ ...pos, [at]: undefined, [s]: moverP }, s).includes(step.checkKing) : s === step.target;
+        if (!ok) {
+          misses++; board.shake(s);
+          if (test) return finish(false);
+          if (step.checkKing && s === step.checkKing) return oops("Shohni urib bo'lmaydi! Unga hujum qiladigan katakka yur.");
+          oops(step.checkKing ? "Bu yerdan shohga yeta olmaysan. Shunday katak topki, keyingi yurishda shoh hujum ostida bo'lsin." : "Bu arzonroq dona. Qimmatrog'ini ur!");
+          if (misses >= 2 && step.checkKing) { hints = true; redraw(); }
+          return;
+        }
+      }
+      buzz(); delete pos[at]; pos[s] = moverP; at = s;
+      stars = stars.filter(x => x !== s);
+      const done = step.checkKing ? true : step.target ? s === step.target : stars.length === 0;
+      if (done) { redraw(); win(); finished = true; redraw(); }
+      else if (test) { redraw(); finish(false); }
+      else redraw();
+    };
+    if (!test) hintB.hidden = false; if (!test) hintB.onclick = () => { misses++; if (!arr) { arr = true; redraw(); say(`Strelkalar — ${PNAME[moverP.toLowerCase()]} yuradigan yo'nalishlar. Endi o'zing top!`); } else { hints = true; redraw(); say(`Yashil nuqtalar — ${PNAME[moverP.toLowerCase()]} bora oladigan kataklar.`); } };
+    return;
+  }
+  if (step.t === 'move') {
+    const c = new E.Chess(step.fen);
+    const scores = step.goal && step.goal.good != null ? E.scoreMoves(c, 2) : null;
+    let sel = null, li = 0, illegal = 0, hintMoves = [], last = [];
+    const solution = () => {
+      if (step.line) return c.legal().find(m => E.stripSan(c.san(m)) === E.stripSan(step.line[li]));
+      const all = c.legal(); return all.find(m => E.goalMet(step.goal, { ...m, san: c.san(m, all) }, scores));
+    };
+    const redraw = () => {
+      board.st.piece = chessPiece(c); board.st.sel = sel; board.st.chk = checkSq(c); board.st.last = last;
+      board.st.hints = sel ? hintMoves.filter(m => E.sqName(m.from) === sel).map(m => E.sqName(m.to)) : [];
+      board.st.hl = step.hl && !last.length ? step.hl : [];
+      board.draw();
+    };
+    redraw();
+    const showHint = () => {
+      const m = solution(); if (!m) return;
+      sel = E.sqName(m.from); hintMoves = c.legal().filter(x => x.from === m.from);
+      redraw(); say(step.hint || "Yashil nuqtalar — shu dona bora oladigan kataklar.");
+    };
+    if (!test) { hintB.hidden = false; hintB.onclick = () => { misses++; showHint(); }; }
+    tap = async s => {
+      if (finished || c.turn !== 'w') return;
+      const p = c.get(s);
+      if (p && p === p.toUpperCase()) { sel = s; buzz(); redraw(); return; }
+      if (!sel) { if (!test) oops("Avval o'z donangni bos."); return; }
+      const m = c.find(sel, s, 'q');
+      if (!m) {
+        board.shake(s); illegal++;
+        if (c.inCheck()) oops("Shohing shax ostida! Avval shohni qutqar.");
+        else oops(`Bu ${PNAME[c.get(sel).toLowerCase()]} u yerga bora olmaydi.`);
+        if (test && illegal >= 2) { misses++; finish(false); }
+        else if (!test && illegal >= 2) { hintMoves = c.legal(); redraw(); }
+        return;
+      }
+      const all = c.legal(); const san = c.san(m, all);
+      const mv = { ...m, san };
+      let ok;
+      if (step.line) {
+        const want = step.line[li];
+        ok = E.stripSan(san) === E.stripSan(want) || (li === step.line.length - 1 && want.endsWith('#') && san.endsWith('#'));
+      } else ok = E.goalMet(step.goal, mv, scores);
+      c.make(m); last = [E.sqName(m.from), E.sqName(m.to)]; sel = null; hintMoves = []; redraw();
+      if (ok) {
+        if (step.line && li + 1 < step.line.length) {
+          buzz('ok'); say("To'g'ri! Davom et.", 'win');
+          await wait(650);
+          const r = c.moveSan(step.line[li + 1]); last = [E.sqName(r.from), E.sqName(r.to)]; li += 2; redraw();
+          return;
+        }
+        return win();
+      }
+      misses++;
+      if (test) return finish(false);
+      oops(wrongText(step, c, mv));
+      await wait(900); c.undo(); last = []; redraw();
+      if (misses >= 2) showHint();
+    };
+    return;
+  }
+  if (step.t === 'tapall' || step.t === 'pick' || step.t === 'pickpiece') {
+    const pos = step.pieces, want = step.t === 'tapall' ? E.freeMoves(pos, step.sq) : null; const found = [];
+    board.st.piece = s => pos[s] || null; board.st.sel = step.sq || null; board.st.stars = step.stars || []; board.st.hl = step.options || [];
+    board.draw();
+    tap = s => {
+      if (finished) return;
+      if (step.t === 'tapall') {
+        if (s === step.sq || found.includes(s)) return;
+        if (want.includes(s)) { found.push(s); buzz(); board.st.path = found.slice(); board.draw(); if (found.length === want.length) win(); else say(`To'g'ri! Yana ${want.length - found.length} ta katak qoldi.`); }
+        else { misses++; board.shake(s); oops(`${cap(PNAME[pos[step.sq].toLowerCase()])} u yerga bora olmaydi.`); if (misses >= 3) { board.st.hints = want.filter(x => !found.includes(x)); board.draw(); } }
+        return;
+      }
+      if (step.t === 'pick' && !step.options.includes(s)) return say('Qizil ramkali uchta katakdan birini tanla.');
+      if (step.t === 'pickpiece' && !pos[s]) return say('Donalardan birini bos.');
+      if (s === step.answer) { board.st.sel = s; if (step.t === 'pick') board.st.path = [s]; board.draw(); return win(); }
+      misses++; board.shake(s);
+      if (test) return finish(false);
+      const mv = step.t === 'pick' ? step.sq : s;
+      board.st.path = E.freeMoves(pos, mv); board.draw();
+      oops(step.t === 'pick' ? `Yo'q. Yashil kataklarga qara — ${PNAME[pos[step.sq].toLowerCase()]} faqat o'sha joylarga bora oladi.` : `${cap(PNAME[pos[s].toLowerCase()])} yulduzchaga yeta olmaydi: yashil kataklarga qara.`);
+      setTimeout(() => { if (!finished) { board.st.path = []; board.draw(); } }, 1800);
+    };
+    return;
+  }
+  if (step.t === 'choice') {
+    if (board) { if (step.fen) { const c = new E.Chess(step.fen); board.st.piece = chessPiece(c); board.st.chk = step.noChk ? null : checkSq(c); } else board.st.piece = s => (step.pieces || {})[s] || null; board.st.hl = step.hl || []; board.draw(); }
+    const reveal = () => { if (board && step.showAfter) { board.st.path = E.freeMoves(step.pieces, step.showAfter); board.draw(); } };
+    const cw = $('#cwrap');
+    const LM = listenMode(), COL = ['qizil', "ko'k", 'sariq', 'yashil'], YN = { 'Ha': '✓', "Yo'q": '✗' };
+    cw.innerHTML = `<div class="choices ${LM ? 'lm' : ''}">${step.options.map((o, k) => `<button class="ch" data-k="${k}" type="button">${LM && !YN[o.label] ? `<span class="dot c${k}"></span>` : ''}${o.piece ? `<span class="g">${pieceSVG(o.piece)}</span>` : ''}${YN[o.label] ? `<span class="yn ${o.label === 'Ha' ? 'y' : 'n'}">${YN[o.label]}</span>` : ''}${esc(o.label)}${LM ? `<span class="spk" data-say="${k}" role="button" aria-label="Eshitish">${ICON.spk}</span>` : ''}</button>`).join('')}</div>`;
+    if (LM) { lastSeq = [...vbase, ...step.options.flatMap((o, k) => YN[o.label] ? [o.label] : [cap(COL[k]) + ' tugma:', o.label])]; speakSeq(lastSeq); }
+    cw.onclick = e => {
+      const sp = e.target.closest('.spk'); if (sp) { speakSeq([step.options[+sp.dataset.say].label]); return; }
+      const b = e.target.closest('.ch'); if (!b || finished) return;
+      const o = step.options[+b.dataset.k];
+      if (o.ok) { b.classList.add('right'); reveal(); win(); }
+      else {
+        misses++; b.classList.add('wrong');
+        if (test) return finish(false);
+        cw.querySelector(`[data-k="${step.options.findIndex(x => x.ok)}"]`).classList.add('right');
+        reveal(); oops(step.fail || "Unday emas."); finished = false; finish(false);
+      }
+    };
+  }
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+/* Yo'nalish strelkalari: har yo'nalishga bitta strelka; ot uchun L shakli */
+function dirArrows(pieces, sq) {
+  const mv = E.freeMoves(pieces, sq), f0 = sq.charCodeAt(0), r0 = +sq[1], p = (pieces[sq] || '').toLowerCase();
+  if (p === 'n') return mv.map(to => { const df = to.charCodeAt(0) - f0, dr = to[1] - r0; const via = Math.abs(dr) === 2 ? sq[0] + (r0 + dr) : String.fromCharCode(f0 + df) + r0; return { from: sq, via, to, color: 'b' }; });
+  const best = {};
+  for (const to of mv) { const df = to.charCodeAt(0) - f0, dr = to[1] - r0, k = Math.sign(df) + ',' + Math.sign(dr), d = Math.max(Math.abs(df), Math.abs(dr)); if (!best[k] || d > best[k].d) best[k] = { d, to }; }
+  return Object.values(best).map(x => ({ from: sq, to: x.to, color: 'b' }));
+}
+async function demo(board, step) {
+  const mv = E.freeMoves(step.pieces, step.sq); if (!mv.length) return;
+  const arrows = dirArrows(step.pieces, step.sq), alive = () => document.body.contains(board.el);
+  board.st.path = []; board.st.arrows = []; board.draw();
+  // 1) strelkalar birma-bir chiqadi
+  const knight = (step.pieces[step.sq] || '').toLowerCase() === 'n';
+  for (const a of arrows) { await wait(knight ? 900 : arrows.length > 4 ? 450 : 650); if (!alive()) return; board.st.arrows = knight ? [a] : [...board.st.arrows, a]; board.st.path = knight ? [a.to] : []; board.draw(); }
+  await wait(700); if (!alive()) return;
+  // 2) boradigan kataklar yonadi
+  board.st.path = mv; board.draw();
+  // 3) dona bir nechta strelka bo'ylab yurib ko'rsatadi
+  const p = step.pieces[step.sq], pick = arrows.filter((_, i) => i % Math.max(1, Math.floor(arrows.length / 3)) === 0).slice(0, 3);
+  for (const a of pick) {
+    for (const to of [a.to, step.sq]) {
+      await wait(1000); if (!alive()) return;
+      board.st.arrows = arrows.map(x => ({ ...x, dim: x !== a }));
+      board.st.piece = s => (s === to ? p : s === step.sq || step.pieces[s] === p ? null : step.pieces[s] || null);
+      board.st.last = to === step.sq ? [] : [to]; board.draw();
+    }
+  }
+  await wait(600); if (!alive()) return;
+  board.st.piece = s => step.pieces[s] || null; board.st.last = []; board.st.arrows = knight ? [arrows[0]] : arrows; board.draw();
+}
+function sqsOf(c, p) { const out = []; for (let s = 0; s < 120; s++) if (!(s & 0x88) && c.b[s] === p) out.push(E.sqName(s)); return out; }
+function wrongText(step, c, mv) {
+  if (step.goal && step.goal.mate) return mv.san.endsWith('+') ? "Shax bo'ldi, lekin shoh qochib qutuladi. Mot bo'ladigan yurishni top!" : "Bu mot emas. Raqib shohini qochadigan joysiz qoldir!";
+  if (step.goal && step.goal.check) return "Bu yurish shax bermaydi. Shohga hujum qil!";
+  if (step.goal && step.goal.good != null) {
+    if (step.goal.piece && mv.piece.toUpperCase() !== step.goal.piece) return `Bu mashqda ${PNAME[step.goal.piece.toLowerCase()]} bilan yur.`;
+    return "Bu katak xavfli: u yerda donangni urib olishadi. Boshqa joy top.";
+  }
+  if (step.goal && step.goal.castle) return "Bu rokirovka emas. Shohni ikki katak yonga yur.";
+  return step.hint ? "Unday emas. " + step.hint : "Unday emas, yana o'ylab ko'r.";
+}
+
+/* ---------- Bosh sahifa ---------- */
+const allLessons = () => C.MODULES.flatMap((m, mi) => m.lessons.map(l => ({ m, l, mi, key: m.id + '/' + l.id })));
+function startModuleIndex() { const lv = C.LEVELS[Math.min(S.level || 0, C.LEVELS.length - 1)]; return Math.max(0, C.MODULES.findIndex(m => m.id === lv.start)); }
+function lessonOpen(x) { const si = startModuleIndex(); if (x.mi <= si) return true; return C.MODULES[x.mi - 1].lessons.every(l => S.done[C.MODULES[x.mi - 1].id + '/' + l.id]); }
+function nextLesson() { const si = startModuleIndex(); return allLessons().find(x => x.mi >= si && !S.done[x.key]) || allLessons().find(x => !S.done[x.key]) || null; }
+
+function home() {
+  const nx = nextLesson(), lv = C.LEVELS[S.level || 0];
+  const doneN = Object.keys(S.done).length, total = allLessons().length;
+  const mistN = S.mist.length, dueN = PR.due(S.cs, today()).length;
+  view().innerHTML = `<div class="app">
+    ${top('Aqlli Ot', false, `<span class="chip">${S.level != null ? S.level + '-daraja' : ''}</span><button class="iconbtn" id="gear" aria-label="Ota-ona paneli">${ICON.gear}</button>`)}
+    <div class="hero">${FACE}<div><h2>${nx ? esc(nx.l.title) : 'Barcha darslar tugadi!'}</h2><p>${nx ? esc(nx.m.title) + ' · ' + doneN + '/' + total + ' dars' : "Endi o'ynab, masala yech."}</p></div></div>
+    ${nx ? `<button class="btn" id="cont" type="button">${doneN ? 'Davom ettirish' : 'Birinchi dars'}</button>` : ''}
+    ${dueN ? `<button class="btn white" id="rev" type="button">Takrorlash vaqti: ${dueN} ta mavzu</button>` : ''}
+    <div class="tiles">
+      <button class="tile" id="tRev" type="button">${ICON.rev}Takrorlash${dueN ? `<span class="badge">${dueN}</span>` : ''}</button>
+      <button class="tile" id="tPlay" type="button">${ICON.play}O'ynash</button>
+      <button class="tile" id="tPuz" type="button">${ICON.puzzle}Masalalar</button>
+      <button class="tile" id="tFix" type="button">${ICON.fix}Xatolarim${mistN ? `<span class="badge">${mistN}</span>` : ''}</button>
+    </div>
+    <div class="sec">O'quv yo'li · ${esc(lv.name)}</div>
+    ${C.MODULES.map((m, mi) => { const open = lessonOpen({ mi }); return `<div class="mod ${open ? '' : 'lock'}"><h3><span class="num">${mi + 1}</span>${esc(m.title)}</h3><div class="ls">${m.lessons.map(l => { const k = m.id + '/' + l.id, d = S.done[k]; return `<button class="lsn ${d ? 'done' : nx && nx.key === k ? 'next' : ''}" data-l="${k}" type="button">${d ? '★'.repeat(d) + ' ' : ''}${esc(l.title)}</button>`; }).join('')}</div></div>`; }).join('')}
+    <p class="note">Aqlli Ot · mutlaqo bepul · ovoz tez orada</p></div>`;
+  const v = view();
+  if (nx) $('#cont').onclick = () => startLesson(nx.key);
+  $('#tPlay').onclick = () => show(playMenu);
+  $('#tRev').onclick = () => { if (!Object.keys(S.cs).length) { say && null; $('#tRev').animate([{ transform: 'scale(.96)' }, { transform: 'none' }], 200); return alertCard("Takrorlash uchun avval birorta darsni tugat."); } startReview(); };
+  if (dueN) $('#rev').onclick = startReview;
+  $('#tPuz').onclick = () => show(puzzleMenu);
+  $('#tFix').onclick = () => show(mistakesMenu);
+  $('#gear').onclick = () => show(parentGate);
+  v.querySelectorAll('.lsn').forEach(b => b.onclick = () => {
+    const x = allLessons().find(y => y.key === b.dataset.l);
+    if (!lessonOpen(x)) { say && null; b.animate([{ transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], 300); return; }
+    startLesson(x.key);
+  });
+  checkLimit();
+}
+
+function alertCard(text) {
+  const v = view().querySelector('.hero p'); if (v) { v.textContent = text; v.style.color = 'var(--bad)'; }
+}
+/* ---------- Statistika yozish ---------- */
+const INTERACTIVE = ['tap', 'stars', 'move', 'choice', 'tapall', 'pick', 'pickpiece'];
+const THEME_CONCEPT = { himoyasiz: 'hanging', vilka: 'fork', mot1: 'mate1', mot2: 'mate1', "bog'lash": 'pin' };
+function record(concept, ok, miss, ms, kind) {
+  if (!concept) return;
+  const c = S.st[concept] = S.st[concept] || { a: 0, f: 0, m: 0, t: 0, r: 0, rk: 0 };
+  const first = ok && !miss;
+  if (kind === 'review') { c.r++; if (first) c.rk++; }
+  else { c.a++; if (first) c.f++; c.m += miss || 0; c.t += Math.min(ms || 0, 120000); }
+  const d = S.days[today()] = S.days[today()] || { a: 0, ok: 0 }; d.a++; if (first) d.ok++;
+  const ks = Object.keys(S.days).sort(); while (ks.length > 30) delete S.days[ks.shift()];
+}
+function cname(k) {
+  if (PR.CONCEPT_NAME[k]) return PR.CONCEPT_NAME[k];
+  if (PR.LESSON_CONCEPT[k]) return PR.CONCEPT_NAME[PR.LESSON_CONCEPT[k]];
+  for (const m of C.MODULES) for (const l of m.lessons) if (l.id === k) return l.title;
+  return { pin: "Bog'lash", l1: 'Taxta va donalar' }[k] || k;
+}
+/* ---------- Dars ---------- */
+function buildLesson(x) {
+  const concept = PR.LESSON_CONCEPT[x.key];
+  const learned = Object.keys(S.cs).filter(k => k !== concept);
+  const warm = learned.length ? PR.reviewSet(Object.fromEntries(learned.map(k => [k, S.cs[k]])), '9999-12-31', 2).map(s => ({ ...s, warm: true })) : [];
+  const n = ['fork', 'hanging', 'mate1'].includes(concept) ? 4 : S.mode === 'bola' ? 10 : 6;
+  let extra = concept ? PR.practice(concept, n) : [];
+  if (!concept) { // tayyor mashqlarni yana bir bor aralash takrorlash
+    const inter = x.l.steps.filter(s => s.t === 'move' || s.t === 'choice' || s.t === 'stars' || s.t === 'tap');
+    extra = inter.slice().sort(() => Math.random() - .5).map(s => ({ ...s, say: 'Yana bir bor: ' + s.say[0].toLowerCase() + s.say.slice(1), voice: ['Yana bir bor!', s.say] }));
+  }
+  return { concept, steps: [...warm, ...x.l.steps, ...extra.map(s => ({ ...s, practice: true }))] };
+}
+function startLesson(key) {
+  const x = allLessons().find(y => y.key === key);
+  const L = buildLesson(x);
+  let i = 0, totalMiss = 0; const res = {};
+  const run = () => {
+    if (i >= L.steps.length) { if (Object.keys(res).length) PR.grade(S.cs, res, today()); return lessonEnd(x, totalMiss, L.concept); }
+    const st = L.steps[i];
+    const title = st.warm ? 'Eslab olamiz' : st.practice ? x.l.title + ' · mashq' : x.l.title;
+    if (i === 0 && st.warm && !st.voice) { st.voice = ["Avval o'tganlarni eslab olamiz!", st.say]; st.say = "Avval o'tganlarni eslab olamiz! " + st.say; }
+    playStep(st, { mode: 'lesson', title, progress: [i, L.steps.length], onDone: (ok, miss, ms) => {
+      if (INTERACTIVE.includes(st.t)) record(st.concept || PR.LESSON_CONCEPT[x.key] || x.l.id, ok, miss, ms, st.warm ? 'review' : 'learn');
+      if (!st.warm) totalMiss += miss; else (res[st.concept] = res[st.concept] || []).push(ok && !miss);
+      i++; run();
+    }});
+  };
+  backStack.push([home, []]); run();
+}
+function startReview() {
+  const set = PR.reviewSet(S.cs, today(), 8); const res = {}; let i = 0, miss = 0;
+  const run = () => {
+    if (i >= set.length) {
+      PR.grade(S.cs, res, today()); S.xp += 15; save();
+      view().innerHTML = `<div class="app">${top('Takrorlash', true)}${coachHTML('')}<div class="card stopcard"><div class="cele">★</div><h2>Takrorlash tugadi!</h2><p class="small">${miss ? 'Qiynalgan mavzular ertaga yana keladi.' : "Hammasini eslabsan! Bu mavzular endi kamroq keladi."}</p></div><button class="btn" id="hm" type="button">Bosh sahifa</button></div>`;
+      bindCommon(view()); say(miss ? "Barakalla! Qiynalgan joylaringni ertaga yana takrorlaymiz." : "Zo'r! Sen hammasini eslab qolibsan!", 'win');
+      $('#hm').onclick = goHome; return;
+    }
+    const st = set[i];
+    playStep(st, { mode: 'lesson', title: 'Takrorlash · ' + PR.CONCEPT_NAME[st.concept], progress: [i, set.length], onDone: (ok, m, ms) => { miss += m; record(st.concept, ok, m, ms, 'review'); (res[st.concept] = res[st.concept] || []).push(ok && !m); i++; run(); } });
+  };
+  backStack.push([home, []]); run();
+}
+function lessonEnd(x, miss, concept) {
+  const stars = miss <= 1 ? 3 : miss <= 4 ? 2 : 1;
+  S.done[x.key] = Math.max(S.done[x.key] || 0, stars); S.xp += 10 * stars;
+  if (concept) PR.learn(S.cs, concept, today());
+  save();
+  const nx = nextLesson();
+  view().innerHTML = `<div class="app">${top(x.l.title, true)}${coachHTML('')}<div class="card stopcard"><div class="cele">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(3 - stars)}</span></div><h2>Dars tugadi!</h2><p class="small">+${10 * stars} ochko</p></div>
+    <div class="bar">${nx ? '<button class="btn" id="nx" type="button">Keyingi dars</button>' : ''}<button class="btn white" id="hm" type="button">Bosh sahifa</button></div></div>`;
+  bindCommon(view());
+  say(stars === 3 ? `Ajoyib! Sen "${x.l.title}" darsini xatosiz tugatding!` : `Barakalla! "${x.l.title}" darsi tugadi. Xohlasang, uni qayta o'tib uch yulduz olishing mumkin.`, 'win');
+  if (nx) $('#nx').onclick = () => { backStack = [[home, []]]; startLesson(nx.key); };
+  $('#hm').onclick = goHome;
+}
+
+/* ---------- Tanishuv va daraja testi ---------- */
+function welcome() {
+  view().innerHTML = `<div class="app">${top('Aqlli Ot', false)}${coachHTML("Salom! Men Aqlli Otman. Men senga shaxmat o'rgataman. Kim o'rganadi?")}
+    <div class="who"><button id="wKid" type="button">${ICON.kid}Bola</button><button id="wAd" type="button">${ICON.adult}Katta odam</button></div>
+    <p class="note">Bola rejimida hamma narsa ovoz va rasm bilan, xato uchun jazo yo'q.</p></div>`;
+  bindCommon(view()); speak(lastSay = "Salom! Men Aqlli Otman. Men senga shaxmat o'rgataman. Kim o'rganadi?");
+  const pick = m => { S.mode = m; S.help = true; if (m === 'katta') S.reader = true; save(); m === 'bola' ? readQ() : testIntro(); };
+  $('#wKid').onclick = () => pick('bola'); $('#wAd').onclick = () => pick('katta');
+}
+const READQ = "O'qishni bilasanmi? Bilsang, kitobni bos. Bilmasang, quloqni bos. Men senga hammasini ovoz bilan aytib beraman.";
+function readQ() {
+  view().innerHTML = `<div class="app">${top("O'qiysanmi?", true)}${coachHTML(READQ)}
+    <div class="who"><button id="rYes" type="button">${ICON.book}O'qiyman</button><button id="rNo" type="button">${ICON.ear}Eshitaman</button></div>
+    <button class="btn ghost bigspk" id="rAgain" type="button">${ICON.spk} Savolni yana eshitish</button>
+    <p class="note">Ota-onaga: bola hali o'qiy olmasa, "Eshitaman"ni tanlang. Shunda har bir topshiriq va javob varianti ovoz bilan aytiladi, tugmalarda rang va belgilar bo'ladi. Buni keyin ota-ona panelida o'zgartirish mumkin.</p></div>`;
+  bindCommon(view()); lastSay = READQ; S.voice = true; speak(READQ);
+  $('#rAgain').onclick = () => speak(READQ);
+  $('#rYes').onclick = () => { S.reader = true; save(); testIntro(); };
+  $('#rNo').onclick = () => { S.reader = false; S.voice = true; save(); testIntro(); };
+}
+function testIntro() {
+  view().innerHTML = `<div class="app">${top('Keling, tanishamiz', false)}${coachHTML("Avval kichkina o'yin o'ynaymiz. Men qancha bilishingni bilib olaman va darslarni shunga moslayman. Bilmasang ham hechqisi yo'q!")}
+    <div class="card"><b>3–5 daqiqalik o'yin-test</b><p class="small">Donalarni tanish, yurish, urish, qoidalar, mot va taktika. Bilmagan joyda test o'zi to'xtaydi.</p></div>
+    <div class="bar"><button class="btn" id="go" type="button">Boshladik!</button><button class="btn ghost" id="zero" type="button">Hech narsa bilmayman</button></div></div>`;
+  bindCommon(view()); speak(lastSay = "Avval kichkina o'yin o'ynaymiz. Men qancha bilishingni bilib olaman va darslarni shunga moslayman. Bilmasang ham hechqisi yo'q!");
+  $('#go').onclick = runTest;
+  $('#zero').onclick = () => { S.level = 0; S.map = {}; save(); testResult({}, 0); };
+}
+function runTest() {
+  const res = {}; let si = 0, ii = 0, okInStage = 0, wrongInStage = 0, mistakes = 0;
+  const total = C.TEST.length * 2;
+  const next = () => {
+    if (si >= C.TEST.length) return endTest();
+    const stage = C.TEST[si], item = stage.items[ii];
+    playStep(item, { mode: 'test', title: 'O\'yin-test · ' + stage.name, back: false, progress: [si * 2 + ii, total], onDone: ok => {
+      if (ok) okInStage++; else { wrongInStage++; mistakes++; }
+      ii++;
+      if (ii >= stage.items.length) {
+        res[stage.id] = okInStage > 0;
+        if (okInStage === 0) return endTest();
+        si++; ii = 0; okInStage = 0; wrongInStage = 0;
+      }
+      next();
+    }});
+  };
+  const endTest = () => {
+    const passed = C.TEST.filter(t => res[t.id]).length;
+    let lvl = C.LEVEL_BY_PASSED[passed];
+    if (passed === C.TEST.length && mistakes === 0) lvl = 5;
+    S.level = lvl; S.map = res; save(); testResult(res, lvl);
+  };
+  next();
+}
+function testResult(res, lvl) {
+  const L = C.LEVELS[lvl];
+  const m = C.MODULES.find(x => x.id === L.start);
+  view().innerHTML = `<div class="app">${top('Natija', false)}${coachHTML('')}
+    <div class="card result"><div class="acc"><div class="lvl">${lvl}</div><div><b>${esc(L.name)}</b><div class="small">Daraja 0 dan 5 gacha</div></div></div>
+    <ul class="skills">${C.TEST.map(t => `<li><span class="${res[t.id] === true ? 'ok' : res[t.id] === false ? 'no' : 'ok na'}">${res[t.id] === true ? '✓' : res[t.id] === false ? '✗' : '–'}</span>${esc(t.skill)}</li>`).join('')}</ul></div>
+    <div class="card"><b>Sen shu yerdan boshlaysan:</b><p class="small">${esc(m.title)}. Undan oldingi darslar ochiq, xohlasang takrorlashing mumkin.</p></div>
+    <button class="btn" id="go" type="button">O'rganishni boshlash</button></div>`;
+  bindCommon(view());
+  say(lvl === 0 ? "Zo'r! Biz eng boshidan, taxta va donalardan boshlaymiz. Men har qadamda yoningdaman." : `Barakalla! Sen ko'p narsani bilasan. Biz "${m.title}" bo'limidan boshlaymiz.`, 'win');
+  $('#go').onclick = goHome;
+}
+
+/* ---------- Bot bilan o'yin ---------- */
+function playMenu() {
+  view().innerHTML = `<div class="app">${top("O'ynash", true)}${coachHTML("Kim bilan o'ynaysan? Avval Jo'jadan boshla!")}
+    <div class="bots">${C.BOTS.map((b, k) => `<button class="bot" data-k="${k}" type="button"><i style="background:${b.color}">${esc(b.name[0])}</i><b>${esc(b.name)}</b><span>${esc(b.about)}</span></button>`).join('')}</div>
+    <div class="toggle"><div><b>Murabbiy yordami</b><div class="small">Xato qilsang, Aqlli Ot ogohlantiradi va yurishni qaytarishga ruxsat beradi</div></div><button class="sw ${S.help ? 'on' : ''}" id="help" aria-label="Murabbiy yordami" type="button"></button></div></div>`;
+  bindCommon(view()); speak(lastSay = "Kim bilan o'ynaysan? Avval Jo'jadan boshla!");
+  $('#help').onclick = e => { S.help = !S.help; e.currentTarget.classList.toggle('on', S.help); save(); };
+  view().querySelectorAll('.bot').forEach(b => b.onclick = () => show(game, C.BOTS[+b.dataset.k]));
+}
+function game(bot) {
+  const c = new E.Chess();
+  const rec = { bot: bot.id, start: E.START, moves: [], judge: [] };
+  let sel = null, last = [], busy = false, over = false;
+  view().innerHTML = `<div class="app">${top(bot.name + ' bilan o\'yin', true)}${coachHTML(`Sen oq donalar bilan o'ynaysan. Birinchi yurish seniki!`)}
+    <div id="bw"></div><div class="status" id="status"></div>
+    <div class="bar"><button class="btn ghost" id="undo" type="button">Qaytarish</button><button class="btn white" id="resign" type="button">Taslim</button><button class="btn" id="rev" type="button" hidden>Nega? Tahlil</button></div></div>`;
+  bindCommon(view()); speak(lastSay = "Sen oq donalar bilan o'ynaysan. Birinchi yurish seniki!");
+  const d = $('#bw'); const board = Board(d, s => tap(s));
+  const redraw = () => {
+    board.st.piece = chessPiece(c); board.st.sel = sel; board.st.last = last; board.st.chk = checkSq(c);
+    board.st.hints = sel ? c.movesFrom(sel).map(m => E.sqName(m.to)) : [];
+    board.draw();
+  };
+  redraw();
+  const endCheck = () => {
+    let msg = null, res = null;
+    if (c.isMate()) { res = c.turn === 'b' ? 'win' : 'loss'; msg = res === 'win' ? "Mot! Sen yutding! Tabriklayman!" : "Mot. Bu safar " + bot.name + " yutdi. Keling, nega shunday bo'lganini ko'ramiz."; }
+    else if (c.isStalemate()) { res = 'draw'; msg = "Pat! Durang: shohga shax yo'q, lekin yurish ham yo'q."; }
+    else if (c.insufficient() || c.hm >= 100) { res = 'draw'; msg = "Durang: hech kim mot qo'ya olmaydi."; }
+    if (res) finishGame(res, msg);
+    return !!res;
+  };
+  const finishGame = (res, msg) => {
+    if (over) return;
+    over = true; sel = null; redraw();
+    rec.res = res; rec.acc = AN.accuracy(rec.judge);
+    S.games.push({ d: today(), bot: bot.id, res, acc: rec.acc }); S.xp += res === 'win' ? 30 : 10;
+    rec.judge.forEach(j => { const th = AN.themeOf(j); if (j.cls === 'blunder' || j.cls === 'mistake') S.mist.push({ fen: j.fenBefore, th, text: j.text, voice: j.voice }); });
+    S.mist = S.mist.slice(-12); save();
+    say(msg, res === 'win' ? 'win' : '');
+    $('#status').textContent = res === 'win' ? 'G\'alaba!' : res === 'loss' ? 'Mag\'lubiyat' : 'Durang';
+    $('#undo').hidden = true; $('#resign').hidden = true; const rv = $('#rev'); rv.hidden = false; rv.onclick = () => show(review, rec);
+    buzz(res === 'win' ? 'ok' : 'bad');
+  };
+  const botTurn = async () => {
+    busy = true; $('#status').textContent = bot.name + ' o\'ylayapti...';
+    await wait(450);
+    if (over || !document.body.contains(d)) return;
+    const m = AN.botMove(c, bot); if (!m) { busy = false; return endCheck(); }
+    const san = c.san(m); c.make(m); rec.moves.push(san); last = [E.sqName(m.from), E.sqName(m.to)];
+    $('#status').textContent = ''; busy = false; redraw();
+    if (!endCheck() && c.inCheck()) say("Shax! Shohingni qutqar.", 'oops');
+  };
+  const tap = s => {
+    if (busy || over || c.turn !== 'w') return;
+    const p = c.get(s);
+    if (p && p === p.toUpperCase()) { sel = s; buzz(); redraw(); return; }
+    if (!sel) return;
+    const m = c.find(sel, s, 'q');
+    if (!m) { board.shake(s); if (c.inCheck()) say("Shohing shax ostida! Avval uni qutqar.", 'oops'); sel = null; redraw(); return; }
+    const fenBefore = c.fen();
+    const j = AN.judge(c, m); j.fenBefore = fenBefore; j.ply = rec.moves.length;
+    c.make(m); rec.moves.push(j.san); rec.judge.push(j); last = [E.sqName(m.from), E.sqName(m.to)]; sel = null; redraw();
+    if (endCheck()) return;
+    if (S.help && (j.cls === 'blunder' || (j.cls === 'mistake' && S.mode === 'bola'))) {
+      busy = true; say(j.text + " Qaytarib, boshqa yurish qilasanmi?", 'oops', [j.voice, "Qaytarib, boshqa yurish qilasanmi?"]); buzz('bad');
+      const bar = view().querySelector('.bar'); const keep = document.createElement('button');
+      keep.className = 'btn'; keep.textContent = 'Davom etish'; keep.type = 'button'; bar.appendChild(keep);
+      const und = $('#undo'); und.classList.remove('ghost'); und.classList.add('white');
+      const clean = () => { keep.remove(); und.classList.add('ghost'); und.classList.remove('white'); busy = false; };
+      keep.onclick = () => { clean(); say("Mayli, davom etamiz. Endi raqib yuradi."); botTurn(); };
+      und.onclick = () => { c.undo(); rec.moves.pop(); rec.judge.pop(); last = []; clean(); redraw(); say("Yaxshi, yana o'ylab ko'r."); und.onclick = undoPair; };
+      return;
+    }
+    if (j.cls === 'brill' || j.cls === 'great') say(j.text, 'win', [j.voice]);
+    botTurn();
+  };
+  const undoPair = () => {
+    if (busy || over || rec.moves.length < 2) return;
+    c.undo(); c.undo(); rec.moves.splice(-2); rec.judge.pop(); last = []; sel = null; redraw(); say("Ikki yurish orqaga qaytdi.");
+  };
+  $('#undo').onclick = undoPair;
+  $('#resign').onclick = () => { if (!over) finishGame('loss', "Hechqisi yo'q! Har bir o'yin — yangi dars. Keling, tahlil qilamiz."); };
+}
+
+/* ---------- "Nega?" tahlili ---------- */
+function review(rec) {
+  const js = rec.judge;
+  const counts = k => js.filter(j => j.cls === k).length;
+  view().innerHTML = `<div class="app">${top('Nega? Tahlil', true)}
+    <div class="card acc"><div class="v">${rec.acc}%</div><div><b>Aniqlik</b><div class="small">Zo'r: ${counts('brill') + counts('great')} · Xato: ${counts('mistake')} · Qo'pol xato: ${counts('blunder')}</div></div></div>
+    ${coachHTML('Yurishni bos — men nega yaxshi yoki nega xato ekanini tushuntiraman.')}
+    <div id="bw"></div>
+    <div class="bar"><button class="btn white" id="retry" type="button" hidden>Qayta urinish</button><button class="btn" id="drill" type="button">Xatolarim</button></div>
+    <div class="moves" id="mvs">${js.map((j, k) => `<button class="mv" data-k="${k}" type="button"><span class="n">${Math.floor(j.ply / 2) + 1}.</span><span style="flex:1">${S.mode === 'katta' ? esc(j.san) + ' · ' : ''}${esc(AN.NAME[j.piece || 'p'] || '')}</span><span class="lab ${j.cls}">${esc(j.label)}</span></button>`).join('')}</div></div>`;
+  bindCommon(view()); speak(lastSay = 'Yurishni bos — men nega yaxshi yoki nega xato ekanini tushuntiraman.');
+  const board = Board($('#bw'), () => {});
+  let c = new E.Chess(rec.start);
+  board.st.piece = chessPiece(c); board.draw();
+  const pick = k => {
+    const j = js[k]; c = new E.Chess(j.fenBefore);
+    const m = c.legal().find(x => x.from === j.from && x.to === j.to);
+    c.make(m);
+    board.st.piece = chessPiece(c); board.st.last = [E.sqName(j.from), E.sqName(j.to)]; board.st.chk = checkSq(c);
+    board.st.arrows = j.isBest ? [] : [{ from: E.sqName(j.best.from), to: E.sqName(j.best.to), color: 'g' }];
+    board.draw();
+    view().querySelectorAll('.mv').forEach(b => b.classList.toggle('cur', +b.dataset.k === k));
+    const tail = j.isBest || j.cls === 'good' ? '' : 'Yashil strelka — eng yaxshi yurish.';
+    say(j.text + (tail ? ' ' + tail : ''), j.cls === 'blunder' || j.cls === 'mistake' ? 'oops' : 'win', [j.voice, tail]);
+    const rt = $('#retry'); rt.hidden = !(j.cls === 'blunder' || j.cls === 'mistake' || j.cls === 'inacc');
+    rt.onclick = () => show(retryOne, { fen: j.fenBefore, text: j.text, voice: j.voice });
+  };
+  js.forEach((j, k) => { const b = view().querySelector(`[data-k="${k}"]`); const pc = new E.Chess(j.fenBefore).b[j.from]; if (pc) b.querySelector('span:nth-child(2)').textContent = (S.mode === 'katta' ? j.san + ' · ' : '') + cap(AN.NAME[pc.toLowerCase()]) + ' → ' + E.sqName(j.to); });
+  view().querySelector('#mvs').onclick = e => { const b = e.target.closest('.mv'); if (b) pick(+b.dataset.k); };
+  $('#drill').onclick = () => show(mistakesMenu);
+  const firstBad = js.findIndex(j => j.cls === 'blunder' || j.cls === 'mistake');
+  if (firstBad >= 0) setTimeout(() => pick(firstBad), 300);
+}
+const retryHint = p => (p.voice || '').replace(/ ?Yashil strelka[^.]*\./g, '').trim() || "Shoshilma: avval raqibning donalari nimaga hujum qilayotganini qara.";
+function retryOne(p) {
+  playStep({ t: 'move', fen: p.fen, goal: { good: 60 }, say: "Shu pozitsiyada eng yaxshi yurishni top.", win: "Zo'r! Endi bu xatoni takrorlamaysan.", hint: retryHint(p) }, { mode: 'lesson', title: 'Qayta urinib ko\'r', onDone: ok => {
+    if (ok) { S.mist = S.mist.filter(x => x.fen !== p.fen); save(); }
+    goBack();
+  }});
+}
+
+/* ---------- Masalalar va xatolar ---------- */
+function puzzleMenu() {
+  const solved = Object.keys(S.puz.ok).length;
+  view().innerHTML = `<div class="app">${top('Masalalar', true)}${coachHTML(`Har bir masala — kichik jumboq. ${solved} ta masalani yechding!`)}
+    <button class="btn" id="mix" type="button">Aralash masala</button>
+    ${Object.entries(C.THEMES).map(([k, n]) => { const all = C.PUZZLES.filter(p => p.theme === k), ok = all.filter(p => S.puz.ok[p.id]).length; return `<button class="toggle" data-th="${k}" type="button" style="width:100%;text-align:left"><div><b>${esc(n)}</b><div class="small">${ok}/${all.length} yechildi</div></div><span class="lab good">${ok === all.length ? '✓' : 'Boshlash'}</span></button>`; }).join('')}</div>`;
+  bindCommon(view()); speak(lastSay = `Har bir masala — kichik jumboq. ${solved} ta masalani yechding!`);
+  $('#mix').onclick = () => puzzleRun(null);
+  view().querySelectorAll('[data-th]').forEach(b => b.onclick = () => puzzleRun(b.dataset.th));
+}
+function pickPuzzle(theme) {
+  const pool = C.PUZZLES.filter(p => !theme || p.theme === theme);
+  const again = pool.filter(p => S.puz.again.includes(p.id));
+  const mistThemes = S.mist.map(m => m.th).filter(Boolean);
+  const fresh = pool.filter(p => !S.puz.ok[p.id]);
+  const pref = fresh.filter(p => mistThemes.includes(p.theme));
+  const list = again.length ? again : pref.length ? pref : fresh.length ? fresh : pool;
+  return list[Math.floor(Math.random() * list.length)];
+}
+function puzzleRun(theme) {
+  const p = pickPuzzle(theme);
+  const say0 = p.line ? (p.line.at(-1).endsWith('#') ? 'Mot qo\'yish yo\'lini top!' : 'Eng kuchli yurishni top!') : p.goal.mate ? 'Bir yurishda mot qo\'y!' : 'Eng kuchli yurishni top!';
+  backStack.push([puzzleMenu, []]);
+  playStep({ t: 'move', fen: p.fen, goal: p.goal, line: p.line, say: say0 + ' Mavzu: ' + C.THEMES[p.theme] + '.', win: "To'g'ri! Masala yechildi." }, { mode: 'lesson', title: C.THEMES[p.theme], onDone: (ok, miss, ms) => {
+    record(THEME_CONCEPT[p.theme], ok, miss, ms, S.puz.ok[p.id] ? 'review' : 'learn');
+    if (miss === 0) { S.puz.ok[p.id] = 1; S.puz.again = S.puz.again.filter(x => x !== p.id); }
+    else if (!S.puz.again.includes(p.id)) S.puz.again.push(p.id);
+    S.xp += miss === 0 ? 5 : 2; save();
+    backStack.pop(); puzzleRun(theme);
+  }});
+}
+function mistakesMenu() {
+  const n = S.mist.length;
+  view().innerHTML = `<div class="app">${top('Xatolarim', true)}${coachHTML(n ? `O'yinlaringda ${n} ta xato bor. Keling, ularni birga tuzatamiz!` : "Hozircha tuzatiladigan xato yo'q. O'yna — xatolar shu yerga tushadi.")}
+    ${S.mist.map((m, k) => `<button class="toggle" data-k="${k}" type="button" style="width:100%;text-align:left"><div><b>${k + 1}-xato</b><div class="small">${esc(m.text || '')}</div></div><span class="lab mistake">Tuzatish</span></button>`).join('')}
+    ${n ? '' : '<button class="btn" id="pl" type="button">O\'ynash</button>'}</div>`;
+  bindCommon(view()); speak(lastSay = $('#msg').textContent);
+  view().querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const m = S.mist[+b.dataset.k]; show(retryOne, { fen: m.fen, text: m.text }); });
+  const pl = $('#pl'); if (pl) pl.onclick = () => show(playMenu);
+}
+
+/* ---------- Ota-ona paneli ---------- */
+const pinHash = p => hash('aqlli-ot:' + p);
+function pinPad(title, sub, len, onDone, extra = '') {
+  let code = '';
+  view().innerHTML = `<div class="app">${top(title, true)}<div class="card"><b>${esc(sub)}</b><div class="pins" id="pins">${'<i></i>'.repeat(len)}</div><p class="small" id="perr"></p></div>
+    <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map(k => k === '' ? '<span></span>' : `<button type="button" data-k="${k}">${k}</button>`).join('')}</div>${extra}</div>`;
+  bindCommon(view());
+  const dots = () => view().querySelectorAll('#pins i').forEach((d, i) => d.classList.toggle('on', i < code.length));
+  view().querySelector('.pad').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k;
+    if (k === '⌫') code = code.slice(0, -1); else if (code.length < len) code += k;
+    dots(); if (code.length === len) { const c = code; code = ''; setTimeout(() => { dots(); onDone(c, msg => { $('#perr').textContent = msg; }); }, 150); }
+  };
+}
+function parentGate() {
+  if (!S.pin) {
+    pinPad('PIN o\'rnatish', "Ota-ona paneli uchun 4 xonali PIN o'ylab toping", 4, (a) => {
+      pinPad('PIN o\'rnatish', 'PINni yana bir bor kiriting', 4, (b, err) => {
+        if (a !== b) return err("PINlar mos kelmadi. Qaytadan boshlang."), setTimeout(() => render(parentGate, []), 900);
+        S.pin = pinHash(a); save(); backStack.pop(); show(parent);
+      });
+    });
+    return;
+  }
+  pinPad('Ota-ona paneli', 'PINni kiriting', 4, (c, err) => {
+    if (pinHash(c) === S.pin) { backStack.pop(); show(parent); } else { buzz('bad'); err("PIN noto'g'ri."); }
+  }, '<button class="btn ghost" id="forgot" type="button" style="align-self:center">PINni unutdim</button>');
+  $('#forgot').onclick = () => {
+    const a = 12 + Math.floor(Math.random() * 15), b = 6 + Math.floor(Math.random() * 3), r = a * b;
+    pinPad('PINni tiklash', `Kattalar uchun: ${a} × ${b} = ?  (3 xonali javob)`, 3, (c, err) => {
+      if (+c === r) { S.pin = null; save(); render(parentGate, []); } else err("Javob noto'g'ri.");
+    });
+  };
+}
+function parent() {
+  const t = S.time[today()] || 0, tot = Object.values(S.time).reduce((a, b) => a + b, 0);
+  const games = S.games.length, acc = games ? Math.round(S.games.reduce((a, g) => a + (g.acc || 0), 0) / games) : 0;
+  const wins = S.games.filter(g => g.res === 'win').length;
+  view().innerHTML = `<div class="app">${top('Ota-ona paneli', true)}
+    <div class="stats">
+      <div class="stat"><div class="v">${S.level ?? '–'}</div><div class="k">Daraja: ${esc(C.LEVELS[S.level || 0].name)}</div></div>
+      <div class="stat"><div class="v">${Object.keys(S.done).length}/${allLessons().length}</div><div class="k">Darslar</div></div>
+      <div class="stat"><div class="v">${games}</div><div class="k">O'yinlar (${wins} g'alaba)</div></div>
+      <div class="stat"><div class="v">${acc}%</div><div class="k">O'rtacha aniqlik</div></div>
+      <div class="stat"><div class="v">${Object.keys(S.puz.ok).length}</div><div class="k">Yechilgan masalalar</div></div>
+      <div class="stat"><div class="v">${Math.round(t)} daq</div><div class="k">Bugun (jami ${Math.round(tot)} daq)</div></div>
+    </div>
+    <div class="card"><b>Kunlik vaqt chegarasi</b><p class="small">Bola rejimida chegara tugasa, ilova dam olishni taklif qiladi.</p><div class="seg" id="lim">${[0, 15, 30, 45].map(m => `<button data-m="${m}" class="${S.limit === m ? 'on' : ''}" type="button">${m ? m + ' daq' : "Yo'q"}</button>`).join('')}</div></div>
+    <div class="card"><b>Rejim</b><div class="seg" id="mode" style="margin-top:8px"><button data-m="bola" class="${S.mode === 'bola' ? 'on' : ''}" type="button">Bola</button><button data-m="katta" class="${S.mode === 'katta' ? 'on' : ''}" type="button">Katta odam</button></div></div>
+    <div class="toggle"><b>Ovoz</b><button class="sw ${S.voice ? 'on' : ''}" id="voice" type="button" aria-label="Ovoz"></button></div>
+    ${S.mode === 'bola' ? `<div class="toggle"><b>Bola o'qiy olmaydi (hammasi ovoz bilan)</b><button class="sw ${S.reader === false ? 'on' : ''}" id="reader" type="button" aria-label="Eshitib o'rganish"></button></div>` : ''}
+    <div class="bar"><button class="btn" id="stats" type="button">Statistika va xotira</button><button class="btn white" id="ex" type="button">Birga mashq qilish</button></div>
+    <div class="bar"><button class="btn white" id="retest" type="button">Testni qayta topshirish</button><button class="btn ghost" id="reset" type="button">Hammasini o'chirish</button></div>
+    <button class="btn ghost" id="chpin" type="button">PINni o'zgartirish</button></div>`;
+  bindCommon(view());
+  $('#lim').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.limit = +b.dataset.m; save(); render(parent, []); };
+  $('#mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.m; save(); render(parent, []); };
+  $('#voice').onclick = e => { S.voice = !S.voice; e.currentTarget.classList.toggle('on', S.voice); save(); };
+  const rd = $('#reader'); if (rd) rd.onclick = e => { S.reader = S.reader === false; if (S.reader === false) { S.voice = true; $('#voice').classList.add('on'); } e.currentTarget.classList.toggle('on', S.reader === false); save(); };
+  $('#retest').onclick = () => { backStack = []; testIntro(); };
+  $('#stats').onclick = () => show(statsPage);
+  $('#chpin').onclick = () => { S.pin = null; save(); backStack.pop(); show(parentGate); };
+  $('#ex').onclick = () => show(exercisesPage);
+  $('#reset').onclick = e => {
+    const b = e.currentTarget;
+    if (b.dataset.sure) { S = fresh(); save(); backStack = []; welcome(); return; }
+    b.dataset.sure = 1; b.textContent = 'Ishonchingiz komilmi? Yana bosing';
+  };
+}
+
+/* ---------- Statistika sahifasi ---------- */
+function analyze() {
+  const rows = Object.entries(S.st).map(([k, c]) => ({ k, name: cname(k), a: c.a, first: c.a ? c.f / c.a : null, avg: c.a ? c.t / c.a / 1000 : 0, r: c.r, recall: c.r ? c.rk / c.r : null, miss: c.m }));
+  const fast = rows.filter(x => x.a >= 4 && x.first >= .8 && !(x.r >= 3 && x.recall < .6)).sort((a, b) => b.first - a.first || a.avg - b.avg);
+  const hard = rows.filter(x => (x.a >= 3 && x.first < .6) || (x.r >= 3 && x.recall < .6)).sort((a, b) => (a.first ?? 1) - (b.first ?? 1));
+  const R = rows.reduce((s, x) => s + x.r, 0), RK = Object.values(S.st).reduce((s, c) => s + c.rk, 0);
+  const forget = rows.filter(x => x.first >= .8 && x.r >= 3 && x.recall < .6);
+  return { rows, fast, hard, forget, recall: R ? RK / R : null, reviews: R };
+}
+const pct = v => v == null ? '–' : Math.round(v * 100) + '%';
+function statsPage() {
+  const A = analyze();
+  const days = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); days.push({ k, wd: ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'][d.getDay()], a: (S.days[k] || {}).a || 0, m: Math.round(S.time[k] || 0) }); }
+  const mx = Math.max(1, ...days.map(d => d.a));
+  const memo = A.recall == null || A.reviews < 5 ? { t: "Ma'lumot yig'ilmoqda", d: `Xotirani baholash uchun kamida 5 ta takrorlash mashqi kerak (hozir ${A.reviews} ta). Takrorlash bo'limi va darslar boshidagi "Eslab olamiz" mashqlari hisobga olinadi.` }
+    : A.recall >= .8 ? { t: 'Yaxshi eslab qoladi', d: "O'tilgan mavzularni bir necha kundan keyin ham to'g'ri bajaryapti." }
+    : A.recall >= .6 ? { t: "O'rtacha", d: "Ba'zi mavzular unutilyapti. Qisqa va tez-tez takrorlash yordam beradi." }
+    : { t: 'Tez unutyapti', d: "Mavzular bir necha kundan keyin esdan chiqyapti. Har kuni 10 daqiqa takrorlash va quyidagi mashqlarni sinab ko'ring." };
+  const list = (arr, f) => arr.length ? arr.slice(0, 5).map(f).join('') : '<p class="small">Hozircha yo\'q.</p>';
+  view().innerHTML = `<div class="app">${top('Statistika', true)}
+    <div class="card"><b>Oxirgi 7 kun</b><div class="week">${days.map(d => `<div class="wd"><div class="col"><i style="height:${Math.round(100 * d.a / mx)}%"></i></div><span>${d.wd}</span><small>${d.a}</small></div>`).join('')}</div><p class="small">Ustun — bajarilgan mashqlar soni.</p></div>
+    <div class="card"><b>Xotira: ${A.recall == null || A.reviews < 5 ? '–' : pct(A.recall)}</b> · ${esc(memo.t)}<p class="small">${esc(memo.d)}</p>${A.forget.length ? `<p class="small"><b>Tez o'rganadi, lekin unutyapti:</b> ${A.forget.map(x => esc(x.name)).join(', ')}.</p>` : ''}</div>
+    <div class="card"><b>Tez o'zlashtirgan mavzular</b>${list(A.fast, x => `<div class="srow"><span>${esc(x.name)}</span><span class="lab good">${pct(x.first)} birinchi urinishda</span></div>`)}</div>
+    <div class="card"><b>Qiynalayotgan mavzular</b>${list(A.hard, x => `<div class="srow"><span>${esc(x.name)}</span><span class="lab mistake">${x.first != null && x.a >= 3 ? pct(x.first) + ' birinchi urinishda' : 'eslash ' + pct(x.recall)}</span></div>`)}</div>
+    <div class="card"><b>Barcha mavzular</b><div class="stab">${A.rows.length ? `<div class="srow h"><span>Mavzu</span><span>Birinchi urinish</span><span>Eslash</span><span>O'rt. vaqt</span></div>` + A.rows.map(x => `<div class="srow"><span>${esc(x.name)}</span><span>${pct(x.first)}</span><span>${pct(x.recall)}</span><span>${x.a ? Math.round(x.avg) + ' s' : '–'}</span></div>`).join('') : '<p class="small">Hali mashq bajarilmagan.</p>'}</div>
+    <p class="small">"Birinchi urinish" — mashqni xatosiz bajarish ulushi. "Eslash" — bir necha kundan keyingi takrorlashda to'g'ri javoblar ulushi. Bu ko'rsatkichlar faqat shaxmat mashqlariga tegishli, bolaning umumiy xotirasini o'lchamaydi.</p></div>
+    <button class="btn" id="ex" type="button">Birga mashq qilish</button></div>`;
+  bindCommon(view()); $('#ex').onclick = () => show(exercisesPage);
+}
+function exercisesPage() {
+  const A = analyze();
+  const weak = A.hard[0] ? A.hard[0].name : (A.rows[0] ? A.rows[0].name : 'ot');
+  const lowMem = A.recall != null && A.reviews >= 5 && A.recall < .75;
+  const EX = [
+    { id: 'teach', t: "\"Menga o'rgat\"", tag: A.hard.length ? 'Tavsiya: ' + weak : '', how: [`Bolaga ayting: "Men ${weak.toLowerCase()} mavzusini bilmayman, menga o'rgatib ber."`, "Haqiqiy taxtada (yoki ilovada) u ko'rsatsin va tushuntirsin. Siz faqat tinglang va \"nega?\" deb so'rang.", "Xatoni tuzatmang — \"qanday bilding?\" deb so'rang. 5–10 daqiqa yetarli."], why: "4–5 yoshli bolalar yechimni onasiga tushuntirganda, o'ziga tushuntirgan yoki shunchaki takrorlagan bolalarga qaraganda bilimni yangi masalalarga yaxshiroq ko'chirgan.", src: 'Rittle-Johnson, Saylor, Swygert (2008), randomlashgan tajriba' },
+    { id: 'recall', t: 'Taxtasiz eslash', tag: lowMem ? 'Tavsiya: xotira' : '', how: ["Darsdan bir kun keyin, taxtasiz, oddiy vaziyatda so'rang: \"Ot qanday sakraydi? Qo'ling bilan ko'rsat.\"", "Bola qiynalsa, to'liq javob bermang — kichik ishora bering: \"L harfini eslaysanmi?\"", "Javobdan keyin to'g'risini albatta ayting yoki ko'rsating."], why: "Eslab ko'rish (o'zini tekshirish) qayta o'qishdan ko'ra yaxshiroq eslab qolishga yordam beradi; bu ta'sir boshlang'ich sinf bolalarida ham kuchli chiqqan. Maktabgacha yoshdagilarda esa ishora va javobni tekshirib berish muhim ekan.", src: 'Karpicke, Blunt, Smith (2016); Kliegl va boshq. (2018)' },
+    { id: 'space', t: 'Kam-kamdan, har kuni', tag: lowMem ? 'Tavsiya: xotira' : '', how: ["Haftada bir marta 1 soat o'rniga har kuni 10–15 daqiqa shug'ullaning.", "Ilovadagi \"Takrorlash\" bo'limini har kuni bir marta oching — u eski mavzularni kerakli kunda o'zi qaytaradi.", "Ota-ona panelida kunlik vaqt chegarasini 15 yoki 30 daqiqaga qo'ying."], why: "Yuzlab tajribalarni birlashtirgan meta-tahlil o'rganishni vaqt bo'yicha taqsimlash bir martada ko'p o'rganishdan ko'ra uzoqroq eslab qolishga olib kelishini ko'rsatgan.", src: 'Cepeda va boshq. (2006), meta-tahlil' },
+    { id: 'photo', t: '5 soniyalik rasm', tag: '', how: ["Haqiqiy taxtaga darsdagi pozitsiyadan 2–4 dona qo'ying (masalan, mot pozitsiyasi).", "Bola 5 soniya qarasin, keyin taxtani yoping yoki donalarni oling.", "Bola donalarni xotiradan joyiga qo'ysin. Asta-sekin donalar sonini oshiring. Tasodifiy emas, ma'noli pozitsiyalar oling."], why: "Shaxmatchilar ma'noli pozitsiyani qisqa ko'rib eslab qoladi, chunki tanish naqshlarni bir butun bo'lak sifatida taniydi; tasodifiy joylashuvda bu ustunlik deyarli yo'qoladi. Shuning uchun mashq bilim bilan birga o'sadi.", src: 'Chase va Simon (1973); de Groot tajribalari' },
+    { id: 'guided', t: "Birga o'ynash: savol bering, javobni aytmang", tag: '', how: ["Bola bilan o'ynayotganda yurishni o'zingiz ko'rsatmang.", "Savol bering: \"Sening qaysi donang xavf ostida?\", \"Shax bera olasanmi?\"", "Qarorni bolaning o'zi qilsin; kerak bo'lsa, tanlovni ikkitaga qisqartiring."], why: "\"Yo'naltirilgan o'yin\" — bola o'zi faol bo'ladi, katta odam esa maqsad sari yo'naltirib turadi. Tadqiqotlarga ko'ra, bolalar passiv tinglagandan ko'ra shunday faol o'rganganda yaxshiroq o'rganadi.", src: 'Weisberg, Hirsh-Pasek va boshq. (2016)' },
+    { id: 'praise', t: "Mehnatini maqtang", tag: '', how: ["\"Sen aqllisan\" o'rniga \"Yaxshi o'ylading\", \"Ko'p urinding, uddalading\" deng.", "Xato qilganda: \"Bu yerdan nimani o'rgandik?\" deb so'rang.", "Yutqazganda tahlilni birga ko'ring — \"Nega? Tahlil\" tugmasi."], why: "Klassik tajribada aqlni maqtash bolalarning qiyin vazifadan qochishiga olib kelgan. Lekin keyingi katta takroriy tadqiqotlar bu natijani tasdiqlamagan — dalil aralash. Shunga qaramay, harakatni maqtash zararli emas.", src: 'Mueller va Dweck (1998); Li va Bates (2019)' },
+  ];
+  const ord = EX.slice().sort((a, b) => !!b.tag - !!a.tag);
+  view().innerHTML = `<div class="app">${top('Birga mashq qilish', true)}
+    <div class="card"><p class="small" style="margin:0">Bu mashqlar tadqiqotlarda sinalgan o'rganish usullariga asoslangan. Ular shaxmatni yaxshiroq o'rganish va eslab qolishga yordam beradi. Shaxmat bolaning umumiy aqliy qobiliyatlarini oshirishi haqidagi dalillar esa kuchsiz: tadqiqotlar o'rtacha ta'sir topgan, lekin ularning ko'pchiligi zaif loyihalangan (Sala va Gobet, 2016).</p></div>
+    ${ord.map(e => `<div class="card ex"><div class="exh"><b>${esc(e.t)}</b>${e.tag ? `<span class="lab good">${esc(e.tag)}</span>` : ''}</div><ol>${e.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol><details><summary>Nega ishlaydi?</summary><p class="small">${esc(e.why)}</p><p class="small"><i>${esc(e.src)}</i></p></details></div>`).join('')}</div>`;
+  bindCommon(view());
+}
+
+/* ---------- Vaqt va chegara ---------- */
+setInterval(() => { if (document.visibilityState === 'visible' && S.mode) { const d = today(); S.time[d] = (S.time[d] || 0) + .5; save(); checkLimit(); } }, 30000);
+let limitShown = false;
+function checkLimit() {
+  if (limitShown || S.mode !== 'bola' || !S.limit || (S.time[today()] || 0) < S.limit) return;
+  limitShown = true;
+  view().innerHTML = `<div class="app">${top('Aqlli Ot', false)}${coachHTML('')}<div class="card stopcard"><div class="big">☾</div><h2>Bugun yetarli!</h2><p class="small">Bugun ko'p o'rganding. Ko'zlaringga dam ber, ertaga davom etamiz!</p></div><button class="btn white" id="pg" type="button">Ota-ona</button></div>`;
+  bindCommon(view()); say("Bugun ko'p o'rganding! Ko'zlaringga dam ber, ertaga davom etamiz.", 'win');
+  $('#pg').onclick = () => { backStack = [[home, []]]; show(parentGate); };
+}
+
+/* ---------- Boshlash ---------- */
+cloudLoad(() => {
+  if (!S.mode) welcome();
+  else if (S.level == null) testIntro();
+  else goHome();
+});
+}
+</script>
+</body>
+</html>
