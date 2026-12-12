@@ -1,0 +1,58 @@
+name: Sayt va ovoz
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # Actions sahifasida "Run workflow" tugmasi
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sayt
+  cancel-in-progress: false
+
+jobs:
+  tayyorlash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ffmpeg
+        run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Ovozlarni yaratish (faqat yetishmaganlari)
+        env:
+          AISHA_API_KEY: ${{ secrets.AISHA_API_KEY }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          OVOZ_IXTIYORIY: "1"
+        run: python3 ovoz_yaratish.py
+
+      - name: Ovozlarni repozitoriyaga saqlash
+        if: always()
+        run: |
+          git config user.name "aqlli-ot-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add audio 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Yangi ovoz yo'q."; else git commit -m "Ovoz fayllari qo'shildi" && git push; fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        if: always()
+        with:
+          path: .
+
+  joylash:
+    needs: tayyorlash
+    if: always()
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
