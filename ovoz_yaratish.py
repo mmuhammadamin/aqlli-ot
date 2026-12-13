@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Aqlli Ot — ilova gaplarini ovoz fayllariga aylantiradi (audio/<id>.mp3).
 
-Kalit muhit o'zgaruvchisidan olinadi (hech qachon faylga yozilmaydi):
+Ovoz manbai (birinchi topilgani ishlatiladi):
+  OVOZ_XIZMAT=gapiring                  — Gapiring (bepul, ochiq model, kalit kerak emas) [standart]
   AISHA_API_KEY                         — Aisha AI (Gulnoza ovozi)
-  yoki AZURE_SPEECH_KEY + AZURE_SPEECH_REGION — Microsoft Azure (Madina ovozi)
+  AZURE_SPEECH_KEY + AZURE_SPEECH_REGION — Microsoft Azure (Madina ovozi)
+Kalitlar faqat muhit o'zgaruvchisidan olinadi, hech qachon faylga yozilmaydi.
+
+Gapiring: "Gapiring by Gapi, an adaptation of Kyutai Pocket TTS" — model CC BY 4.0, kod MIT.
 
 Xususiyatlari:
   * Avval yaratilgan fayllarni o'tkazib yuboradi — istalgan vaqtda qayta ishga tushirsa bo'ladi.
@@ -47,7 +51,7 @@ def to_mp3(raw, ext):
 
 
 def aisha_tts(text):
-    body = urllib.parse.urlencode({'transcript': text, 'language': 'uz', 'model': 'Gulnoza', 'mood': 'Cheerful', 'speed': '0.9'}).encode()
+    body = urllib.parse.urlencode({'transcript': text, 'language': 'uz', 'model': 'Gulnoza', 'mood': 'Cheerful', 'speed': os.environ.get('OVOZ_TEZLIK', '1.0')}).encode()
     try:
         st, res = http(AISHA_BASE + '/api/v1/tts/post/', body, {'X-Api-Key': AISHA, 'Accept-Language': 'uz', 'Content-Type': 'application/x-www-form-urlencoded'}, 'POST')
     except urllib.error.HTTPError as e:
@@ -67,6 +71,20 @@ def aisha_tts(text):
     except urllib.error.HTTPError:
         _, raw = http(url)
     return to_mp3(raw, os.path.splitext(urllib.parse.urlparse(url).path)[1].lstrip('.').lower() or 'wav')
+
+
+_GAP = None
+def gapiring_tts(text):
+    """Bepul ochiq model (CPU). Birinchi chaqiriqda model Hugging Face'dan bir marta yuklanadi."""
+    global _GAP
+    if _GAP is None:
+        from gapiring import Gapiring
+        _GAP = Gapiring(os.environ.get('GAPIRING_MODEL', 'large'), threads=int(os.environ.get('GAPIRING_THREADS', os.cpu_count() or 2)))
+    with tempfile.TemporaryDirectory() as d:
+        wav = os.path.join(d, 'o.wav')
+        kw = {'pace': 'slow'} if os.environ.get('GAPIRING_PACE', 'slow') == 'slow' else {}
+        _GAP.save(wav, text, voice=os.environ.get('GAPIRING_VOICE', 'f1'), role='assistant', manner=os.environ.get('GAPIRING_MANNER', 'warm'), seed=0, **kw)
+        return to_mp3(open(wav, 'rb').read(), 'wav')
 
 
 def azure_tts(text):
@@ -89,7 +107,10 @@ def azure_tts(text):
 
 
 def main():
-    if AISHA:
+    xizmat = os.environ.get('OVOZ_XIZMAT', '').strip().lower()
+    if xizmat == 'gapiring' or (not xizmat and not AISHA and not (AZ_KEY and AZ_REGION)):
+        tts, name = gapiring_tts, 'Gapiring (bepul ochiq model, f1 ovozi)'
+    elif AISHA:
         tts, name = aisha_tts, 'Aisha AI (Gulnoza)'
     elif AZ_KEY and AZ_REGION:
         tts, name = azure_tts, 'Azure (Madina)'
@@ -102,11 +123,21 @@ def main():
     items = json.load(open(LIST, encoding='utf8'))
     os.makedirs(OUT, exist_ok=True)
     todo = [x for x in items if not os.path.exists(os.path.join(OUT, x['id'] + '.mp3'))]
+    # Parallel ishlash: OVOZ_QISMLAR ta bo'lak, bu jarayon OVOZ_QISM-raqamlisini oladi
+    n, k = int(os.environ.get('OVOZ_QISMLAR', '1')), int(os.environ.get('OVOZ_QISM', '0'))
+    if n > 1:
+        mine = {x['id'] for i, x in enumerate(items) if i % n == k}   # doimiy taqsimot: ro'yxatdagi o'rni bo'yicha
+        todo = [x for x in todo if x['id'] in mine]
+        print('Bo\'lak %d/%d' % (k + 1, n), flush=True)
+    deadline = time.time() + float(os.environ.get('OVOZ_VAQT', '0')) * 60 if os.environ.get('OVOZ_VAQT') else None
     chars = sum(len(x['matn']) for x in todo)
     print('Xizmat: %s | jami gap: %d | qolgani: %d (%d belgi)' % (name, len(items), len(todo), chars), flush=True)
     done = 0
     try:
         for k, x in enumerate(todo, 1):
+            if deadline and time.time() > deadline:
+                print('\nVaqt chegarasi: tayyorlari saqlanadi, qolgani keyingi safar davom etadi.', flush=True)
+                break
             for attempt in range(5):
                 try:
                     mp3 = tts(x['matn'])
@@ -127,10 +158,10 @@ def main():
                 print('  %d/%d tayyor' % (k, len(todo)), flush=True)
     except LimitReached as e:
         print('\nTO\'XTADI: ' + str(e), flush=True)
-    left = sum(1 for x in items if not os.path.exists(os.path.join(OUT, x['id'] + '.mp3')))
+    left = sum(1 for x in todo if not os.path.exists(os.path.join(OUT, x['id'] + '.mp3')))
     print('\nBu safar yaratildi: %d. Ovozsiz qolgan gaplar: %d.' % (done, left))
     if left:
-        print("Balansni to'ldirib (yoki keyingi oy) qayta ishga tushiring — tayyorlari qayta yaratilmaydi.")
+        print("Qolganlari keyingi ishga tushirishda davom etadi — tayyorlari qayta yaratilmaydi.")
     else:
         print('HAMMA GAPLAR OVOZLI. ✔')
 

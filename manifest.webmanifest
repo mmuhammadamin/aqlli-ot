@@ -1,0 +1,22 @@
+{
+ "name": "Aqlli Ot",
+ "short_name": "Aqlli Ot",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#1f6b52",
+ "theme_color": "#1f6b52",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
