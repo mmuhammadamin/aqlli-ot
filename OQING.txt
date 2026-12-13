@@ -1,0 +1,88 @@
+AQLLI OT — BOTGA JOYLASH VA OVOZ (qadamma-qadam)
+================================================
+
+Papkadagi fayllar:
+  index.html           — butun ilova
+  ovoz_matnlari.json   — ilova aytadigan BARCHA gaplar ro'yxati (864 ta, ~43 000 belgi)
+  ovoz_yaratish.py     — shu gaplarni ovozga aylantiruvchi skript
+  ovoz.yml             — GitHub uchun avtomatik jarayon (ovoz yaratadi + saytni joylaydi)
+
+Hammasi brauzerda qilinadi. Kompyuterga hech narsa o'rnatish shart emas.
+API kalitni HECH KIMGA (chatga ham) yubormang — u faqat GitHub "Secrets" ichiga yoziladi.
+
+
+1-QADAM. GitHub hisobi va repozitoriy
+-------------------------------------
+1. github.com da ro'yxatdan o'ting (bepul).
+2. O'ng yuqorida "+" → "New repository".
+   Repository name: aqlli-ot      "Public" ni tanlang      → "Create repository".
+3. Ochilgan sahifada "uploading an existing file" havolasini bosing.
+4. Shu papkadagi index.html, ovoz_matnlari.json, ovoz_yaratish.py fayllarini
+   sudrab tashlang → pastda "Commit changes".
+
+
+2-QADAM. Avtomatik jarayon faylini qo'shish
+-------------------------------------------
+1. Repozitoriyda "Add file" → "Create new file".
+2. Fayl nomi joyiga aynan shuni yozing:   .github/workflows/ovoz.yml
+   (har "/" belgisidan keyin papka o'zi paydo bo'ladi)
+3. Shu papkadagi ovoz.yml faylini Bloknot (Notepad) yoki TextEdit bilan oching,
+   hammasini nusxalab, GitHub'dagi katta oynaga joylang → "Commit changes".
+
+
+3-QADAM. Saytni yoqish (GitHub Pages)
+-------------------------------------
+1. Repozitoriyda "Settings" → chap menyuda "Pages".
+2. "Build and deployment" → Source: "GitHub Actions" ni tanlang.
+3. Yuqoridagi "Actions" bo'limiga o'ting → chapda "Sayt va ovoz" → o'ngda "Run workflow"
+   → yashil "Run workflow" tugmasi.
+4. 1–3 daqiqadan keyin yashil belgi chiqadi. Sayt manzili:
+      https://<github-loginingiz>.github.io/aqlli-ot/
+   Uni telefonda ochib tekshiring (hozircha ovozsiz — bu normal).
+
+
+4-QADAM. Telegram bot
+---------------------
+1. Telegram'da @BotFather ga yozing: /newbot
+2. Bot nomi: Aqlli Ot
+   Manzili (oxiri "bot" bilan tugashi shart): masalan AqlliOtBot yoki AqlliOt_uz_bot
+3. @BotFather → /mybots → botingiz → "Bot Settings" → "Menu Button"
+   → 3-qadamdagi sayt manzilini yuboring → tugma nomi: O'rganish
+4. Xohlasangiz: "Bot Settings" → "Configure Mini App" → "Enable Mini App" → shu manzil.
+   Shunda bot profilida "Open App" tugmasi ham chiqadi.
+5. Botni oching → pastdagi "O'rganish" tugmasi → ilova Telegram ichida ochiladi.
+
+
+5-QADAM. Ovoz (bir marta)
+-------------------------
+Ikki yo'ldan BIRINI tanlang:
+
+ A) Aisha AI — o'zbek tili uchun yaratilgan, ovozi tabiiyroq (Gulnoza).
+    Narxi saytida: 1 belgi = 1 so'm. Butun ilova ~43 000 belgi ≈ 43 000 so'm, BIR MARTA.
+    1. space.aisha.group da ro'yxatdan o'ting, balansni to'ldiring.
+    2. "API keys" bo'limida yangi kalit yarating, nusxalang.
+    3. GitHub repozitoriy → Settings → "Secrets and variables" → "Actions"
+       → "New repository secret".  Name: AISHA_API_KEY   Secret: (kalit) → "Add secret".
+
+ B) Microsoft Azure — bepul (oyiga 500 000 belgigacha), ovozi: Madina.
+    Ro'yxatdan o'tishda bank kartasi so'raladi (tekshirish uchun).
+    1. portal.azure.com → "Create a resource" → "Speech" → Pricing tier: "Free F0".
+    2. Yaratilgan resurs → "Keys and Endpoint": KEY 1 va Location/Region ni oling.
+    3. GitHub'da ikkita secret qo'shing:
+         AZURE_SPEECH_KEY    = KEY 1
+         AZURE_SPEECH_REGION = region (masalan: westeurope)
+
+Keyin: Actions → "Sayt va ovoz" → "Run workflow".
+Jarayon 30–60 daqiqa davom etishi mumkin. Tugagach "tayyorlash" qadamini ochib,
+jurnalda "HAMMA GAPLAR OVOZLI. ✔" yozuvini tekshiring.
+Balans tugab qolsa, tayyor ovozlar saqlanadi — to'ldirib, yana "Run workflow" bosing,
+faqat qolganlari yaratiladi.
+
+
+ILOVANI YANGILASH
+-----------------
+Yangi index.html va ovoz_matnlari.json olganingizda: repozitoriyda "Add file" → "Upload files"
+→ ikkalasini tashlang → "Commit changes". Sayt o'zi yangilanadi va faqat YANGI gaplar
+ovozga aylantiriladi (eskilari uchun qayta pul to'lanmaydi).
+
+Progress har bir foydalanuvchining Telegram hisobida saqlanadi. Server kerak emas.

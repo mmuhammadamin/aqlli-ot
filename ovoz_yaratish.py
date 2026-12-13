@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """Aqlli Ot — ilova gaplarini ovoz fayllariga aylantiradi (audio/<id>.mp3).
 
-Ovoz manbai (birinchi topilgani ishlatiladi):
-  OVOZ_XIZMAT=gapiring                  — Gapiring (bepul, ochiq model, kalit kerak emas) [standart]
+Kalit muhit o'zgaruvchisidan olinadi (hech qachon faylga yozilmaydi):
   AISHA_API_KEY                         — Aisha AI (Gulnoza ovozi)
-  AZURE_SPEECH_KEY + AZURE_SPEECH_REGION — Microsoft Azure (Madina ovozi)
-Kalitlar faqat muhit o'zgaruvchisidan olinadi, hech qachon faylga yozilmaydi.
-
-Gapiring: "Gapiring by Gapi, an adaptation of Kyutai Pocket TTS" — model CC BY 4.0, kod MIT.
+  yoki AZURE_SPEECH_KEY + AZURE_SPEECH_REGION — Microsoft Azure (Madina ovozi)
 
 Xususiyatlari:
   * Avval yaratilgan fayllarni o'tkazib yuboradi — istalgan vaqtda qayta ishga tushirsa bo'ladi.
@@ -51,7 +47,7 @@ def to_mp3(raw, ext):
 
 
 def aisha_tts(text):
-    body = urllib.parse.urlencode({'transcript': text, 'language': 'uz', 'model': 'Gulnoza', 'mood': 'Cheerful', 'speed': os.environ.get('OVOZ_TEZLIK', '1.0')}).encode()
+    body = urllib.parse.urlencode({'transcript': text, 'language': 'uz', 'model': 'Gulnoza', 'mood': 'Cheerful', 'speed': '0.9'}).encode()
     try:
         st, res = http(AISHA_BASE + '/api/v1/tts/post/', body, {'X-Api-Key': AISHA, 'Accept-Language': 'uz', 'Content-Type': 'application/x-www-form-urlencoded'}, 'POST')
     except urllib.error.HTTPError as e:
@@ -71,20 +67,6 @@ def aisha_tts(text):
     except urllib.error.HTTPError:
         _, raw = http(url)
     return to_mp3(raw, os.path.splitext(urllib.parse.urlparse(url).path)[1].lstrip('.').lower() or 'wav')
-
-
-_GAP = None
-def gapiring_tts(text):
-    """Bepul ochiq model (CPU). Birinchi chaqiriqda model Hugging Face'dan bir marta yuklanadi."""
-    global _GAP
-    if _GAP is None:
-        from gapiring import Gapiring
-        _GAP = Gapiring(os.environ.get('GAPIRING_MODEL', 'large'), threads=int(os.environ.get('GAPIRING_THREADS', os.cpu_count() or 2)))
-    with tempfile.TemporaryDirectory() as d:
-        wav = os.path.join(d, 'o.wav')
-        kw = {'pace': 'slow'} if os.environ.get('GAPIRING_PACE', 'slow') == 'slow' else {}
-        _GAP.save(wav, text, voice=os.environ.get('GAPIRING_VOICE', 'f1'), role='assistant', manner=os.environ.get('GAPIRING_MANNER', 'warm'), seed=0, **kw)
-        return to_mp3(open(wav, 'rb').read(), 'wav')
 
 
 def azure_tts(text):
@@ -107,10 +89,7 @@ def azure_tts(text):
 
 
 def main():
-    xizmat = os.environ.get('OVOZ_XIZMAT', '').strip().lower()
-    if xizmat == 'gapiring' or (not xizmat and not AISHA and not (AZ_KEY and AZ_REGION)):
-        tts, name = gapiring_tts, 'Gapiring (bepul ochiq model, f1 ovozi)'
-    elif AISHA:
+    if AISHA:
         tts, name = aisha_tts, 'Aisha AI (Gulnoza)'
     elif AZ_KEY and AZ_REGION:
         tts, name = azure_tts, 'Azure (Madina)'
