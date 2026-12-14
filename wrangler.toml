@@ -1,0 +1,14 @@
+# Aqlli Ot online serveri (Cloudflare Worker). database_id va manzillarni GitHub Actions o'zi to'ldiradi.
+name = "aqlli-ot-api"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aqlli-ot"
+database_id = "__D1_ID__"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/5 * * * *"]

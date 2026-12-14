@@ -1,0 +1,39 @@
+AQLLI OT — ONLINE O'YINNI YOQISH (bir marta sozlanadi)
+=====================================================
+
+Bu papkadagi hamma narsani GitHub'ga yuklaysiz. Keyin 3 ta maxfiy kalit qo'shasiz.
+Kalitlarni hech kimga (chatga ham) yubormang — faqat GitHub "Secrets" ga yoziladi.
+
+1. Cloudflare hisobi (bepul)
+   - dash.cloudflare.com da ro'yxatdan o'ting.
+   - Chap menyuda "Workers & Pages" ni bir marta oching. Subdomen so'ralsa, masalan "aqlliot" deb yozing.
+
+2. Cloudflare API token
+   - O'ng yuqorida profil → "My Profile" → "API Tokens" → "Create Token".
+   - "Edit Cloudflare Workers" shablonida "Use template".
+   - Permissions ro'yxatiga qator qo'shing: Account → D1 → Edit.
+   - Account Resources: o'z hisobingiz. → "Continue to summary" → "Create Token" → nusxalang.
+   - Account ID: "Workers & Pages" sahifasining o'ng tomonida "Account ID" (nusxalang).
+
+3. Bot tokeni
+   - @BotFather → /mybots → @AqlliOtBot → "API Token" → nusxalang.
+
+4. GitHub Secrets
+   - github.com/mmuhammadamin/aqlli-ot → Settings → Secrets and variables → Actions → "New repository secret".
+   - Uchta secret:  CLOUDFLARE_API_TOKEN,  CLOUDFLARE_ACCOUNT_ID,  BOT_TOKEN
+
+5. Fayllarni yuklash
+   - github.com/mmuhammadamin/aqlli-ot/upload/main sahifasiga shu papkaning ICHIDAGI hamma narsani
+     (index.html, ovoz_matnlari.json, server papkasi, .github papkasi) sudrab tashlang → "Commit changes".
+
+6. Tekshirish
+   - Actions → "Online server" yashil bo'lishi kerak (2–3 daqiqa).
+   - Keyin "Sayt va ovoz" o'zi qayta ishga tushadi.
+   - Telegram'da ilovani qayta oching → bosh sahifada "Online" tugmasi chiqadi.
+   - Ota-ona paneli → "Online o'yin" ni yoqing.
+
+Xavfsizlik:
+   - Raqib faqat nik, rasm va darajani ko'radi. Ism-familiya serverga yuborilmaydi.
+   - Bolalar bir-biriga yozolmaydi: bot faqat tayyor tugmalar (Tasdiqlash / Boshqa vaqt / Rad etish) yuboradi.
+   - Takliflar va eslatmalar profil ochilgan Telegram hisobiga (ota-onaga) keladi.
+   - Har bir uchrashuvda "⋯" orqali o'yinchini bloklash mumkin.

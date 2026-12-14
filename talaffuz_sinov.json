@@ -1,0 +1,73 @@
+{
+ "_izoh": "Har bir so'z uchun variantlar tinglanadi: audio/sinov/ sahifasida. {} o'rniga variant qo'yiladi.",
+ "farzin": {
+  "gap": "Farzin eng kuchli dona. {} har tomonga yuradi.",
+  "variantlar": [
+   "farzin",
+   "farziyn",
+   "far zin",
+   "farzinn",
+   "farzín"
+  ]
+ },
+ "rux": {
+  "gap": "{} to'g'ri chiziq bo'ylab yuradi.",
+  "variantlar": [
+   "Rux",
+   "Ruxx",
+   "Ruux",
+   "Rukh"
+  ]
+ },
+ "shax": {
+  "gap": "Bu {}! Shohingni qutqar.",
+  "variantlar": [
+   "shax",
+   "shaxx",
+   "shaax",
+   "shakh"
+  ]
+ },
+ "mot": {
+  "gap": "Bu {}! Sen yutding.",
+  "variantlar": [
+   "mot",
+   "mott",
+   "moot"
+  ]
+ },
+ "pat": {
+  "gap": "Bu {}, o'yin durang bo'ladi.",
+  "variantlar": [
+   "pat",
+   "patt",
+   "paat"
+  ]
+ },
+ "rokirovka": {
+  "gap": "{} shohni xavfsiz joyga oladi.",
+  "variantlar": [
+   "Rokirovka",
+   "Rakirovka",
+   "Ro-ki-rov-ka",
+   "Rokirofka"
+  ]
+ },
+ "vilka": {
+  "gap": "Bu {}: ot ikki donaga hujum qilyapti.",
+  "variantlar": [
+   "vilka",
+   "vil-ka",
+   "vilkaa"
+  ]
+ },
+ "endshpil": {
+  "gap": "{} — o'yinning oxiri.",
+  "variantlar": [
+   "Endshpil",
+   "Endshpiil",
+   "End-shpil",
+   "Endishpil"
+  ]
+ }
+}
